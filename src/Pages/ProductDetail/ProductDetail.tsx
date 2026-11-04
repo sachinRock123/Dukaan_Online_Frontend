@@ -40,7 +40,7 @@ interface CustomerData {
 const ProductDetail: React.FC = () => {
   const { showToast } = useToast();
   const { id, storeSlug } = useParams<{ id: string; storeSlug?: string }>();
-  const currentStoreSlug = storeSlug || "default";
+  const currentStoreSlug = storeSlug || "style-thread";
   const navigate = useNavigate();
   const dispatch = useDispatch<AppDispatch>();
 

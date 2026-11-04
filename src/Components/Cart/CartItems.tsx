@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+﻿import React, { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { FaMinus, FaPlus, FaTrash } from "react-icons/fa";
 import { jwtDecode } from "jwt-decode";
@@ -36,7 +36,7 @@ interface Props {
 const CartItems: React.FC<Props> = ({ cartItems, onNext }) => {
   const navigate = useNavigate();
   const { storeSlug } = useParams<{ storeSlug?: string }>();
-  const currentStoreSlug = storeSlug || "default";
+  const currentStoreSlug = storeSlug || "style-thread";
   const ref = useRef<LoadingBarRef | null>(null);
   const dispatch = useDispatch<AppDispatch>();
   const { showToast } = useToast();
@@ -101,16 +101,20 @@ const CartItems: React.FC<Props> = ({ cartItems, onNext }) => {
 
     try {
       const response = (await dispatch(
-        removeCart({ cartId })
-      ).unwrap()) as GenericResponse<CartItem[]>;
-      if (response.success) {
+        removeCart({ cartId, customerId })
+      ).unwrap()) as unknown as GenericResponse<string>;
+
+      if (response && response.success) {
         const updatedCart = cartItems.filter((item) => item.cartId !== cartId);
         dispatch(setCartList(updatedCart));
         syncLocalStorage(updatedCart);
         showToast("success", "Item removed from cart.");
+      } else {
+        showToast("error", response?.message || response?.error || "Failed to remove item.");
       }
-    } catch {
-      showToast("error", "Failed to remove item.");
+    } catch (err: any) {
+      const msg = err?.message || err?.Message || err?.error || "Failed to remove item.";
+      showToast("error", msg);
     } finally {
       ref.current?.complete();
       setLoading(false);

@@ -22,7 +22,7 @@ export const renderStoreAdminRoutes = () => (
       element={<PublicRoute portalType="store-admin" element={<StoreAdminLogin />} />}
     />
 
-    {/* Protected Store Admin Portal */}
+    {/* Protected Store Admin Portal (Strictly restricted to Store Administrators) */}
     <Route
       element={
         <ProtectedRoute
@@ -45,9 +45,7 @@ export const renderStoreAdminRoutes = () => (
       <Route path="/admin/profile" element={<StoreAdminProfilePage />} />
     </Route>
 
-    {/* Legacy Redirections */}
-    <Route path="/addProduct" element={<Navigate to="/admin/products/new" replace />} />
-    <Route path="/productList" element={<Navigate to="/admin/products" replace />} />
+    {/* Legacy Redirections to Admin Portal */}
     <Route
       path="/store/:storeSlug/store-settings"
       element={<Navigate to="/admin/store-settings" replace />}

@@ -27,7 +27,7 @@ interface CustomerTokenPayload {
 const Cart: React.FC = () => {
   const navigate = useNavigate();
   const { storeSlug } = useParams<{ storeSlug?: string }>();
-  const currentStoreSlug = storeSlug || "default";
+  const currentStoreSlug = storeSlug || "style-thread";
   const dispatch = useDispatch<AppDispatch>();
 
   const [loading, setLoading] = useState<boolean>(true);

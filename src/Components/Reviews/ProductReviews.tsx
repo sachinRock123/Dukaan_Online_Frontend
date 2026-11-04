@@ -36,7 +36,7 @@ const ProductReviews: React.FC<Props> = ({ productId }) => {
   const { showToast } = useToast();
   const navigate = useNavigate();
   const { storeSlug } = useParams<{ storeSlug?: string }>();
-  const currentStoreSlug = storeSlug || "default";
+  const currentStoreSlug = storeSlug || "style-thread";
 
   const [reviewsData, setReviewsData] = useState<ProductReviewsResponse | null>(null);
   const [loading, setLoading] = useState<boolean>(true);

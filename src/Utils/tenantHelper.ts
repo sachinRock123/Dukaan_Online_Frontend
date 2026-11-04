@@ -8,7 +8,7 @@ import { getStoredToken, decodeAuthToken } from "./Helper/authHelpers";
  * Resolves active tenant slug from URL pathname, query, subdomain, token, or local storage.
  */
 export function resolveActiveTenantSlug(): string {
-  if (typeof window === "undefined") return "default";
+  if (typeof window === "undefined") return "style-thread";
 
   // 1. Check URL route path (e.g. /store/:slug/...)
   const pathMatch = window.location.pathname.match(/^\/store\/([^/?#]+)/i);
@@ -57,7 +57,7 @@ export function resolveActiveTenantSlug(): string {
     return storedSlug.trim().toLowerCase();
   }
 
-  return "default";
+  return "style-thread";
 }
 
 /**
@@ -70,7 +70,7 @@ export function setActiveTenantSlug(slug: string): void {
 
   // Update URL search param seamlessly without full page reload if desired
   const url = new URL(window.location.href);
-  if (cleanSlug === "default") {
+  if (cleanSlug === "style-thread") {
     url.searchParams.delete("tenant");
     url.searchParams.delete("store");
   } else {

@@ -30,7 +30,7 @@ const AddProduct: React.FC = () => {
   const dispatch = useDispatch<AppDispatch>();
   const location = useLocation();
   const navigate = useNavigate();
-  const { id } = useParams<{ id: string }>();
+  const { id, storeSlug } = useParams<{ id?: string; storeSlug?: string }>();
   const { product: initialProduct } = location.state || {};
   const productsFromStore = useSelector((state: RootState) => state.products?.list as Product[]) || [];
   const { showToast } = useToast();
@@ -39,6 +39,9 @@ const AddProduct: React.FC = () => {
   const handleReturn = () => {
     if (location.pathname.startsWith("/admin")) {
       navigate("/admin/products");
+    } else if (location.pathname.includes("/seller/")) {
+      const slug = storeSlug || resolveActiveTenantSlug() || "style-thread";
+      navigate(`/store/${slug}/seller/products`);
     } else {
       navigate("/productList");
     }
@@ -173,12 +176,13 @@ const AddProduct: React.FC = () => {
   };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    if (loader) return;
     e.preventDefault();
     setLoading(true);
 
     try {
       const token = getStoredToken();
-      const slug = resolveActiveTenantSlug();
+      const slug = storeSlug || resolveActiveTenantSlug();
       const apiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? "https://localhost:44314";
 
       const targetId = product.productId || (id ? Number(id) : 0);
@@ -213,19 +217,22 @@ const AddProduct: React.FC = () => {
         }
       });
 
-      if (response.data && response.data.error) {
-        showToast("error", response.data.error);
-      } else {
-        setProduct(getEmptyProduct());
-        showToast(
-          "success",
-          isEditing
-            ? "Product updated successfully!"
-            : "Product added successfully!"
-        );
-        await dispatch(fetchProducts(undefined));
-        handleReturn();
+      const resData = response.data;
+      if (!resData || resData.success === false || resData.error) {
+        const errorMsg = resData?.message || resData?.error || "Failed to save product.";
+        showToast("error", errorMsg);
+        return;
       }
+
+      setProduct(getEmptyProduct());
+      showToast(
+        "success",
+        isEditing
+          ? "Product updated successfully!"
+          : "Product added successfully!"
+      );
+      await dispatch(fetchProducts(undefined));
+      handleReturn();
     } catch (error: any) {
       console.error("Error during API submission: ", error);
       const serverMsg =

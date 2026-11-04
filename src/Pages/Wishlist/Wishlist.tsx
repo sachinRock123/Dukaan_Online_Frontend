@@ -14,7 +14,7 @@ const Wishlist: React.FC = () => {
   const dispatch = useDispatch<AppDispatch>();
   const navigate = useNavigate();
   const { storeSlug } = useParams<{ storeSlug?: string }>();
-  const currentStoreSlug = storeSlug || "default";
+  const currentStoreSlug = storeSlug || "style-thread";
   const { showToast } = useToast();
 
   const { items, loading } = useSelector((state: RootState) => state.wishlist);

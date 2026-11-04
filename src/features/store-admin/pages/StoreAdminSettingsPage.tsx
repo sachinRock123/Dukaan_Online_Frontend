@@ -60,7 +60,7 @@ export const StoreAdminSettingsPage: React.FC = () => {
     }
   };
 
-  const effectiveSlug = activeSlug || "default";
+  const effectiveSlug = activeSlug || "style-thread";
 
   return (
     <div className="store-admin-page-container">

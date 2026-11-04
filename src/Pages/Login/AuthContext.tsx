@@ -80,7 +80,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
       const query = priorTenantSlug ? `?store=${priorTenantSlug}` : "";
       navigate(`/admin/login${query}`);
     } else {
-      const slug = priorTenantSlug || "default";
+      const slug = priorTenantSlug || "style-thread";
       navigate(`/store/${slug}`);
     }
   }, [navigate, role, tenantSlug, tenantRole]);

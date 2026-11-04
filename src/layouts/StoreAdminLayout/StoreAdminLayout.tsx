@@ -26,22 +26,28 @@ import {
 export const StoreAdminLayout: React.FC = () => {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { email, role, tenantSlug: authTenantSlug, logout } = useAuth();
+  const { email, role, tenantRole, tenantSlug: authTenantSlug, logout } = useAuth();
   const { tenant, activeSlug } = useTenant();
   const navigate = useNavigate();
 
-  const effectiveSlug = activeSlug || authTenantSlug || "default";
-  const storeDisplayName = tenant?.storeName || (effectiveSlug !== "default" ? effectiveSlug.replace(/-/g, " ") : "Store");
+  const isSeller =
+    role === "Seller" ||
+    role === "StoreSeller" ||
+    tenantRole === "StoreSeller" ||
+    tenantRole === "Seller";
+
+  const effectiveSlug = activeSlug || authTenantSlug || "style-thread";
+  const storeDisplayName = tenant?.storeName || effectiveSlug.replace(/-/g, " ");
 
   const handleSignOut = () => {
     logout();
-    navigate(`/admin/login?store=${effectiveSlug}`);
+    navigate(isSeller ? `/store/${effectiveSlug}/signin` : `/admin/login?store=${effectiveSlug}`);
   };
 
-  const navItems = [
+  const allNavItems = [
     {
       to: "/admin/dashboard",
-      label: "Store Dashboard",
+      label: isSeller ? "Seller Dashboard" : "Store Dashboard",
       icon: <FaTachometerAlt className="m-nav-icon" />,
     },
     {
@@ -68,6 +74,7 @@ export const StoreAdminLayout: React.FC = () => {
       to: "/admin/customers",
       label: "Customers",
       icon: <FaUsers className="m-nav-icon" />,
+      adminOnly: true,
     },
     {
       to: "/admin/analytics",
@@ -78,17 +85,20 @@ export const StoreAdminLayout: React.FC = () => {
       to: "/admin/store-settings",
       label: "Store Branding & Settings",
       icon: <FaPalette className="m-nav-icon" />,
+      adminOnly: true,
     },
     {
       to: "/admin/profile",
-      label: "Admin Profile",
+      label: isSeller ? "Seller Profile" : "Admin Profile",
       icon: <FaUserCircle className="m-nav-icon" />,
     },
   ];
 
+  const navItems = isSeller ? allNavItems.filter((item) => !item.adminOnly) : allNavItems;
+
   return (
     <div className="store-admin-layout">
-      {/* Merchant Admin Sidebar */}
+      {/* Merchant / Seller Admin Sidebar */}
       <aside
         className={`m-sidebar ${collapsed ? "collapsed" : ""} ${
           mobileOpen ? "mobile-open" : ""
@@ -109,7 +119,7 @@ export const StoreAdminLayout: React.FC = () => {
                   alt="DukaanOnline"
                   className="m-sidebar-logo"
                 />
-                <span className="m-badge-pill">STORE ADMIN</span>
+                <span className="m-badge-pill">{isSeller ? "SELLER PORTAL" : "STORE ADMIN"}</span>
               </>
             )}
           </Link>
@@ -138,7 +148,9 @@ export const StoreAdminLayout: React.FC = () => {
 
         <nav className="m-sidebar-nav">
           {!collapsed && (
-            <div className="m-nav-section-title">Store Management</div>
+            <div className="m-nav-section-title">
+              {isSeller ? "Seller Operations" : "Store Management"}
+            </div>
           )}
           {navItems.map((item) => (
             <NavLink
@@ -190,13 +202,11 @@ export const StoreAdminLayout: React.FC = () => {
           <div className="m-topbar-right">
             <a
               href={`/store/${effectiveSlug}`}
-              target="_blank"
-              rel="noopener noreferrer"
               className="btn-view-storefront"
-              title="Open customer storefront in a new tab"
+              title="Open customer storefront view"
             >
               <FaExternalLinkAlt size={12} />
-              <span>View Live Storefront</span>
+              <span>{isSeller ? "Back to Storefront" : "View Live Storefront"}</span>
             </a>
 
             <div className="m-user-chip">
@@ -204,9 +214,13 @@ export const StoreAdminLayout: React.FC = () => {
                 {(email || "A")[0].toUpperCase()}
               </div>
               <div className="m-user-info">
-                <span className="m-user-email">{email || "Merchant Admin"}</span>
+                <span className="m-user-email">{email || (isSeller ? "Seller" : "Store Admin")}</span>
                 <span className="m-user-role-label">
-                  {role === "SuperAdministrator" ? "Super Admin" : "Store Admin"}
+                  {role === "SuperAdministrator"
+                    ? "Super Admin"
+                    : isSeller
+                    ? "Seller"
+                    : "Store Admin"}
                 </span>
               </div>
             </div>

@@ -24,7 +24,7 @@ interface CustomerData {
 
 const PriceSidebar: React.FC<PriceSidebarProps> = ({ cartItems }) => {
   const { storeSlug } = useParams<{ storeSlug?: string }>();
-  const currentStoreSlug = storeSlug || "default";
+  const currentStoreSlug = storeSlug || "style-thread";
   //   const [subtotal, setSubtotal] = useState<number>(0);
     const shippingCost: number = 50;
 

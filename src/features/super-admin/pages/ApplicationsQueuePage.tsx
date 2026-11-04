@@ -592,7 +592,7 @@ export const ApplicationsQueuePage: React.FC = () => {
                 <div className="sa-dossier-item">
                   <span className="sa-dossier-label"><FaGlobe /> Desired Slug</span>
                   <span className="sa-dossier-value" style={{ color: "#ea580c" }}>
-                    /{selectedReq.desiredSlug || "default"}
+                    /{selectedReq.desiredSlug || "style-thread"}
                   </span>
                 </div>
                 <div className="sa-dossier-item">

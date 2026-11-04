@@ -28,7 +28,7 @@ export const createEntityThunk = <T>(
       try {
         const token = getStoredToken() ?? "";
         const tenantSlug =
-          localStorage.getItem("stylethread_tenant_slug") || "default";
+          localStorage.getItem("stylethread_tenant_slug") || "style-thread";
 
         const response = await axios.request<GenericResponse<T | T[]>>({
           baseURL: "https://localhost:44314",

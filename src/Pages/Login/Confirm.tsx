@@ -23,7 +23,7 @@ const Confirm: React.FC = () => {
   const location = useLocation();
   const state = location.state as LocationState | null;
   const email = state?.email;
-  const targetStore = state?.storeSlug || "default";
+  const targetStore = state?.storeSlug || "style-thread";
 
   useEffect(() => {
     console.log("location state:", location.state);

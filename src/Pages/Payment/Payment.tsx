@@ -46,7 +46,7 @@ interface RazorpayInstance {
 
 const Payment: React.FC = () => {
   const { storeSlug } = useParams<{ storeSlug?: string }>();
-  const currentStoreSlug = storeSlug || "default";
+  const currentStoreSlug = storeSlug || "style-thread";
   const amount = 500;
   const referenceId = "order-12345";
   const description = "Payment for Order";

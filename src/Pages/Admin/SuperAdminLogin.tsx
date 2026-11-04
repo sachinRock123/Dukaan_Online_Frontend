@@ -187,7 +187,7 @@ export const SuperAdminLogin: React.FC = () => {
           </div>
           <div className="superadmin-link-item">
             <span>Customer Storefront?</span>
-            <Link to="/store/default" className="superadmin-portal-link">
+            <Link to="/store/style-thread" className="superadmin-portal-link">
               <span>Visit StyleThread Storefront</span>
             </Link>
           </div>

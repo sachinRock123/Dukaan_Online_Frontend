@@ -45,7 +45,8 @@ import OrderTracker from "../../Components/OrderTracker/OrderTracker";
 import { useDispatch } from "react-redux";
 import { AppDispatch } from "../../Store/ConfigureStore";
 import { useAuth } from "../Login/useAuth";
-import { getStoredToken } from "../../Utils/Helper/authHelpers";
+import { getStoredToken, decodeAuthToken } from "../../Utils/Helper/authHelpers";
+import apiClient from "../../Services/apiClient";
 import { clearCartList } from "../../Store/EntitySlices";
 
 interface CustomerProfile {
@@ -162,7 +163,7 @@ const getInitials = (profile: CustomerProfile | null) => {
 const Profile: React.FC = () => {
   const navigate = useNavigate();
   const { storeSlug } = useParams<{ storeSlug?: string }>();
-  const currentStoreSlug = storeSlug || "default";
+  const currentStoreSlug = storeSlug || "style-thread";
   const dispatch = useDispatch<AppDispatch>();
   const { role, setToken, logout } = useAuth();
   const { showToast } = useToast();
@@ -182,6 +183,13 @@ const Profile: React.FC = () => {
   const [isAddressFormOpen, setIsAddressFormOpen] = useState(false);
   const [editingAddressId, setEditingAddressId] = useState<number | null>(null);
   const [addressFormData, setAddressFormData] = useState<AddressFormData>(emptyAddressForm);
+  const addressRequestStarted = useRef(false);
+
+  const [crossTenantError, setCrossTenantError] = useState<{
+    scopedStore?: string;
+    targetStore: string;
+    message: string;
+  } | null>(null);
 
   const [orders, setOrders] = useState<CustomerOrder[]>([]);
   const [ordersLoaded, setOrdersLoaded] = useState(false);
@@ -196,6 +204,16 @@ const Profile: React.FC = () => {
   const [isDisputeModalOpen, setIsDisputeModalOpen] = useState<boolean>(false);
 
   const token = useMemo(() => getStoredToken(), []);
+  const tokenPayload = useMemo(() => decodeAuthToken(token), [token]);
+  const tokenTenantSlug = tokenPayload?.tenant_slug?.toLowerCase();
+
+  useEffect(() => {
+    addressRequestStarted.current = false;
+    ordersRequestStarted.current = false;
+    setAddressesLoaded(false);
+    setOrdersLoaded(false);
+    setCrossTenantError(null);
+  }, [currentStoreSlug, token]);
 
   useEffect(() => {
     if (!selectedOrder) {
@@ -220,7 +238,6 @@ const Profile: React.FC = () => {
     };
   }, [selectedOrder, token]);
   const fullName = `${profile?.firstName ?? ""} ${profile?.lastName ?? ""}`.trim() || profile?.userName || "Style Thread Customer";
-  const authHeaders = useMemo(() => ({ Authorization: `Bearer ${token}` }), [token]);
 
   // Handle Logout
   const handleLogout = () => {
@@ -244,14 +261,7 @@ const Profile: React.FC = () => {
       setError(null);
 
       try {
-        const response = await axios.get<ApiResponse<CustomerProfile>>(
-          "https://localhost:44314/api/Auth/me",
-          {
-            headers: {
-              Authorization: `Bearer ${token}`
-            }
-          }
-        );
+        const response = await apiClient.get<ApiResponse<CustomerProfile>>("/api/Auth/me");
 
         if (!response.data.success || !response.data.content) {
           throw new Error(response.data.message || "Unable to load your profile.");
@@ -266,33 +276,42 @@ const Profile: React.FC = () => {
         setProfile(loadedProfile);
         setFormData(loadedProfile);
       } catch (err) {
+        const is403 = axios.isAxiosError(err) && err.response?.status === 403;
         const errorMessage = axios.isAxiosError(err)
           ? err.response?.data?.message || "Unable to load your profile."
           : err instanceof Error
             ? err.message
             : "Unable to load your profile.";
 
-        setError(errorMessage);
-        showToast("error", errorMessage);
+        if (is403 && (errorMessage.toLowerCase().includes("cross-tenant") || errorMessage.toLowerCase().includes("scoped to store"))) {
+          setCrossTenantError({
+            scopedStore: tokenTenantSlug,
+            targetStore: currentStoreSlug,
+            message: errorMessage
+          });
+        } else {
+          setError(errorMessage);
+          showToast("error", errorMessage);
+        }
       } finally {
         setLoading(false);
       }
     };
 
     fetchProfile();
-  }, [navigate, showToast, token]);
+  }, [currentStoreSlug, navigate, showToast, token, tokenTenantSlug]);
 
   // Fetch addresses
-  const fetchAddresses = useCallback(async () => {
-    if (!token) return;
+  const fetchAddresses = useCallback(async (forceRefresh = false) => {
+    if (!token || addressLoading) return;
+    if (!forceRefresh && addressRequestStarted.current) return;
+    if (crossTenantError) return;
 
+    addressRequestStarted.current = true;
     setAddressLoading(true);
     try {
-      const response = await axios.get<ApiResponse<CustomerAddress[]>>(
-        "https://localhost:44314/api/CustomerAddresses",
-        {
-          headers: authHeaders
-        }
+      const response = await apiClient.get<ApiResponse<CustomerAddress[]>>(
+        "/api/CustomerAddresses"
       );
 
       if (!response.data.success || !response.data.content) {
@@ -300,31 +319,41 @@ const Profile: React.FC = () => {
       }
 
       setAddresses(response.data.content);
-      setAddressesLoaded(true);
     } catch (err) {
+      const is403 = axios.isAxiosError(err) && err.response?.status === 403;
       const errorMessage = axios.isAxiosError(err)
         ? err.response?.data?.message || "Unable to load addresses."
         : err instanceof Error
           ? err.message
           : "Unable to load addresses.";
 
-      showToast("error", errorMessage);
+      if (is403 && (errorMessage.toLowerCase().includes("cross-tenant") || errorMessage.toLowerCase().includes("scoped to store"))) {
+        setCrossTenantError({
+          scopedStore: tokenTenantSlug,
+          targetStore: currentStoreSlug,
+          message: errorMessage
+        });
+      } else {
+        showToast("error", errorMessage);
+      }
     } finally {
+      setAddressesLoaded(true);
       setAddressLoading(false);
     }
-  }, [authHeaders, showToast, token]);
+  }, [addressLoading, crossTenantError, currentStoreSlug, showToast, token, tokenTenantSlug]);
 
   // Background fetch of addresses for tab count
   useEffect(() => {
-    if (token && !addressesLoaded && !addressLoading) {
+    if (token && !addressesLoaded && !addressRequestStarted.current && !crossTenantError) {
       fetchAddresses();
     }
-  }, [token, addressesLoaded, addressLoading, fetchAddresses]);
+  }, [token, addressesLoaded, fetchAddresses, crossTenantError]);
 
   // Fetch orders
   const fetchOrders = useCallback(async (forceRefresh = false) => {
     if (!token || ordersLoading) return;
     if (!forceRefresh && ordersRequestStarted.current) return;
+    if (crossTenantError) return;
 
     ordersRequestStarted.current = true;
     setOrdersLoading(true);
@@ -332,25 +361,34 @@ const Profile: React.FC = () => {
       const customerOrders = await getCustomerOrders(token);
       setOrders(customerOrders);
     } catch (err) {
+      const is403 = axios.isAxiosError(err) && err.response?.status === 403;
       const errorMessage = axios.isAxiosError(err)
         ? err.response?.data?.message || "Unable to load orders."
         : err instanceof Error
           ? err.message
           : "Unable to load orders.";
 
-      showToast("error", errorMessage);
+      if (is403 && (errorMessage.toLowerCase().includes("cross-tenant") || errorMessage.toLowerCase().includes("scoped to store"))) {
+        setCrossTenantError({
+          scopedStore: tokenTenantSlug,
+          targetStore: currentStoreSlug,
+          message: errorMessage
+        });
+      } else {
+        showToast("error", errorMessage);
+      }
     } finally {
       setOrdersLoaded(true);
       setOrdersLoading(false);
     }
-  }, [ordersLoading, showToast, token]);
+  }, [crossTenantError, currentStoreSlug, ordersLoading, showToast, token, tokenTenantSlug]);
 
   // Background fetch of orders for count
   useEffect(() => {
-    if (token && !ordersLoaded) {
+    if (token && !ordersLoaded && !ordersRequestStarted.current && !crossTenantError) {
       fetchOrders();
     }
-  }, [token, ordersLoaded, fetchOrders]);
+  }, [token, ordersLoaded, fetchOrders, crossTenantError]);
 
   const [cancellingOrder, setCancellingOrder] = useState(false);
 
@@ -406,14 +444,9 @@ const Profile: React.FC = () => {
         password: formData.password || "ProfileUpdate@123"
       };
 
-      const response = await axios.put<ApiResponse<string>>(
-        "https://localhost:44314/api/Auth/me",
-        payload,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`
-          }
-        }
+      const response = await apiClient.put<ApiResponse<string>>(
+        "/api/Auth/me",
+        payload
       );
 
       if (!response.data.success) {
@@ -516,15 +549,13 @@ const Profile: React.FC = () => {
 
     try {
       const request = editingAddressId
-        ? axios.put<ApiResponse<CustomerAddress>>(
-            `https://localhost:44314/api/CustomerAddresses/${editingAddressId}`,
-            addressFormData,
-            { headers: authHeaders }
+        ? apiClient.put<ApiResponse<CustomerAddress>>(
+            `/api/CustomerAddresses/${editingAddressId}`,
+            addressFormData
           )
-        : axios.post<ApiResponse<CustomerAddress>>(
-            "https://localhost:44314/api/CustomerAddresses",
-            addressFormData,
-            { headers: authHeaders }
+        : apiClient.post<ApiResponse<CustomerAddress>>(
+            "/api/CustomerAddresses",
+            addressFormData
           );
 
       const response = await request;
@@ -532,7 +563,7 @@ const Profile: React.FC = () => {
         throw new Error(response.data.message || "Unable to save address.");
       }
 
-      await fetchAddresses();
+      await fetchAddresses(true);
       resetAddressForm();
       showToast("success", response.data.message || "Address saved successfully.");
     } catch (err) {
@@ -553,17 +584,16 @@ const Profile: React.FC = () => {
 
     setAddressSaving(true);
     try {
-      const response = await axios.put<ApiResponse<CustomerAddress>>(
-        `https://localhost:44314/api/CustomerAddresses/${addressId}/default`,
-        null,
-        { headers: authHeaders }
+      const response = await apiClient.put<ApiResponse<CustomerAddress>>(
+        `/api/CustomerAddresses/${addressId}/default`,
+        null
       );
 
       if (!response.data.success) {
         throw new Error(response.data.message || "Unable to update default address.");
       }
 
-      await fetchAddresses();
+      await fetchAddresses(true);
       showToast("success", response.data.message || "Default address updated.");
     } catch (err) {
       const errorMessage = axios.isAxiosError(err)
@@ -583,16 +613,15 @@ const Profile: React.FC = () => {
 
     setAddressSaving(true);
     try {
-      const response = await axios.delete<ApiResponse<string>>(
-        `https://localhost:44314/api/CustomerAddresses/${addressId}`,
-        { headers: authHeaders }
+      const response = await apiClient.delete<ApiResponse<string>>(
+        `/api/CustomerAddresses/${addressId}`
       );
 
       if (!response.data.success) {
         throw new Error(response.data.message || "Unable to delete address.");
       }
 
-      await fetchAddresses();
+      await fetchAddresses(true);
       if (editingAddressId === addressId) {
         resetAddressForm();
       }
@@ -1773,6 +1802,38 @@ const Profile: React.FC = () => {
     return (
       <main className="profile-page profile-page--loading">
         <Loader />
+      </main>
+    );
+  }
+
+  if (crossTenantError) {
+    return (
+      <main className="profile-page">
+        <section className="profile-error-card">
+          <div className="profile-error-card__icon" style={{ color: "#d97706" }}>
+            <FaShieldAlt aria-hidden="true" />
+          </div>
+          <h2>Active Store Mismatch</h2>
+          <p>{crossTenantError.message}</p>
+          <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap", marginTop: "1.5rem" }}>
+            {crossTenantError.scopedStore && (
+              <button
+                type="button"
+                className="profile-btn profile-btn--primary"
+                onClick={() => navigate(`/store/${crossTenantError.scopedStore}/profile`)}
+              >
+                Go to {crossTenantError.scopedStore} Profile
+              </button>
+            )}
+            <button
+              type="button"
+              className="profile-btn profile-btn--secondary"
+              onClick={handleLogout}
+            >
+              Sign In to This Store
+            </button>
+          </div>
+        </section>
       </main>
     );
   }

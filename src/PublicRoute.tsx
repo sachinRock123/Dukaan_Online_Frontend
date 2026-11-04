@@ -11,7 +11,7 @@ interface PublicRouteProps {
 /**
  * Route wrapper that prevents authenticated users from accessing
  * redundant guest-only pages like /signin, /signup, /forgot-password.
- * If user already has an active token matching the portal scope, redirects them to their dashboard.
+ * If user already has an active token matching the portal scope, redirects them to their dashboard directly.
  */
 const PublicRoute: React.FC<PublicRouteProps> = ({
   element,
@@ -28,7 +28,7 @@ const PublicRoute: React.FC<PublicRouteProps> = ({
     if (portalType === "super-admin") {
       // Only redirect if already authenticated as SuperAdministrator
       if (role === "SuperAdministrator") {
-        return <Navigate to="/store-settings" replace />;
+        return <Navigate to="/super-admin/dashboard" replace />;
       }
       // Otherwise, allow user to log in as Super Admin
       return React.isValidElement(element) ? element : React.createElement(element);
@@ -37,8 +37,7 @@ const PublicRoute: React.FC<PublicRouteProps> = ({
     if (portalType === "store-admin") {
       // Only redirect if already authenticated as StoreAdmin / Administrator
       if (role === "Administrator" || role === "SuperAdministrator" || tenantRole === "StoreAdmin") {
-        const slug = tenantSlug || "default";
-        return <Navigate to={role === "SuperAdministrator" ? "/store-settings" : `/store/${slug}/store-settings`} replace />;
+        return <Navigate to={role === "SuperAdministrator" ? "/super-admin/dashboard" : "/admin/dashboard"} replace />;
       }
       // Otherwise, allow user to log in as Store Admin
       return React.isValidElement(element) ? element : React.createElement(element);
@@ -46,20 +45,19 @@ const PublicRoute: React.FC<PublicRouteProps> = ({
 
     // Default customer guest route (/store/:storeSlug/signin, signup, etc.)
     if (role === "SuperAdministrator") {
-      return <Navigate to="/store-settings" replace />;
+      return <Navigate to="/super-admin/dashboard" replace />;
     }
 
     if (role === "Administrator" || tenantRole === "StoreAdmin") {
-      const slug = tenantSlug || "default";
-      return <Navigate to={`/store/${slug}/store-settings`} replace />;
+      return <Navigate to="/admin/dashboard" replace />;
     }
 
-    if (role === "Seller" || role === "StoreSeller" || tenantRole === "StoreSeller") {
-      const slug = tenantSlug || "default";
-      return <Navigate to={`/store/${slug}/orders`} replace />;
+    if (role === "Seller" || role === "StoreSeller" || tenantRole === "StoreSeller" || tenantRole === "Seller") {
+      const slug = tenantSlug || "style-thread";
+      return <Navigate to={`/store/${slug}/seller/dashboard`} replace />;
     }
 
-    const slug = tenantSlug || "default";
+    const slug = tenantSlug || "style-thread";
     return <Navigate to={`/store/${slug}`} replace />;
   }
 

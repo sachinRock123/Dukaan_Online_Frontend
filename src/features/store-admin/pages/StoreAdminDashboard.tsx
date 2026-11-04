@@ -27,8 +27,8 @@ export const StoreAdminDashboard: React.FC = () => {
   const productState = useSelector((state: RootState) => state.products);
   const products: Product[] = Array.isArray(productState.list) ? productState.list : [];
 
-  const effectiveSlug = activeSlug || "default";
-  const storeName = tenant?.storeName || (effectiveSlug !== "default" ? effectiveSlug.replace(/-/g, " ") : "Store");
+  const effectiveSlug = activeSlug || "style-thread";
+  const storeName = tenant?.storeName || effectiveSlug.replace(/-/g, " ");
 
   useEffect(() => {
     dispatch(fetchProducts({}));

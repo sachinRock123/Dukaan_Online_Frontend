@@ -28,13 +28,20 @@ const Navbar: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const isStoreAdminUser =
-    role === "Administrator" ||
-    role === "SuperAdministrator" ||
-    role === "StoreAdmin" ||
-    tenantRole === "StoreAdmin";
+  const isSeller =
+    role === "Seller" ||
+    role === "StoreSeller" ||
+    tenantRole === "StoreSeller" ||
+    tenantRole === "Seller";
 
-  const currentSlug = activeSlug || "default";
+  const isStoreAdminUser =
+    (role === "Administrator" ||
+      role === "SuperAdministrator" ||
+      role === "StoreAdmin" ||
+      tenantRole === "StoreAdmin") &&
+    !isSeller;
+
+  const currentSlug = activeSlug || "style-thread";
   const storePrefix = `/store/${currentSlug}`;
   const homePath = storePrefix;
   const cartPath = `${storePrefix}/cart`;
@@ -42,6 +49,13 @@ const Navbar: React.FC = () => {
   const profilePath = `${storePrefix}/profile`;
   const signinPath = `${storePrefix}/signin`;
   const aboutPath = `${storePrefix}/about`;
+
+  // Dedicated seller routes inside storefront context
+  const sellerDashboardPath = `${storePrefix}/seller/dashboard`;
+  const sellerProductsPath = `${storePrefix}/seller/products`;
+  const sellerOrdersPath = `${storePrefix}/seller/orders`;
+  const sellerInventoryPath = `${storePrefix}/seller/inventory`;
+  const sellerAnalyticsPath = `${storePrefix}/seller/analytics`;
 
   const cartItems = useSelector(
     (state: RootState) => (state.cartItem?.list as CartItem[]) || [],
@@ -230,19 +244,19 @@ const Navbar: React.FC = () => {
 
           {token ? (
             <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+              {isSeller && (
+                <Link
+                  to={sellerDashboardPath}
+                  className="seller-badge-btn"
+                  title="Access Seller Controls & Overview"
+                >
+                  <span className="seller-badge-dot">●</span> Seller Controls
+                </Link>
+              )}
               {isStoreAdminUser && (
                 <Link
                   to="/admin/dashboard"
-                  style={{
-                    textDecoration: "none",
-                    color: "#ffffff",
-                    backgroundColor: "var(--brand-teal, #0d9488)",
-                    fontSize: "0.75rem",
-                    fontWeight: 700,
-                    padding: "4px 10px",
-                    borderRadius: "6px",
-                    letterSpacing: "0.02em",
-                  }}
+                  className="admin-badge-btn"
                   title="Switch to Store Admin Portal"
                 >
                   Admin Portal
@@ -298,6 +312,31 @@ const Navbar: React.FC = () => {
           <Link to={wishlistPath} onClick={() => setIsMenuOpen(false)}>
             Wishlist {wishlistCount > 0 && `(${wishlistCount})`}
           </Link>
+          {isSeller && (
+            <div className="mobile-seller-group">
+              <div className="mobile-seller-header">SELLER CONTROLS</div>
+              <Link to={sellerDashboardPath} onClick={() => setIsMenuOpen(false)} className="mobile-seller-item">
+                📊 Dashboard
+              </Link>
+              <Link to={sellerProductsPath} onClick={() => setIsMenuOpen(false)} className="mobile-seller-item">
+                📦 Manage Products
+              </Link>
+              <Link to={sellerOrdersPath} onClick={() => setIsMenuOpen(false)} className="mobile-seller-item">
+                🛒 Manage Orders
+              </Link>
+              <Link to={sellerInventoryPath} onClick={() => setIsMenuOpen(false)} className="mobile-seller-item">
+                📋 Inventory Health
+              </Link>
+              <Link to={sellerAnalyticsPath} onClick={() => setIsMenuOpen(false)} className="mobile-seller-item">
+                📈 Store Analytics
+              </Link>
+            </div>
+          )}
+          {isStoreAdminUser && (
+            <Link to="/admin/dashboard" onClick={() => setIsMenuOpen(false)}>
+              ⚙️ Admin Portal
+            </Link>
+          )}
           {token ? (
             <Link to={profilePath} onClick={() => setIsMenuOpen(false)}>
               My Profile

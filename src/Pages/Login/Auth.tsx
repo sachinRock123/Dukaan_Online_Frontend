@@ -7,7 +7,7 @@ import { useTenant } from "../../Context/TenantContext";
 import LoadingBar, { LoadingBarRef } from "react-top-loading-bar";
 import "react-toastify/dist/ReactToastify.css";
 import { useToast } from "../../Utils/Helper/ToastNotifications";
-import { setStoredAuth } from "../../Utils/Helper/authHelpers";
+import { setStoredAuth, decodeAuthToken } from "../../Utils/Helper/authHelpers";
 
 // Define types for form data
 interface FormData {
@@ -40,7 +40,7 @@ export const Auth: React.FC<AuthProps> = ({ mode }) => {
   const { showToast } = useToast();
 
   const isSignIn = mode === "signin";
-  const targetSlug = storeSlug || tenant?.slug || "default";
+  const targetSlug = storeSlug || tenant?.slug || "style-thread";
 
   useEffect(() => {
     if (storeSlug && storeSlug !== tenant?.slug) {
@@ -61,7 +61,24 @@ export const Auth: React.FC<AuthProps> = ({ mode }) => {
   const [loading, setLoading] = useState<boolean>(false);
 
   if (token) {
-    return <Navigate to={`/store/${storeSlug || "default"}`} replace />;
+    const decoded = decodeAuthToken(token);
+    const userRole = Array.isArray(decoded?.role) ? decoded?.role[0] : decoded?.role;
+    const userTenantRole = decoded?.tenant_role;
+    const effectiveSlug = storeSlug || decoded?.tenant_slug || tenant?.slug || "style-thread";
+
+    if (userRole === "SuperAdministrator") {
+      return <Navigate to="/super-admin/dashboard" replace />;
+    } else if (userRole === "Administrator" || userTenantRole === "StoreAdmin") {
+      return <Navigate to="/admin/dashboard" replace />;
+    } else if (
+      userRole === "Seller" ||
+      userRole === "StoreSeller" ||
+      userTenantRole === "StoreSeller" ||
+      userTenantRole === "Seller"
+    ) {
+      return <Navigate to={`/store/${effectiveSlug}/seller/dashboard`} replace />;
+    }
+    return <Navigate to={`/store/${effectiveSlug}`} replace />;
   }
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>): void => {
@@ -80,7 +97,7 @@ export const Auth: React.FC<AuthProps> = ({ mode }) => {
     setLoading(true);
     ref.current?.continuousStart();
 
-    const effectiveSlug = targetSlug || "default";
+    const effectiveSlug = targetSlug || "style-thread";
     const apiUrl: string = isSignIn
       ? `https://localhost:44314/api/store/${effectiveSlug}/auth/login`
       : `https://localhost:44314/api/store/${effectiveSlug}/auth/register`;
@@ -117,9 +134,27 @@ export const Auth: React.FC<AuthProps> = ({ mode }) => {
           );
 
           if (!isSignIn) {
-            navigate("/confirm", { state: { email: formData.email, storeSlug: storeSlug || "default" } });
+            navigate("/confirm", { state: { email: formData.email, storeSlug: storeSlug || "style-thread" } });
           } else {
-            navigate(`/store/${storeSlug || "default"}`);
+            const decoded = decodeAuthToken(authToken);
+            const userRole = Array.isArray(decoded?.role) ? decoded?.role[0] : decoded?.role;
+            const userTenantRole = decoded?.tenant_role;
+            const destSlug = storeSlug || decoded?.tenant_slug || tenant?.slug || "style-thread";
+
+            if (userRole === "SuperAdministrator") {
+              navigate("/super-admin/dashboard");
+            } else if (userRole === "Administrator" || userTenantRole === "StoreAdmin") {
+              navigate("/admin/dashboard");
+            } else if (
+              userRole === "Seller" ||
+              userRole === "StoreSeller" ||
+              userTenantRole === "StoreSeller" ||
+              userTenantRole === "Seller"
+            ) {
+              navigate(`/store/${destSlug}/seller/dashboard`);
+            } else {
+              navigate(`/store/${destSlug}`);
+            }
           }
         } else {
           showToast("success", response.data.message || "Operation successful");
@@ -298,7 +333,7 @@ export const Auth: React.FC<AuthProps> = ({ mode }) => {
             type="button"
             className="toggle-link"
             disabled={loading}
-            onClick={() => navigate(isSignIn ? `/store/${storeSlug || "default"}/signup` : `/store/${storeSlug || "default"}/signin`)}
+            onClick={() => navigate(isSignIn ? `/store/${storeSlug || "style-thread"}/signup` : `/store/${storeSlug || "style-thread"}/signin`)}
           >
             {isSignIn ? "Sign Up" : "Sign In"}
           </button>
