@@ -37,7 +37,7 @@ const api: Middleware<object,unknown, Dispatch> = ({ dispatch }) => (next) => as
 
   // Retrieve token from authHelpers
   const token = getStoredToken();
-  const tenantSlug = localStorage.getItem("stylethread_tenant_slug") || "style-thread";
+  const tenantSlug = localStorage.getItem("dukaanonline_tenant_slug") || localStorage.getItem("stylethread_tenant_slug") || "dukaanonline";
   const apiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? "https://localhost:44314";
 
   try {

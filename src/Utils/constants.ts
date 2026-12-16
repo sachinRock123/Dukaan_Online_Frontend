@@ -1,4 +1,4 @@
-import { Category } from "../Types/Interface/DropDown";
+﻿import { Category } from "../Types/Interface/DropDown";
 
 export const DEFAULT_CATEGORIES: Category[] = [
   { label: "All", value: 0 },

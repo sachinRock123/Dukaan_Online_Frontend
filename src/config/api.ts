@@ -3,7 +3,9 @@
  */
 
 export const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL ?? "https://localhost:44314";
+  (import.meta.env.VITE_API_BASE_URL && import.meta.env.VITE_API_BASE_URL.trim() !== "")
+    ? import.meta.env.VITE_API_BASE_URL
+    : "https://localhost:44314";
 
 export const API_TIMEOUT_MS = 15000;
 

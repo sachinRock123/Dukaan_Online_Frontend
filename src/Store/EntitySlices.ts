@@ -1,4 +1,4 @@
-// src/Store/EntitySlices.ts
+﻿// src/Store/EntitySlices.ts
 import { createEntitySlice, createEntityThunk } from "./createEntitySlice";
 import { Product } from "../Types/Interface/IProduct";
 import { DropdownOptions } from "../Types/Interface/DropDown";

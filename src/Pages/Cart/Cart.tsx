@@ -16,6 +16,7 @@ import { fetchCart, fetchProducts, setCartList } from "../../Store/EntitySlices"
 import { getStoredToken } from "../../Utils/Helper/authHelpers";
 import { getCartCount } from "../../Utils/Helper/cartHelpers";
 import { GenericResponse } from "../../Types/Interface/IGenericResponse";
+import { useTenant } from "../../Context/TenantContext";
 
 type Step = "cart" | "address" | "review";
 
@@ -27,7 +28,8 @@ interface CustomerTokenPayload {
 const Cart: React.FC = () => {
   const navigate = useNavigate();
   const { storeSlug } = useParams<{ storeSlug?: string }>();
-  const currentStoreSlug = storeSlug || "style-thread";
+  const { tenant } = useTenant();
+  const currentStoreSlug = storeSlug || tenant?.slug || "style-thread";
   const dispatch = useDispatch<AppDispatch>();
 
   const [loading, setLoading] = useState<boolean>(true);
@@ -130,8 +132,13 @@ const Cart: React.FC = () => {
     return sum + (cartItem.quantity * price);
   }, 0);
 
-  const shippingCost = subtotal > 500 || subtotal === 0 ? 0 : 50;
-  const tax = subtotal * 0.18;
+  // Tenant-scoped delivery fee and GST calculation
+  const freeThreshold = tenant?.settings?.freeShippingThreshold ?? 500;
+  const defaultShippingFee = tenant?.settings?.defaultShippingFee ?? 50;
+  const taxPct = (tenant?.settings?.taxPercentage ?? 18) / 100;
+
+  const shippingCost = subtotal >= freeThreshold || subtotal === 0 ? 0 : defaultShippingFee;
+  const tax = subtotal * taxPct;
   const total = subtotal + shippingCost + tax;
 
   // Loading state

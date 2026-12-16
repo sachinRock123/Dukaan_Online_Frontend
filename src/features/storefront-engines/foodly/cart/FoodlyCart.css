@@ -1,0 +1,138 @@
+/* FOODLY Cloud Kitchen Cart & Checkout Styles */
+.fd-cart-container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 5rem 1.5rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #f4f4f5;
+  background: #121214;
+  min-height: 85vh;
+}
+
+.fd-cart-banner {
+  background: linear-gradient(90deg, #ea580c 0%, #f97316 100%);
+  color: #ffffff;
+  border-radius: 20px;
+  padding: 1.25rem 2rem;
+  margin-bottom: 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  box-shadow: 0 8px 30px rgba(249, 115, 22, 0.3);
+}
+
+.fd-cart-grid {
+  display: grid;
+  grid-template-columns: 1.8fr 1.2fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.fd-cart-card {
+  background: #18181b;
+  border: 1px solid #27272a;
+  border-radius: 24px;
+  padding: 2rem;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.4);
+  margin-bottom: 2rem;
+}
+
+.fd-cart-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #27272a;
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 900;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.fd-meal-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid #27272a;
+  gap: 1rem;
+}
+
+.fd-meal-row:last-child {
+  border-bottom: none;
+}
+
+.fd-qty-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #27272a;
+  border: 1.5px solid #f97316;
+  border-radius: 10px;
+  padding: 3px 8px;
+}
+
+.fd-qty-btn {
+  background: none;
+  border: none;
+  color: #f97316;
+  font-weight: 800;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 2px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fd-tip-btn {
+  background: #27272a;
+  border: 1px solid #3f3f46;
+  border-radius: 10px;
+  padding: 0.5rem 1rem;
+  font-size: 0.825rem;
+  font-weight: 700;
+  color: #d4d4d8;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.fd-tip-btn.active {
+  background: #f97316;
+  color: #ffffff;
+  border-color: #f97316;
+}
+
+.fd-hot-btn {
+  width: 100%;
+  background: #f97316;
+  color: #ffffff;
+  border: none;
+  border-radius: 14px;
+  padding: 1.2rem;
+  font-size: 1rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(249, 115, 22, 0.4);
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.fd-hot-btn:hover {
+  background: #ea580c;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(249, 115, 22, 0.5);
+}
+
+@media (max-width: 900px) {
+  .fd-cart-grid {
+    grid-template-columns: 1fr;
+  }
+}

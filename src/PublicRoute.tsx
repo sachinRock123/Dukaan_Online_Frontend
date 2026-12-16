@@ -1,6 +1,7 @@
 import React from "react";
 import { Navigate } from "react-router-dom";
 import { useAuth } from "./Pages/Login/useAuth";
+import { getStoredToken, decodeAuthToken } from "./Utils/Helper/authHelpers";
 
 interface PublicRouteProps {
   element: React.ComponentType | React.ReactElement;
@@ -19,15 +20,20 @@ const PublicRoute: React.FC<PublicRouteProps> = ({
   portalType = "customer"
 }) => {
   const { token, role, tenantRole, tenantSlug } = useAuth();
+  const activeToken = token || getStoredToken();
+  const activePayload = activeToken ? decodeAuthToken(activeToken) : null;
+  const activeRole = role || (Array.isArray(activePayload?.role) ? activePayload.role[0] : activePayload?.role);
+  const activeTenantRole = tenantRole || activePayload?.tenant_role;
+  const activeTenantSlug = tenantSlug || activePayload?.tenant_slug;
 
-  if (token) {
+  if (activeToken) {
     if (redirectTo) {
       return <Navigate to={redirectTo} replace />;
     }
 
     if (portalType === "super-admin") {
       // Only redirect if already authenticated as SuperAdministrator
-      if (role === "SuperAdministrator") {
+      if (activeRole === "SuperAdministrator" || activePayload?.is_super_admin === "true") {
         return <Navigate to="/super-admin/dashboard" replace />;
       }
       // Otherwise, allow user to log in as Super Admin
@@ -36,28 +42,28 @@ const PublicRoute: React.FC<PublicRouteProps> = ({
 
     if (portalType === "store-admin") {
       // Only redirect if already authenticated as StoreAdmin / Administrator
-      if (role === "Administrator" || role === "SuperAdministrator" || tenantRole === "StoreAdmin") {
-        return <Navigate to={role === "SuperAdministrator" ? "/super-admin/dashboard" : "/admin/dashboard"} replace />;
+      if (activeRole === "Administrator" || activeRole === "SuperAdministrator" || activeTenantRole === "StoreAdmin") {
+        return <Navigate to={activeRole === "SuperAdministrator" ? "/super-admin/dashboard" : "/admin/dashboard"} replace />;
       }
       // Otherwise, allow user to log in as Store Admin
       return React.isValidElement(element) ? element : React.createElement(element);
     }
 
     // Default customer guest route (/store/:storeSlug/signin, signup, etc.)
-    if (role === "SuperAdministrator") {
+    if (activeRole === "SuperAdministrator" || activePayload?.is_super_admin === "true") {
       return <Navigate to="/super-admin/dashboard" replace />;
     }
 
-    if (role === "Administrator" || tenantRole === "StoreAdmin") {
+    if (activeRole === "Administrator" || activeTenantRole === "StoreAdmin") {
       return <Navigate to="/admin/dashboard" replace />;
     }
 
-    if (role === "Seller" || role === "StoreSeller" || tenantRole === "StoreSeller" || tenantRole === "Seller") {
-      const slug = tenantSlug || "style-thread";
+    if (activeRole === "Seller" || activeRole === "StoreSeller" || activeTenantRole === "StoreSeller" || activeTenantRole === "Seller") {
+      const slug = activeTenantSlug || "style-thread";
       return <Navigate to={`/store/${slug}/seller/dashboard`} replace />;
     }
 
-    const slug = tenantSlug || "style-thread";
+    const slug = activeTenantSlug || "style-thread";
     return <Navigate to={`/store/${slug}`} replace />;
   }
 

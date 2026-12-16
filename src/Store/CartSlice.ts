@@ -1,4 +1,4 @@
-import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+﻿import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { getCartCount } from "../Utils/Helper/cartHelpers";
 import { CartItem } from "../Types/Interface/ICart";
 import { initialState } from "../Types/Interface/CartState";

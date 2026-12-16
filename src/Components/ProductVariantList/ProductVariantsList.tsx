@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import { FaPlus, FaTrash } from "react-icons/fa";
 import ProductVariant from "../ProductVariant/ProductVariant";
 import "./ProductVariantsList.css";

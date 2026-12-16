@@ -14,7 +14,7 @@ import {
   EligibleAdminDto,
   TenantMembership,
   StoreAssignRoleDto,
-  TenantAuditLogDto,
+  PagedAuditLogsResultDto,
 } from "../Types/Interface/ITenant";
 import { resolveActiveTenantSlug } from "../Utils/tenantHelper";
 
@@ -264,18 +264,71 @@ export async function revokeTenantRole(
   return response.data;
 }
 
+export interface AuditLogQueryParams {
+  search?: string;
+  action?: string;
+  tenantId?: number;
+  startDate?: string;
+  endDate?: string;
+  page?: number;
+  pageSize?: number;
+}
+
 /**
  * Retrieves audit logs for a specific tenant.
  */
-export async function getTenantAuditLogs(tenantId: number): Promise<TenantAuditLogDto[]> {
-  const response = await tenantApi.get<TenantAuditLogDto[]>(`/api/Tenant/${tenantId}/audit-logs`);
+export async function getTenantAuditLogs(
+  tenantId: number,
+  params?: AuditLogQueryParams
+): Promise<PagedAuditLogsResultDto> {
+  const response = await tenantApi.get<PagedAuditLogsResultDto>(`/api/Tenant/${tenantId}/audit-logs`, { params });
   return response.data;
 }
 
 /**
- * Retrieves platform-wide audit logs (SuperAdministrator only).
+ * Retrieves platform-wide audit logs with search, filtering and pagination (SuperAdministrator only).
  */
-export async function getAllAuditLogs(): Promise<TenantAuditLogDto[]> {
-  const response = await tenantApi.get<TenantAuditLogDto[]>("/api/Tenant/audit-logs");
+export async function getAllAuditLogs(
+  params?: AuditLogQueryParams
+): Promise<PagedAuditLogsResultDto> {
+  const response = await tenantApi.get<PagedAuditLogsResultDto>("/api/Tenant/audit-logs", { params });
+  return response.data;
+}
+
+/**
+ * Retrieves all distinct audit log action types for filter selectors.
+ */
+export async function getAuditLogActions(): Promise<string[]> {
+  const response = await tenantApi.get<string[]>("/api/Tenant/audit-logs/actions");
+  return response.data;
+}
+
+/**
+ * Triggers DNS CNAME and SSL verification for a tenant custom domain.
+ */
+export async function verifyCustomDomain(
+  tenantId: number,
+  customDomain?: string
+): Promise<Tenant> {
+  const response = await tenantApi.post<Tenant>(`/api/Tenant/${tenantId}/verify-domain`, {
+    customDomain,
+  });
+  return response.data;
+}
+
+export interface TenantHoldPayload {
+  putOnHold: boolean;
+  reason: string;
+  notes?: string;
+}
+
+/**
+ * Places an active storefront on hold or reactivates it (Super Administrator only).
+ */
+export async function setTenantHoldStatus(
+  tenantId: number,
+  payload: TenantHoldPayload
+): Promise<Tenant> {
+  const response = await tenantApi.post<Tenant>(`/api/Tenant/${tenantId}/hold`, payload);
   return response.data;
 }

@@ -25,8 +25,17 @@ export const StoreAdminLogin: React.FC = () => {
   const { switchTenant } = useTenant();
   const { showToast } = useToast();
 
-  const [email, setEmail] = useState("admin@urbanthreads.com");
-  const [password, setPassword] = useState("Admin@123");
+  const searchParams = new URLSearchParams(window.location.search);
+  const urlStore = searchParams.get("store") || searchParams.get("tenant") || undefined;
+
+  const [email, setEmail] = useState(() => {
+    if (urlStore === "style-thread") return "seller@stylethread.com";
+    if (urlStore === "fashor-boutique") return "seller@fashor.com";
+    if (urlStore === "fresh-mart") return "kirana.seller@dukaanonline.com";
+    if (urlStore === "foodly-kitchen") return "foodly.seller@dukaanonline.com";
+    return "seller@stylethread.com";
+  });
+  const [password, setPassword] = useState("Seller@123");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -43,21 +52,21 @@ export const StoreAdminLogin: React.FC = () => {
       const res = await authService.storeAdminLogin({
         email: email.trim(),
         password: password,
+        storeSlug: urlStore,
       });
 
       if (res.success && res.content?.token) {
-        setStoredAuth(res.content.token);
+        const targetStore = res.content.activeStoreSlug || urlStore || (email.includes("fashor") ? "fashor-boutique" : "style-thread");
+        setStoredAuth(res.content.token, targetStore);
         setToken(res.content.token);
-
-        const targetStore = res.content.activeStoreSlug || "style-thread";
-        await switchTenant(targetStore);
+        switchTenant(targetStore).catch(() => {});
 
         showToast(
           "success",
           `Signed in as Store Administrator for ${res.content.activeStoreName || targetStore}!`
         );
 
-        navigate("/admin/dashboard");
+        navigate("/admin/dashboard", { replace: true });
       } else {
         setError(res.message || "Store administrator authentication failed.");
         showToast("error", res.message || "Login failed");
@@ -65,6 +74,7 @@ export const StoreAdminLogin: React.FC = () => {
     } catch (err: any) {
       const errMsg =
         err.response?.data?.message ||
+        err.response?.data?.error ||
         (err.response?.status === 403
           ? "Access Denied: You do not have Store Administrator privileges."
           : "Unable to connect to store administration service.");
@@ -171,10 +181,25 @@ export const StoreAdminLogin: React.FC = () => {
           </button>
         </form>
 
-        {/* Verified Merchant Hint */}
-        <div className="storeadmin-hint-box">
-          <span className="storeadmin-hint-label">Demo Merchant Account:</span>
-          <code>admin@urbanthreads.com / Admin@123</code>
+        {/* Verified Merchant Hint with 1-click fill */}
+        <div className="storeadmin-hint-box" style={{ textAlign: "left", fontSize: "0.8rem" }}>
+          <div style={{ fontWeight: 700, marginBottom: "6px", color: "#1e293b" }}>Store Merchant Credentials:</div>
+          <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+            <div
+              style={{ cursor: "pointer", padding: "6px 8px", background: "#f1f5f9", borderRadius: "6px", border: "1px solid #e2e8f0" }}
+              onClick={() => { setEmail("seller@stylethread.com"); setPassword("Seller@123"); }}
+              title="Click to fill StyleThread credentials"
+            >
+              <strong style={{ color: "#0f172a" }}>StyleThread:</strong> <code>seller@stylethread.com</code> / <code>Seller@123</code>
+            </div>
+            <div
+              style={{ cursor: "pointer", padding: "6px 8px", background: "#f1f5f9", borderRadius: "6px", border: "1px solid #e2e8f0" }}
+              onClick={() => { setEmail("seller@fashor.com"); setPassword("Seller@123"); }}
+              title="Click to fill Fashor credentials"
+            >
+              <strong style={{ color: "#be123c" }}>Fashor Boutique:</strong> <code>seller@fashor.com</code> / <code>Seller@123</code>
+            </div>
+          </div>
         </div>
 
         {/* Footer Navigation */}

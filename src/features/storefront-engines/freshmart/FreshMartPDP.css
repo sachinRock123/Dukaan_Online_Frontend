@@ -1,0 +1,461 @@
+/* FreshMart Grocery Product Detail Page Styles */
+.fm-pdp-container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 4rem 1.25rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #1e293b;
+}
+
+.fm-pdp-breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: #64748b;
+  margin-bottom: 1.5rem;
+}
+
+.fm-pdp-breadcrumbs a {
+  color: #166534;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.fm-pdp-breadcrumbs a:hover {
+  text-decoration: underline;
+}
+
+.fm-pdp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 3rem;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 24px;
+  padding: 2.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+/* Gallery Column */
+.fm-pdp-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.fm-pdp-hero-box {
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 20px;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+.fm-pdp-discount-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background: #16a34a;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  box-shadow: 0 2px 6px rgba(22, 163, 74, 0.3);
+}
+
+.fm-pdp-delivery-badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+  font-size: 0.725rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+}
+
+.fm-pdp-hero-emoji {
+  font-size: 140px;
+  transition: transform 0.3s ease;
+  user-select: none;
+}
+
+.fm-pdp-hero-emoji:hover {
+  transform: scale(1.08);
+}
+
+.fm-pdp-hero-img {
+  max-width: 80%;
+  max-height: 340px;
+  object-fit: contain;
+}
+
+.fm-pdp-badges-strip {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.fm-pdp-cert-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #15803d;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.4rem 0.75rem;
+  border-radius: 10px;
+}
+
+/* Info Column */
+.fm-pdp-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.fm-pdp-origin-pill {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #16a34a;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.4rem;
+}
+
+.fm-pdp-title {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 0.5rem 0;
+  line-height: 1.2;
+}
+
+.fm-pdp-harvest-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.8rem;
+  color: #64748b;
+  margin-bottom: 1.25rem;
+}
+
+.fm-pdp-harvest-meta strong {
+  color: #15803d;
+}
+
+/* Pricing Card */
+.fm-pdp-price-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.fm-pdp-current-price {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #0f172a;
+}
+
+.fm-pdp-mrp-price {
+  font-size: 1rem;
+  color: #94a3b8;
+  text-decoration: line-through;
+}
+
+.fm-pdp-unit-label {
+  font-size: 0.85rem;
+  color: #16a34a;
+  font-weight: 700;
+}
+
+/* Unit Weight Selector */
+.fm-pdp-weights-section {
+  margin-bottom: 1.5rem;
+}
+
+.fm-pdp-section-label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #475569;
+  margin-bottom: 0.65rem;
+}
+
+.fm-pdp-weight-chips {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.fm-pdp-weight-chip {
+  padding: 0.65rem 1.15rem;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.fm-pdp-weight-chip:hover {
+  border-color: #16a34a;
+}
+
+.fm-pdp-weight-chip.active {
+  border-color: #16a34a;
+  background: #f0fdf4;
+  box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.2);
+}
+
+.fm-pdp-weight-title {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #0f172a;
+  display: block;
+}
+
+.fm-pdp-weight-chip.active .fm-pdp-weight-title {
+  color: #15803d;
+}
+
+.fm-pdp-weight-price {
+  font-size: 0.75rem;
+  color: #64748b;
+  margin-top: 2px;
+  display: block;
+}
+
+/* Action Row */
+.fm-pdp-cta-row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.fm-pdp-qty-control {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.fm-pdp-qty-btn {
+  background: #f8fafc;
+  border: none;
+  width: 42px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  cursor: pointer;
+  color: #0f172a;
+  transition: background 0.15s;
+}
+
+.fm-pdp-qty-btn:hover {
+  background: #e2e8f0;
+}
+
+.fm-pdp-qty-value {
+  width: 44px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.fm-pdp-add-btn {
+  flex: 1;
+  background: #16a34a;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(22, 163, 74, 0.3);
+  transition: background 0.2s ease;
+}
+
+.fm-pdp-add-btn:hover {
+  background: #15803d;
+}
+
+.fm-pdp-buy-btn {
+  background: #f59e0b;
+  color: #78350f;
+  border: none;
+  border-radius: 12px;
+  padding: 0 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.fm-pdp-buy-btn:hover {
+  background: #d97706;
+  color: #ffffff;
+}
+
+/* Nutrition & Storage Tabs/Boxes */
+.fm-pdp-nutrition-box {
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 1.25rem;
+  background: #f8fafc;
+  margin-bottom: 1.5rem;
+}
+
+.fm-pdp-nutrition-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.fm-nutrition-item {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 0.6rem;
+  text-align: center;
+}
+
+.fm-nutrition-val {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #0f172a;
+  display: block;
+}
+
+.fm-nutrition-lbl {
+  font-size: 0.675rem;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.fm-storage-box {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  color: #1e40af;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+/* Frequently Bought Together Mandi Combo */
+.fm-pdp-combo-section {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 2rem;
+  margin-top: 3rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+.fm-pdp-combo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 2px solid #0f172a;
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.fm-pdp-combo-grid {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  overflow-x: auto;
+  padding-bottom: 1rem;
+}
+
+.fm-pdp-combo-card {
+  width: 170px;
+  flex-shrink: 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.fm-pdp-combo-card img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  background: #f8fafc;
+}
+
+.fm-pdp-combo-plus {
+  font-size: 1.75rem;
+  font-weight: 900;
+  color: #94a3b8;
+  flex-shrink: 0;
+}
+
+.fm-pdp-combo-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 1.5rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.fm-pdp-combo-btn {
+  background: #16a34a;
+  color: #ffffff;
+  border: none;
+  padding: 0.8rem 1.6rem;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 14px rgba(22, 163, 74, 0.35);
+  transition: all 0.2s;
+}
+
+.fm-pdp-combo-btn:hover {
+  background: #15803d;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 900px) {
+  .fm-pdp-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 1.5rem;
+  }
+}

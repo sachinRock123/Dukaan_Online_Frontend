@@ -1,4 +1,4 @@
-import { CartItem } from "../../Types/Interface/ICart";
+﻿import { CartItem } from "../../Types/Interface/ICart";
 
 
 export const getCartCount = (cartItems: CartItem[]): number => {

@@ -1,4 +1,4 @@
-import { configureStore } from "@reduxjs/toolkit";
+﻿import { configureStore } from "@reduxjs/toolkit";
 import entityReducers from "./EntitySlices"; // default export map
 import wishlistReducer from "./WishlistSlice";
 

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+﻿import React, { useState } from "react";
 import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
 import "./StoreAdminLayout.css";
 import brandLogoLight from "../../assets/brand/dukaanonline-logo-light.svg";
@@ -37,7 +37,8 @@ export const StoreAdminLayout: React.FC = () => {
     tenantRole === "Seller";
 
   const effectiveSlug = activeSlug || authTenantSlug || "style-thread";
-  const storeDisplayName = tenant?.storeName || effectiveSlug.replace(/-/g, " ");
+  const storeDisplayName = tenant?.storeName || (effectiveSlug === "style-thread" ? "StyleThread" : "Fashor Boutique & Trends");
+  const storeLogo = tenant?.settings?.logoUrl || (effectiveSlug === "style-thread" ? "/assets/brands/stylethread/stylethread-icon.png" : null);
 
   const handleSignOut = () => {
     logout();
@@ -139,10 +140,55 @@ export const StoreAdminLayout: React.FC = () => {
               <span className="m-store-label">Active Store</span>
               <span className="m-store-live-dot">● Active</span>
             </div>
-            <h4 className="m-store-name" title={storeDisplayName}>
-              {storeDisplayName}
-            </h4>
-            <span className="m-store-slug">/{effectiveSlug}</span>
+            <div style={{ display: "flex", alignItems: "center", gap: "10px", marginTop: "8px" }}>
+              {storeLogo ? (
+                <img
+                  src={storeLogo}
+                  alt={storeDisplayName}
+                  style={{
+                    width: "36px",
+                    height: "36px",
+                    borderRadius: "8px",
+                    objectFit: "contain",
+                    background: "#ffffff",
+                    padding: "3px",
+                    border: "1px solid rgba(255, 255, 255, 0.2)",
+                    flexShrink: 0,
+                  }}
+                  onError={(e) => {
+                    (e.currentTarget as HTMLImageElement).style.display = "none";
+                  }}
+                />
+              ) : (
+                <div
+                  style={{
+                    width: "36px",
+                    height: "36px",
+                    borderRadius: "8px",
+                    background: "rgba(255, 255, 255, 0.12)",
+                    color: "#ffffff",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontWeight: 800,
+                    fontSize: "0.85rem",
+                    flexShrink: 0,
+                  }}
+                >
+                  {storeDisplayName.substring(0, 2).toUpperCase()}
+                </div>
+              )}
+              <div style={{ minWidth: 0, flex: 1 }}>
+                <h4
+                  className="m-store-name"
+                  title={storeDisplayName}
+                  style={{ margin: 0, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}
+                >
+                  {storeDisplayName}
+                </h4>
+                <span className="m-store-slug">/{effectiveSlug}</span>
+              </div>
+            </div>
           </div>
         )}
 
@@ -192,7 +238,18 @@ export const StoreAdminLayout: React.FC = () => {
               <FaBars />
             </button>
             <div className="m-store-badge">
-              <FaStore className="m-store-badge-icon" />
+              {storeLogo ? (
+                <img
+                  src={storeLogo}
+                  alt={storeDisplayName}
+                  style={{ width: "20px", height: "20px", borderRadius: "4px", objectFit: "contain", background: "#ffffff", padding: "1px" }}
+                  onError={(e) => {
+                    (e.currentTarget as HTMLImageElement).style.display = "none";
+                  }}
+                />
+              ) : (
+                <FaStore className="m-store-badge-icon" />
+              )}
               <span>
                 <strong>{storeDisplayName}</strong> ({effectiveSlug})
               </span>

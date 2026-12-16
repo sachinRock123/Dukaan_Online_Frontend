@@ -1,4 +1,4 @@
-export interface WishlistItem {
+﻿export interface WishlistItem {
   wishlistId: number;
   productId: number;
   productName: string;

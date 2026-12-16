@@ -195,6 +195,7 @@ export const StoreSettings: React.FC = () => {
 
   // Settings form state
   const [formData, setFormData] = useState<UpdateTenantSettingsRequest>({
+    storeName: "",
     primaryColor: "#111827",
     accentColor: "#1d4ed8",
     backgroundColor: "#f8fafc",
@@ -215,27 +216,28 @@ export const StoreSettings: React.FC = () => {
 
   // Populate form with active tenant's settings
   useEffect(() => {
-    if (settings) {
+    if (settings || tenant) {
       setFormData({
-        primaryColor: settings.primaryColor || "#111827",
-        accentColor: settings.accentColor || "#1d4ed8",
-        backgroundColor: settings.backgroundColor || "#f8fafc",
-        logoUrl: settings.logoUrl || "",
-        faviconUrl: settings.faviconUrl || "",
-        bannerImageUrl: settings.bannerImageUrl || "",
-        heroTitle: settings.heroTitle || "",
-        heroSubtitle: settings.heroSubtitle || "",
-        supportEmail: settings.supportEmail || "",
-        supportPhone: settings.supportPhone || "",
-        instagramUrl: settings.instagramUrl || "",
-        facebookUrl: settings.facebookUrl || "",
-        currency: settings.currency || "INR",
-        freeShippingThreshold: settings.freeShippingThreshold ?? 500,
-        defaultShippingFee: settings.defaultShippingFee ?? 50,
-        taxPercentage: settings.taxPercentage ?? 18,
+        storeName: tenant?.storeName || "",
+        primaryColor: settings?.primaryColor || "#111827",
+        accentColor: settings?.accentColor || "#1d4ed8",
+        backgroundColor: settings?.backgroundColor || "#f8fafc",
+        logoUrl: settings?.logoUrl || "",
+        faviconUrl: settings?.faviconUrl || "",
+        bannerImageUrl: settings?.bannerImageUrl || "",
+        heroTitle: settings?.heroTitle || "",
+        heroSubtitle: settings?.heroSubtitle || "",
+        supportEmail: settings?.supportEmail || "",
+        supportPhone: settings?.supportPhone || "",
+        instagramUrl: settings?.instagramUrl || "",
+        facebookUrl: settings?.facebookUrl || "",
+        currency: settings?.currency || "INR",
+        freeShippingThreshold: settings?.freeShippingThreshold ?? 500,
+        defaultShippingFee: settings?.defaultShippingFee ?? 50,
+        taxPercentage: settings?.taxPercentage ?? 18,
       });
     }
-  }, [settings]);
+  }, [settings, tenant]);
 
   // Load all tenants for the switcher dropdown
   useEffect(() => {
@@ -665,11 +667,11 @@ export const StoreSettings: React.FC = () => {
     try {
       setLoadingAuditLogs(true);
       if (isSuperAdmin && activeSlug === "style-thread") {
-        const list = await getAllAuditLogs();
-        setAuditLogs(list);
+        const res = await getAllAuditLogs();
+        setAuditLogs(Array.isArray(res) ? res : (res?.items || []));
       } else if (tenant?.tenantId) {
-        const list = await getTenantAuditLogs(tenant.tenantId);
-        setAuditLogs(list);
+        const res = await getTenantAuditLogs(tenant.tenantId);
+        setAuditLogs(Array.isArray(res) ? res : (res?.items || []));
       }
     } catch (err: unknown) {
       console.warn("Could not fetch audit logs:", err);
@@ -772,9 +774,9 @@ export const StoreSettings: React.FC = () => {
               disabled={loadingTenants}
               onChange={(e) => handleTenantSwitch(e.target.value)}
             >
-              <option value="style-thread">Style Thread (style-thread)</option>
+              <option value="dukaanonline">DukaanOnline (dukaanonline)</option>
               {allTenants
-                .filter((t) => t.slug !== "style-thread")
+                .filter((t) => t.slug !== "dukaanonline")
                 .map((t) => (
                   <option key={t.tenantId} value={t.slug}>
                     {t.storeName} ({t.slug})
@@ -1161,15 +1163,17 @@ export const StoreSettings: React.FC = () => {
 
               <div className="store-settings-grid">
                 <div className="store-settings-field">
-                  <label>Store Name</label>
+                  <label htmlFor="storeName">Brand / Store Name</label>
                   <input
                     type="text"
-                    disabled
-                    value={tenant?.storeName || ""}
-                    className="store-settings-input disabled"
-                    title="Store name is managed via Tenant registration"
+                    id="storeName"
+                    name="storeName"
+                    value={formData.storeName || ""}
+                    onChange={handleInputChange}
+                    placeholder="e.g. StyleThread"
+                    className="store-settings-input"
                   />
-                  <span className="field-hint">Brand name registered for this tenant.</span>
+                  <span className="field-hint">Public brand name displayed across the header, navigation, and footer.</span>
                 </div>
 
                 <div className="store-settings-field">
@@ -2110,6 +2114,20 @@ export const StoreSettings: React.FC = () => {
                   />
                 </div>
 
+                <div className="store-settings-field">
+                  <label htmlFor="newLogoUrl">Brand Logo URL (Optional)</label>
+                  <input
+                    type="text"
+                    id="newLogoUrl"
+                    name="logoUrl"
+                    value={newTenantData.logoUrl}
+                    onChange={handleNewTenantChange}
+                    placeholder="e.g. /assets/brands/stylethread/stylethread-logo.png"
+                    className="store-settings-input"
+                  />
+                  <span className="field-hint">Public logo displayed across storefront navigation and receipts.</span>
+                </div>
+
                 <div className="color-row">
                   <div className="store-settings-field">
                     <label>Initial Primary Color</label>
@@ -2262,7 +2280,7 @@ export const StoreSettings: React.FC = () => {
                     name="contactEmail"
                     value={newRequestData.contactEmail}
                     onChange={handleRequestDataChange}
-                    placeholder="store-admin@stylethread.com"
+                    placeholder="store-admin@dukaanonline.com"
                     className="store-settings-input"
                   />
                 </div>
@@ -2386,7 +2404,7 @@ export const StoreSettings: React.FC = () => {
                     }
                     placeholder={
                       reviewModal.action === "approve"
-                        ? "e.g. Welcome to Style Thread Platform! Default settings and catalog configured."
+                        ? "e.g. Welcome to DukaanOnline Platform! Default settings and catalog configured."
                         : "e.g. Desired slug conflicts with existing brand trademark. Please re-apply with alternate name."
                     }
                     className="store-settings-textarea"

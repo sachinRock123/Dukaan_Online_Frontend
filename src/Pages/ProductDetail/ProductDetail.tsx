@@ -5,6 +5,7 @@ import Loader from "../../Shared/Loader";
 import ProductCard from "../../Components/ProductCard/ProductCard";
 import ProductReviews from "../../Components/Reviews/ProductReviews";
 import SizeGuideModal from "../../Components/SizeGuide/SizeGuideModal";
+import LoginModal from "../../Components/LoginModal/LoginModal";
 import CompleteTheLook from "../../Components/CrossSell/CompleteTheLook";
 import "./ProductDetail.css";
 import { AppDispatch, RootState } from "../../Store/ConfigureStore";
@@ -79,6 +80,8 @@ const ProductDetail: React.FC = () => {
   );
   const [sizeSelectionError, setSizeSelectionError] = useState<boolean>(false);
   const [isSizeGuideOpen, setIsSizeGuideOpen] = useState<boolean>(false);
+  const [isLoginModalOpen, setIsLoginModalOpen] = useState<boolean>(false);
+  const [pendingAction, setPendingAction] = useState<"ADD_TO_CART" | "BUY_NOW" | null>(null);
 
   /** 🔹 Sync local storage */
   const syncLocalStorage = (cart: CartItem[]) => {
@@ -157,7 +160,7 @@ const ProductDetail: React.FC = () => {
     setSizeSelectionError(false);
   };
 
-  const handleAddToCart = async (): Promise<boolean> => {
+  const handleAddToCart = async (explicitCustomerId?: number | React.MouseEvent): Promise<boolean> => {
     if (!selectedSize || !fetchProduct || !selectedColorVariant) {
       setSizeSelectionError(true);
       return false;
@@ -166,16 +169,19 @@ const ProductDetail: React.FC = () => {
       showToast("error", "Sorry, this item is currently out of stock.");
       return false;
     }
-    if (!customerId) {
-      showToast("error", "Please login first.");
-      navigate(`/store/${currentStoreSlug}/signin`);
+
+    const activeCustId = typeof explicitCustomerId === "number" ? explicitCustomerId : customerId;
+    if (!activeCustId) {
+      showToast("info", "Please sign in to add this item to your cart.");
+      setPendingAction("ADD_TO_CART");
+      setIsLoginModalOpen(true);
       return false;
     }
 
     try {
       const entity: CartItem = {
         cartId: existingCartItem?.cartId || 0,
-        customerId,
+        customerId: activeCustId,
         productId: fetchProduct.productId,
         quantity: (existingCartItem?.quantity || 0) + 1
       };
@@ -193,7 +199,7 @@ const ProductDetail: React.FC = () => {
 
       if (response && response.success) {
         const refreshedCart = (await dispatch(
-          fetchCart({ customerId })
+          fetchCart({ customerId: activeCustId })
         ).unwrap()) as GenericResponse<CartItem[]>;
         if (refreshedCart.success && refreshedCart.content) {
           const cartArray = Array.isArray(refreshedCart.content)
@@ -275,8 +281,43 @@ const ProductDetail: React.FC = () => {
       showToast("error", "Sorry, this item is currently out of stock.");
       return;
     }
+    if (!selectedSize || !fetchProduct || !selectedColorVariant) {
+      setSizeSelectionError(true);
+      return;
+    }
+    if (!customerId) {
+      showToast("info", "Please sign in to proceed with checkout.");
+      setPendingAction("BUY_NOW");
+      setIsLoginModalOpen(true);
+      return;
+    }
     const added = await handleAddToCart();
     if (added && selectedSize) navigate(`/store/${currentStoreSlug}/cart`);
+  };
+
+  const handleAuthSuccess = async () => {
+    setIsLoginModalOpen(false);
+    const token = getStoredToken();
+    if (!token) return;
+
+    try {
+      const decoded = jwtDecode<CustomerData>(token);
+      const newCustId = Number(decoded.userId);
+      setCustomerId(newCustId);
+
+      if (pendingAction === "ADD_TO_CART") {
+        await handleAddToCart(newCustId);
+      } else if (pendingAction === "BUY_NOW") {
+        const added = await handleAddToCart(newCustId);
+        if (added && selectedSize) {
+          navigate(`/store/${currentStoreSlug}/cart`);
+        }
+      }
+    } catch (err) {
+      console.error("Auth decoding error after modal login:", err);
+    } finally {
+      setPendingAction(null);
+    }
   };
 
   const handleToggleWishlist = async () => {
@@ -357,7 +398,7 @@ const ProductDetail: React.FC = () => {
         </section>
 
         <section className="product-info">
-          <p className="product-info__eyebrow">Style Thread collection</p>
+          <p className="product-info__eyebrow">Featured Collection</p>
           <div className="product-info__heading">
             <h1>{fetchProduct.name}</h1>
             {typeof selectedColorVariant?.discount === "number" && selectedColorVariant.discount > 0 && (
@@ -540,6 +581,16 @@ const ProductDetail: React.FC = () => {
         isOpen={isSizeGuideOpen}
         onClose={() => setIsSizeGuideOpen(false)}
         productName={fetchProduct.name}
+      />
+
+      {/* Mandatory Customer Authentication Guard */}
+      <LoginModal
+        isOpen={isLoginModalOpen}
+        onClose={() => {
+          setIsLoginModalOpen(false);
+          setPendingAction(null);
+        }}
+        onSuccess={handleAuthSuccess}
       />
     </>
   );

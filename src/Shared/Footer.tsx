@@ -16,7 +16,7 @@ const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
   const { tenant, settings } = useTenant();
 
-  const storeName = tenant?.storeName || "Style Thread";
+  const storeName = tenant?.storeName || "DukaanOnline";
   const currencySymbol = settings?.currency === "INR" || !settings?.currency ? "₹" : `${settings.currency} `;
   const freeShippingThreshold = settings?.freeShippingThreshold ?? 500;
 
@@ -27,7 +27,7 @@ const Footer: React.FC = () => {
         <div className="footer-section footer-section--brand">
           <div className="footer-brand-title">{storeName}</div>
           <p className="footer-text">
-            Discover contemporary clothing and curated fashion collections. Quality apparel designed for everyday elegance and comfort.
+            Discover quality products, curated collections, and exceptional service tailored for your everyday needs.
           </p>
           <div className="footer-trust-badges">
             <span className="footer-trust-badge">

@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import LoadingBar, { LoadingBarRef } from "react-top-loading-bar";
 import React from "react";
 import { useToast } from "./Utils/Helper/ToastNotifications";
+import { getStoredToken, decodeAuthToken } from "./Utils/Helper/authHelpers";
 
 interface ProtectedRouteProps {
   element?: React.ComponentType<any> | React.FC<any>;
@@ -17,25 +18,31 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   children,
   allowedRoles
 }) => {
-  const { role, tenantRole, token } = useAuth();
+  const { role, roles = [], tenantRole, token } = useAuth();
   const location = useLocation();
   const loadingRef = useRef<LoadingBarRef | null>(null);
   const [redirect, setRedirect] = useState(false);
   const { showToast } = useToast();
 
+  const activeToken = token || getStoredToken();
+
   useEffect(() => {
-    if (!token) {
+    if (!activeToken) {
       loadingRef.current?.continuousStart();
-      showToast("error", "Please sign in to access this area.");
       const timer = setTimeout(() => {
-        loadingRef.current?.complete();
-        setRedirect(true);
+        // Double-check latest token from storage before showing unauthorized toast or redirecting
+        const latestToken = getStoredToken();
+        if (!latestToken) {
+          showToast("error", "Please sign in to access this area.");
+          loadingRef.current?.complete();
+          setRedirect(true);
+        }
       }, 400);
       return () => clearTimeout(timer);
     }
-  }, [token, showToast]);
+  }, [activeToken, showToast]);
 
-  if (!token) {
+  if (!activeToken) {
     if (redirect) {
       const path = location.pathname;
 
@@ -61,7 +68,24 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   }
 
   // Check role-based permission
-  const userRoles = [role, tenantRole].filter(Boolean) as string[];
+  const activePayload = decodeAuthToken(activeToken);
+  const payloadRoles = Array.isArray(activePayload?.role)
+    ? activePayload.role
+    : activePayload?.role
+    ? [activePayload.role]
+    : [];
+
+  const userRoles = Array.from(
+    new Set([
+      ...roles,
+      ...payloadRoles,
+      role,
+      tenantRole,
+      activePayload?.tenant_role,
+      activePayload?.is_super_admin === "true" ? "SuperAdministrator" : null,
+    ].filter(Boolean))
+  ) as string[];
+
   const hasAccess = allowedRoles.some((r) => userRoles.includes(r));
   if (!hasAccess) {
     return <NoContentFound />;

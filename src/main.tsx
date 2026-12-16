@@ -8,6 +8,11 @@ import { TenantProvider } from "./Context/TenantContext";
 import { BrowserRouter } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import axios from "axios";
+import { API_BASE_URL } from "./config/api";
+
+// Set global base URL for all direct axios calls
+axios.defaults.baseURL = API_BASE_URL;
 
 createRoot(document.getElementById("root")!).render(
   <Provider store={store}>

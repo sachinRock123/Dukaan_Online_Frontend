@@ -201,11 +201,11 @@ export const Auth: React.FC<AuthProps> = ({ mode }) => {
       </div>
       <div className="auth-right">
         <div className="auth-header">
-          <h2>{isSignIn ? `Welcome to ${tenant?.storeName || "Style Thread"}` : `Join ${tenant?.storeName || "Style Thread"}`}</h2>
+          <h2>{isSignIn ? `Welcome to ${tenant?.storeName || "DukaanOnline"}` : `Join ${tenant?.storeName || "DukaanOnline"}`}</h2>
           <p className="auth-description">
             {isSignIn
-              ? `Sign in to access your ${tenant?.storeName || "Style Thread"} account`
-              : `Create an account to shop at ${tenant?.storeName || "Style Thread"}`}
+              ? `Sign in to access your ${tenant?.storeName || "DukaanOnline"} account`
+              : `Create an account to shop at ${tenant?.storeName || "DukaanOnline"}`}
           </p>
         </div>
         <form className="auth-form" onSubmit={handleSubmit} aria-busy={loading}>

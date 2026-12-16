@@ -248,7 +248,7 @@ const OrderReview: React.FC<Props> = ({
         key: order.keyId,
         amount: order.amount,
         currency: order.currency,
-        name: "Style Thread",
+        name: "DukaanOnline",
         description: appliedCoupon
           ? `Order payment (Coupon ${appliedCoupon.code} applied)`
           : "Order payment",
@@ -345,7 +345,7 @@ const OrderReview: React.FC<Props> = ({
             Your payment of <strong>₹{finalTotal.toFixed(2)}</strong> was received by Razorpay (Payment Reference: <code>{failedPaymentId}</code>), but our server encountered an error while saving your order.
           </p>
           <p style={{ margin: 0, fontSize: "0.9rem", fontWeight: 600 }}>
-            Please <strong>DO NOT</strong> attempt to pay again. Please reach out to support at <em>support@stylethread.com</em> quoting your Payment Reference for immediate fulfillment or refund.
+            Please <strong>DO NOT</strong> attempt to pay again. Please reach out to support at <em>support@dukaanonline.com</em> quoting your Payment Reference for immediate fulfillment or refund.
           </p>
         </div>
       )}

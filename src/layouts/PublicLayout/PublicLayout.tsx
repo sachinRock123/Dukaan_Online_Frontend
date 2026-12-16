@@ -57,7 +57,7 @@ export const PublicLayout: React.FC = () => {
                     `public-nav-link ${isActive ? "active" : ""}`
                   }
                 >
-                  Services
+                  Solutions
                 </NavLink>
               </li>
               <li>
@@ -113,19 +113,15 @@ export const PublicLayout: React.FC = () => {
             </ul>
           </nav>
 
-          {/* Header Action CTAs (Strictly public and merchant sign-in) */}
+          {/* Header Action CTAs (Strictly public and lead generation - no admin login buttons) */}
           <div className="public-header-actions">
             <Link to="/apply/status" className="btn-track-status">
               <FaSearch size={12} />
               <span>Track Application</span>
             </Link>
-            <Link to="/admin/login" className="btn-merchant-signin" title="Store Owner Portal Login">
-              <FaStore size={12} />
-              <span>Merchant Sign In</span>
-            </Link>
             <Link to="/apply" className="btn-apply-cta">
               <FaRocket size={13} />
-              <span>Apply for a Store</span>
+              <span>Get Your Online Store</span>
             </Link>
             <button
               className="public-mobile-toggle"
@@ -157,7 +153,7 @@ export const PublicLayout: React.FC = () => {
               }
               onClick={closeMenu}
             >
-              Services
+              Solutions
             </NavLink>
             <NavLink
               to="/how-it-works"
@@ -215,20 +211,12 @@ export const PublicLayout: React.FC = () => {
                 <span>Track Application</span>
               </Link>
               <Link
-                to="/admin/login"
-                className="btn-merchant-signin"
-                onClick={closeMenu}
-              >
-                <FaStore size={12} />
-                <span>Merchant Sign In</span>
-              </Link>
-              <Link
                 to="/apply"
                 className="btn-apply-cta"
                 onClick={closeMenu}
               >
                 <FaRocket size={13} />
-                <span>Apply for a Store</span>
+                <span>Get Your Online Store</span>
               </Link>
             </div>
           </div>
@@ -252,9 +240,9 @@ export const PublicLayout: React.FC = () => {
                 className="public-footer-logo"
               />
               <p className="public-footer-tagline">
-                The enterprise multi-tenant e-commerce platform empowering businesses
-                to launch, manage, and scale branded online storefronts with turnkey
-                infrastructure.
+                The enterprise multi-tenant e-commerce platform empowering offline shopkeepers
+                and independent retailers to launch, manage, and scale branded online storefronts
+                with turnkey infrastructure.
               </p>
               <div className="public-footer-badges">
                 <span className="footer-badge">
@@ -264,7 +252,7 @@ export const PublicLayout: React.FC = () => {
                   <FaCheckCircle size={11} /> 99.9% Uptime SLA
                 </span>
                 <span className="footer-badge">
-                  <FaStore size={11} /> Turnkey Provisioning
+                  <FaStore size={11} /> Multi-Industry Engines
                 </span>
               </div>
             </div>
@@ -275,7 +263,7 @@ export const PublicLayout: React.FC = () => {
               <ul className="public-footer-links">
                 <li>
                   <Link to="/services" className="public-footer-link">
-                    <FaArrowRight size={10} /> Services & Capabilities
+                    <FaArrowRight size={10} /> Industry Solutions
                   </Link>
                 </li>
                 <li>
@@ -317,12 +305,12 @@ export const PublicLayout: React.FC = () => {
                 </li>
                 <li>
                   <Link to="/contact" className="public-footer-link">
-                    <FaArrowRight size={10} /> Merchant Inquiries
+                    <FaArrowRight size={10} /> Schedule a Consultation Call
                   </Link>
                 </li>
                 <li>
                   <Link to="/how-it-works" className="public-footer-link">
-                    <FaArrowRight size={10} /> Onboarding Roadmap
+                    <FaArrowRight size={10} /> 4-Step Onboarding Journey
                   </Link>
                 </li>
               </ul>

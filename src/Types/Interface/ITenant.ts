@@ -24,6 +24,17 @@ export enum TenantStatus {
   Active = 1,
   Suspended = 2,
   SetupPending = 3,
+  OnHold = 4,
+}
+
+export enum IndustryType {
+  KiranaGrocery = 1,
+  ClothingFashion = 2,
+  FoodRestaurant = 3,
+  Electronics = 4,
+  Pharmacy = 5,
+  Hardware = 6,
+  Other = 99,
 }
 
 export interface Tenant {
@@ -31,17 +42,27 @@ export interface Tenant {
   slug: string;
   storeName: string;
   customDomain?: string | null;
+  isCnameVerified?: boolean;
+  sslStatus?: string;
+  lastDnsCheckAt?: string | null;
+  dnsVerificationDetails?: string | null;
+  expectedCnameTarget?: string;
   ownerCustomerId?: number | null;
   status: TenantStatus;
   createdAt: string;
   activatedAt?: string | null;
   suspendedAt?: string | null;
   suspensionReason?: string | null;
+  suspensionNotes?: string | null;
+  suspendedByUserId?: number | null;
+  industryType?: IndustryType;
+  primaryDomain?: string | null;
   sourceApplicationId?: number | null;
   settings?: TenantSettings | null;
 }
 
 export interface UpdateTenantSettingsRequest {
+  storeName?: string;
   logoUrl?: string | null;
   faviconUrl?: string | null;
   primaryColor?: string;
@@ -76,6 +97,27 @@ export enum StoreRequestStatus {
   Rejected = 3,
   InformationRequired = 4,
   UnderReview = 5,
+  DemoScheduled = 6,
+  DemoCompleted = 7,
+  ProposalSent = 8,
+  Active = 9,
+}
+
+export interface DemoBookingSummary {
+  bookingId: number;
+  referenceNumber: string;
+  storeRequestId?: number | null;
+  applicantName: string;
+  applicantEmail: string;
+  applicantPhone: string;
+  businessName: string;
+  industryCategory: string;
+  scheduledAt: string;
+  timeZone: string;
+  meetingLink?: string | null;
+  status: string;
+  adminNotes?: string | null;
+  recommendedTemplate?: string | null;
 }
 
 export interface StoreRequest {
@@ -90,6 +132,7 @@ export interface StoreRequest {
   storeName: string;
   desiredSlug: string;
   customDomain?: string | null;
+  logoUrl?: string | null;
   businessDescription?: string | null;
   ownerFirstName: string;
   ownerLastName: string;
@@ -97,6 +140,8 @@ export interface StoreRequest {
   contactPhone: string;
   requesterUserId?: number | null;
   requesterEmail?: string;
+  selectedSellingCategoriesJson?: string | null;
+  selectedCategoryIds?: number[];
   status: StoreRequestStatus;
   statusName?: string;
   adminNotes?: string | null;
@@ -122,12 +167,15 @@ export interface CreateStoreRequestDto {
   storeName: string;
   desiredSlug: string;
   customDomain?: string;
+  logoUrl?: string;
   businessDescription?: string;
   ownerFirstName: string;
   ownerLastName: string;
   contactEmail: string;
   contactPhone: string;
   requesterUserId?: number;
+  selectedCategoryIds?: number[];
+  selectedSellingCategoriesJson?: string;
 }
 
 export interface ResubmitStoreRequestDto {
@@ -159,6 +207,8 @@ export interface ReviewStoreRequestDto {
   adminFirstName?: string;
   adminLastName?: string;
   adminPassword?: string;
+  assignedIndustryType?: IndustryType;
+  subdomain?: string;
 }
 
 export interface AssignStoreAdminDto {
@@ -186,6 +236,7 @@ export interface StoreApplicationStatusDto {
   resubmittedAt?: string | null;
   createdTenantSlug?: string | null;
   customDomain?: string | null;
+  demoBooking?: DemoBookingSummary | null;
 }
 
 export interface CheckSlugResult {
@@ -230,10 +281,21 @@ export interface TenantAuditLogDto {
   auditLogId: number;
   tenantId: number;
   tenantSlug: string;
+  storeName?: string;
   actorUserId?: number | null;
   actorEmail: string;
   action: string;
   details?: string;
   ipAddress?: string;
+  previousStateJson?: string | null;
+  newStateJson?: string | null;
   createdAt: string;
+}
+
+export interface PagedAuditLogsResultDto {
+  items: TenantAuditLogDto[];
+  totalCount: number;
+  page: number;
+  pageSize: number;
+  totalPages: number;
 }

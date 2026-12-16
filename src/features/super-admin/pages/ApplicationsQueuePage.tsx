@@ -12,6 +12,7 @@ import {
   StoreRequest,
   StoreRequestStatus,
   EligibleAdminDto,
+  IndustryType,
 } from "../../../Types/Interface/ITenant";
 import { useToast } from "../../../Utils/Helper/ToastNotifications";
 import {
@@ -35,6 +36,11 @@ import {
   FaHourglassHalf,
   FaTimesCircle,
   FaCheckCircle,
+  FaAppleAlt,
+  FaTshirt,
+  FaUtensils,
+  FaThLarge,
+  FaTable,
 } from "react-icons/fa";
 
 export const ApplicationsQueuePage: React.FC = () => {
@@ -44,6 +50,7 @@ export const ApplicationsQueuePage: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [statusFilter, setStatusFilter] = useState<string>("ALL");
   const [searchQuery, setSearchQuery] = useState<string>("");
+  const [viewMode, setViewMode] = useState<"kanban" | "table">("kanban");
 
   // Review Drawer / Modal
   const [selectedReq, setSelectedReq] = useState<StoreRequest | null>(null);
@@ -57,6 +64,8 @@ export const ApplicationsQueuePage: React.FC = () => {
   const [rejectReason, setRejectReason] = useState<string>("");
   const [confirmApprove, setConfirmApprove] = useState<boolean>(false);
   const [confirmReject, setConfirmReject] = useState<boolean>(false);
+  const [assignedIndustry, setAssignedIndustry] = useState<IndustryType>(IndustryType.ClothingFashion);
+  const [assignedSubdomain, setAssignedSubdomain] = useState<string>("");
 
   const { showToast } = useToast();
 
@@ -99,6 +108,17 @@ export const ApplicationsQueuePage: React.FC = () => {
     setRejectReason(req.rejectionReason || "");
     setConfirmApprove(false);
     setConfirmReject(false);
+
+    // Automatically infer industry storefront pattern from business category
+    const cat = (req.businessCategory || "").toLowerCase();
+    if (cat.includes("kirana") || cat.includes("grocery")) {
+      setAssignedIndustry(IndustryType.KiranaGrocery);
+    } else if (cat.includes("food") || cat.includes("restaurant")) {
+      setAssignedIndustry(IndustryType.FoodRestaurant);
+    } else {
+      setAssignedIndustry(IndustryType.ClothingFashion);
+    }
+    setAssignedSubdomain(`${req.desiredSlug || "store"}.dukaanonline.com`);
   };
 
   const closeModal = () => {
@@ -119,6 +139,8 @@ export const ApplicationsQueuePage: React.FC = () => {
       await approveStoreRequest(selectedReq.storeRequestId, {
         adminNotes: adminNotes || "Approved by Super Administrator",
         assignAdminUserId: selectedAdminId ? Number(selectedAdminId) : undefined,
+        assignedIndustryType: assignedIndustry,
+        subdomain: assignedSubdomain.trim() || undefined,
       });
 
       if (selectedAdminId) {
@@ -223,6 +245,46 @@ export const ApplicationsQueuePage: React.FC = () => {
     return statusMatch && queryMatch;
   });
 
+  const getCategoryIcon = (category?: string) => {
+    const cat = (category || "").toLowerCase();
+    if (cat.includes("grocery") || cat.includes("kirana")) return <FaAppleAlt style={{ color: "#16a34a" }} />;
+    if (cat.includes("food") || cat.includes("restaurant") || cat.includes("kitchen")) return <FaUtensils style={{ color: "#ea580c" }} />;
+    return <FaTshirt style={{ color: "#0284c7" }} />;
+  };
+
+  const kanbanColumns = [
+    {
+      id: "pending",
+      title: "New Applications",
+      className: "col-pending",
+      match: (s: string) => s === "PENDING",
+    },
+    {
+      id: "review",
+      title: "Under Review / Demo",
+      className: "col-review",
+      match: (s: string) => s === "UNDER_REVIEW" || s === "DEMOSCHEDULED" || s === "DEMO_SCHEDULED",
+    },
+    {
+      id: "info",
+      title: "Info Required",
+      className: "col-info",
+      match: (s: string) => s === "INFO_REQUIRED",
+    },
+    {
+      id: "approved",
+      title: "Approved & Active",
+      className: "col-approved",
+      match: (s: string) => s === "APPROVED",
+    },
+    {
+      id: "rejected",
+      title: "Rejected",
+      className: "col-rejected",
+      match: (s: string) => s === "REJECTED",
+    },
+  ];
+
   return (
     <div className="sa-page-container">
       {/* Header */}
@@ -235,6 +297,27 @@ export const ApplicationsQueuePage: React.FC = () => {
           </p>
         </div>
         <div className="sa-header-actions">
+          <div className="sa-view-toggle">
+            <button
+              type="button"
+              className={`sa-view-toggle-btn ${viewMode === "kanban" ? "active" : ""}`}
+              onClick={() => setViewMode("kanban")}
+              title="Kanban Board View"
+            >
+              <FaThLarge size={13} />
+              <span>Kanban</span>
+            </button>
+            <button
+              type="button"
+              className={`sa-view-toggle-btn ${viewMode === "table" ? "active" : ""}`}
+              onClick={() => setViewMode("table")}
+              title="Table View"
+            >
+              <FaTable size={13} />
+              <span>Table</span>
+            </button>
+          </div>
+
           <button
             onClick={loadRequests}
             className="btn-sa-secondary"
@@ -405,147 +488,248 @@ export const ApplicationsQueuePage: React.FC = () => {
           </div>
         </div>
 
-        {/* Requests Table */}
-        <div className="sa-table-responsive">
-          <table className="sa-table">
-            <thead>
-              <tr>
-                <th className="col-app-ref">Reference</th>
-                <th className="col-app-store">Store / Brand</th>
-                <th className="col-app-slug">Desired Slug</th>
-                <th className="col-app-owner">Owner & Contact</th>
-                <th className="col-app-scale">Scale</th>
-                <th className="col-app-status">Status</th>
-                <th className="col-app-actions">Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {loading && requests.length === 0 ? (
-                // Skeleton loading rows
-                Array.from({ length: 5 }).map((_, idx) => (
-                  <tr key={`skel-${idx}`}>
-                    <td>
-                      <div className="sa-skeleton-box" style={{ width: "90px" }} />
-                    </td>
-                    <td>
-                      <div className="sa-skeleton-box" style={{ width: "130px" }} />
-                      <div className="sa-skeleton-box sm" />
-                    </td>
-                    <td>
-                      <div className="sa-skeleton-box" style={{ width: "80px" }} />
-                    </td>
-                    <td>
-                      <div className="sa-skeleton-box" style={{ width: "110px" }} />
-                      <div className="sa-skeleton-box sm" />
-                    </td>
-                    <td>
-                      <div className="sa-skeleton-box" style={{ width: "65px" }} />
-                    </td>
-                    <td>
-                      <div className="sa-skeleton-box pill" />
-                    </td>
-                    <td style={{ textAlign: "center" }}>
-                      <div className="sa-skeleton-box" style={{ width: "70px", margin: "0 auto" }} />
-                    </td>
-                  </tr>
-                ))
-              ) : filteredRequests.length > 0 ? (
-                filteredRequests.map((req) => {
-                  const status = getStatusString(req);
-                  const isPendingOrInfo = status === "PENDING" || status === "INFO_REQUIRED" || status === "UNDER_REVIEW";
-                  return (
-                    <tr key={req.storeRequestId}>
-                      <td data-label="Reference" className="col-app-ref" title={req.referenceNumber || `#REQ-${req.storeRequestId}`}>
-                        <strong style={{ fontFamily: "monospace", color: "#0f766e" }}>
-                          {req.referenceNumber || `#REQ-${req.storeRequestId}`}
-                        </strong>
-                        <div style={{ fontSize: "0.725rem", color: "#94a3b8" }}>
-                          {req.createdAt ? new Date(req.createdAt).toLocaleDateString() : ""}
-                        </div>
-                      </td>
+        {/* View Mode Switching: Kanban Board vs Table */}
+        {viewMode === "kanban" ? (
+          <div className="sa-kanban-board">
+            {kanbanColumns.map((col) => {
+              const colItems = filteredRequests.filter((r) => col.match(getStatusString(r)));
+              return (
+                <div key={col.id} className={`sa-kanban-column ${col.className}`}>
+                  <div className="sa-kanban-header">
+                    <span>{col.title}</span>
+                    <span className="sa-kanban-counter">{colItems.length}</span>
+                  </div>
+                  <div className="sa-kanban-cards">
+                    {loading && requests.length === 0 ? (
+                      <div style={{ padding: "1.5rem", textAlign: "center" }}>
+                        <FaSpinner className="fa-spin" style={{ color: "#0d9488" }} />
+                      </div>
+                    ) : colItems.length === 0 ? (
+                      <div className="sa-kanban-empty">No applications in this stage</div>
+                    ) : (
+                      colItems.map((req) => {
+                        const status = getStatusString(req);
+                        return (
+                          <div
+                            key={req.storeRequestId}
+                            className="sa-kanban-card"
+                            onClick={() => openReviewModal(req, "approve")}
+                          >
+                            <div className="sa-kanban-card-top">
+                              <div className="sa-kanban-card-ref">
+                                {req.referenceNumber || `#REQ-${req.storeRequestId}`}
+                              </div>
+                              <div className="sa-kanban-card-category">
+                                {getCategoryIcon(req.businessCategory)}
+                                <span>{req.businessCategory || "Retail"}</span>
+                              </div>
+                            </div>
 
-                      <td data-label="Store / Brand" className="col-app-store" title={req.businessName || req.storeName}>
-                        <div style={{ fontWeight: 700, color: "#0f172a", textOverflow: "ellipsis", overflow: "hidden", whiteSpace: "nowrap" }}>
-                          {req.businessName || req.storeName}
-                        </div>
-                        <div style={{ fontSize: "0.75rem", color: "#64748b", textOverflow: "ellipsis", overflow: "hidden", whiteSpace: "nowrap" }}>
-                          {req.businessCategory || "General Fashion"}
-                        </div>
-                      </td>
+                            <div className="sa-kanban-card-title">
+                              {req.businessName || req.storeName}
+                            </div>
 
-                      <td data-label="Desired Slug" className="col-app-slug" title={`/${req.desiredSlug || req.storeName?.toLowerCase()}`}>
-                        <code style={{ color: "#ea580c" }}>
-                          /{req.desiredSlug || req.storeName?.toLowerCase()}
-                        </code>
-                        {req.customDomain && (
-                          <div style={{ fontSize: "0.7rem", color: "#64748b" }} title={req.customDomain}>
-                            {req.customDomain}
+                            <div className="sa-kanban-card-slug">
+                              /{req.desiredSlug || req.storeName?.toLowerCase()}
+                            </div>
+
+                            <div className="sa-kanban-card-meta">
+                              <div>
+                                <strong>Owner:</strong>{" "}
+                                {req.ownerFirstName || req.ownerLastName
+                                  ? `${req.ownerFirstName || ""} ${req.ownerLastName || ""}`.trim()
+                                  : "Applicant"}
+                              </div>
+                              <div>
+                                <strong>Email:</strong> {req.contactEmail || "—"}
+                              </div>
+                              {req.contactPhone && (
+                                <div>
+                                  <strong>Phone:</strong> {req.contactPhone}
+                                </div>
+                              )}
+                              {req.estimatedInventoryScale && (
+                                <div>
+                                  <strong>Scale:</strong> {req.estimatedInventoryScale}
+                                </div>
+                              )}
+                            </div>
+
+                            <div
+                              className="sa-kanban-card-actions"
+                              onClick={(e) => e.stopPropagation()}
+                            >
+                              <button
+                                type="button"
+                                className="btn-kanban-action"
+                                onClick={() => openReviewModal(req, "approve")}
+                              >
+                                Review Dossier
+                              </button>
+                              {status !== "APPROVED" && (
+                                <button
+                                  type="button"
+                                  className="btn-kanban-action approve-btn"
+                                  onClick={() => openReviewModal(req, "approve")}
+                                  title="Provision Store"
+                                >
+                                  <FaCheck size={10} />
+                                  <span>Approve</span>
+                                </button>
+                              )}
+                            </div>
                           </div>
-                        )}
+                        );
+                      })
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        ) : (
+          /* Requests Table */
+          <div className="sa-table-responsive">
+            <table className="sa-table">
+              <thead>
+                <tr>
+                  <th className="col-app-ref">Reference</th>
+                  <th className="col-app-store">Store / Brand</th>
+                  <th className="col-app-slug">Desired Slug</th>
+                  <th className="col-app-owner">Owner & Contact</th>
+                  <th className="col-app-scale">Scale</th>
+                  <th className="col-app-status">Status</th>
+                  <th className="col-app-actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {loading && requests.length === 0 ? (
+                  // Skeleton loading rows
+                  Array.from({ length: 5 }).map((_, idx) => (
+                    <tr key={`skel-${idx}`}>
+                      <td>
+                        <div className="sa-skeleton-box" style={{ width: "90px" }} />
                       </td>
-
-                      <td data-label="Owner & Contact" className="col-app-owner" title={`${req.ownerFirstName} ${req.ownerLastName} (${req.contactEmail})`}>
-                        <div style={{ fontWeight: 600, textOverflow: "ellipsis", overflow: "hidden", whiteSpace: "nowrap" }}>
-                          {req.ownerFirstName || req.ownerLastName ? `${req.ownerFirstName || ""} ${req.ownerLastName || ""}`.trim() : "Applicant"}
-                        </div>
-                        <div style={{ fontSize: "0.775rem", color: "#64748b", textOverflow: "ellipsis", overflow: "hidden", whiteSpace: "nowrap" }}>
-                          {req.contactEmail || "—"}
-                        </div>
-                        {req.contactPhone && (
-                          <div style={{ fontSize: "0.725rem", color: "#94a3b8" }}>
-                            {req.contactPhone}
-                          </div>
-                        )}
+                      <td>
+                        <div className="sa-skeleton-box" style={{ width: "130px" }} />
+                        <div className="sa-skeleton-box sm" />
                       </td>
-
-                      <td data-label="Scale" className="col-app-scale">
-                        <span style={{ fontSize: "0.8rem", color: "#475569" }}>
-                          {req.estimatedInventoryScale || "Standard"}
-                        </span>
+                      <td>
+                        <div className="sa-skeleton-box" style={{ width: "80px" }} />
                       </td>
-
-                      <td data-label="Status" className="col-app-status">
-                        <span
-                          className={`sa-badge ${
-                            status === "APPROVED"
-                              ? "approved"
-                              : status === "REJECTED"
-                              ? "rejected"
-                              : status === "INFO_REQUIRED"
-                              ? "info-required"
-                              : status === "UNDER_REVIEW"
-                              ? "under-review"
-                              : "pending"
-                          }`}
-                        >
-                          {status.replace(/_/g, " ")}
-                        </span>
+                      <td>
+                        <div className="sa-skeleton-box" style={{ width: "110px" }} />
+                        <div className="sa-skeleton-box sm" />
                       </td>
-
-                      <td data-label="Actions" className="col-app-actions">
-                        <button
-                          className="btn-sa-primary btn-sa-sm"
-                          onClick={() => openReviewModal(req, isPendingOrInfo ? "approve" : "approve")}
-                          title="Inspect application dossier and manage decisions"
-                        >
-                          Review Dossier
-                        </button>
+                      <td>
+                        <div className="sa-skeleton-box" style={{ width: "65px" }} />
+                      </td>
+                      <td>
+                        <div className="sa-skeleton-box pill" />
+                      </td>
+                      <td style={{ textAlign: "center" }}>
+                        <div className="sa-skeleton-box" style={{ width: "70px", margin: "0 auto" }} />
                       </td>
                     </tr>
-                  );
-                })
-              ) : null}
+                  ))
+                ) : filteredRequests.length > 0 ? (
+                  filteredRequests.map((req) => {
+                    const status = getStatusString(req);
+                    const isPendingOrInfo = status === "PENDING" || status === "INFO_REQUIRED" || status === "UNDER_REVIEW";
+                    return (
+                      <tr key={req.storeRequestId}>
+                        <td data-label="Reference" className="col-app-ref" title={req.referenceNumber || `#REQ-${req.storeRequestId}`}>
+                          <strong style={{ fontFamily: "monospace", color: "#0f766e" }}>
+                            {req.referenceNumber || `#REQ-${req.storeRequestId}`}
+                          </strong>
+                          <div style={{ fontSize: "0.725rem", color: "#94a3b8" }}>
+                            {req.createdAt ? new Date(req.createdAt).toLocaleDateString() : ""}
+                          </div>
+                        </td>
 
-              {filteredRequests.length === 0 && !loading && !error && (
-                <tr>
-                  <td colSpan={7} style={{ textAlign: "center", padding: "3rem", color: "#64748b" }}>
-                    No store applications found matching the selected filters.
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
+                        <td data-label="Store / Brand" className="col-app-store" title={req.businessName || req.storeName}>
+                          <div style={{ fontWeight: 700, color: "#0f172a", textOverflow: "ellipsis", overflow: "hidden", whiteSpace: "nowrap" }}>
+                            {req.businessName || req.storeName}
+                          </div>
+                          <div style={{ fontSize: "0.75rem", color: "#64748b", textOverflow: "ellipsis", overflow: "hidden", whiteSpace: "nowrap" }}>
+                            {req.businessCategory || "General Fashion"}
+                          </div>
+                        </td>
+
+                        <td data-label="Desired Slug" className="col-app-slug" title={`/${req.desiredSlug || req.storeName?.toLowerCase()}`}>
+                          <code style={{ color: "#ea580c" }}>
+                            /{req.desiredSlug || req.storeName?.toLowerCase()}
+                          </code>
+                          {req.customDomain && (
+                            <div style={{ fontSize: "0.7rem", color: "#64748b" }} title={req.customDomain}>
+                              {req.customDomain}
+                            </div>
+                          )}
+                        </td>
+
+                        <td data-label="Owner & Contact" className="col-app-owner" title={`${req.ownerFirstName} ${req.ownerLastName} (${req.contactEmail})`}>
+                          <div style={{ fontWeight: 600, textOverflow: "ellipsis", overflow: "hidden", whiteSpace: "nowrap" }}>
+                            {req.ownerFirstName || req.ownerLastName ? `${req.ownerFirstName || ""} ${req.ownerLastName || ""}`.trim() : "Applicant"}
+                          </div>
+                          <div style={{ fontSize: "0.775rem", color: "#64748b", textOverflow: "ellipsis", overflow: "hidden", whiteSpace: "nowrap" }}>
+                            {req.contactEmail || "—"}
+                          </div>
+                          {req.contactPhone && (
+                            <div style={{ fontSize: "0.725rem", color: "#94a3b8" }}>
+                              {req.contactPhone}
+                            </div>
+                          )}
+                        </td>
+
+                        <td data-label="Scale" className="col-app-scale">
+                          <span style={{ fontSize: "0.8rem", color: "#475569" }}>
+                            {req.estimatedInventoryScale || "Standard"}
+                          </span>
+                        </td>
+
+                        <td data-label="Status" className="col-app-status">
+                          <span
+                            className={`sa-badge ${
+                              status === "APPROVED"
+                                ? "approved"
+                                : status === "REJECTED"
+                                ? "rejected"
+                                : status === "INFO_REQUIRED"
+                                ? "info-required"
+                                : status === "UNDER_REVIEW"
+                                ? "under-review"
+                                : "pending"
+                            }`}
+                          >
+                            {status.replace(/_/g, " ")}
+                          </span>
+                        </td>
+
+                        <td data-label="Actions" className="col-app-actions">
+                          <button
+                            className="btn-sa-primary btn-sa-sm"
+                            onClick={() => openReviewModal(req, isPendingOrInfo ? "approve" : "approve")}
+                            title="Inspect application dossier and manage decisions"
+                          >
+                            Review Dossier
+                          </button>
+                        </td>
+                      </tr>
+                    );
+                  })
+                ) : null}
+
+                {filteredRequests.length === 0 && !loading && !error && (
+                  <tr>
+                    <td colSpan={7} style={{ textAlign: "center", padding: "3rem", color: "#64748b" }}>
+                      No store applications found matching the selected filters.
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        )}
       </div>
 
       {/* Comprehensive Application Dossier Review Modal */}
@@ -675,6 +859,87 @@ export const ApplicationsQueuePage: React.FC = () => {
               {/* Tab 1: Approve */}
               {activeTab === "approve" && (
                 <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+                  <div>
+                    <label style={{ display: "block", fontSize: "0.85rem", fontWeight: 700, marginBottom: "0.35rem" }}>
+                      Assign Storefront Industry Pattern *
+                    </label>
+                    <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "10px" }}>
+                      <button
+                        type="button"
+                        onClick={() => setAssignedIndustry(IndustryType.KiranaGrocery)}
+                        style={{
+                          padding: "10px",
+                          borderRadius: "8px",
+                          border: assignedIndustry === IndustryType.KiranaGrocery ? "2px solid #15803d" : "1px solid #cbd5e1",
+                          backgroundColor: assignedIndustry === IndustryType.KiranaGrocery ? "#f0fdf4" : "#ffffff",
+                          cursor: "pointer",
+                          textAlign: "left",
+                        }}
+                      >
+                        <div style={{ fontWeight: 700, color: "#15803d", display: "flex", alignItems: "center", gap: "6px" }}>
+                          <FaAppleAlt /> FreshMart
+                        </div>
+                        <div style={{ fontSize: "0.75rem", color: "#64748b", marginTop: "2px" }}>Kirana & Grocery (0% GST, Unit Pricing)</div>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => setAssignedIndustry(IndustryType.ClothingFashion)}
+                        style={{
+                          padding: "10px",
+                          borderRadius: "8px",
+                          border: assignedIndustry === IndustryType.ClothingFashion ? "2px solid #4f46e5" : "1px solid #cbd5e1",
+                          backgroundColor: assignedIndustry === IndustryType.ClothingFashion ? "#faf5ff" : "#ffffff",
+                          cursor: "pointer",
+                          textAlign: "left",
+                        }}
+                      >
+                        <div style={{ fontWeight: 700, color: "#4f46e5", display: "flex", alignItems: "center", gap: "6px" }}>
+                          <FaTshirt /> FASHOR
+                        </div>
+                        <div style={{ fontSize: "0.75rem", color: "#64748b", marginTop: "2px" }}>Clothing & Fashion (Size/Color Matrix)</div>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => setAssignedIndustry(IndustryType.FoodRestaurant)}
+                        style={{
+                          padding: "10px",
+                          borderRadius: "8px",
+                          border: assignedIndustry === IndustryType.FoodRestaurant ? "2px solid #ea580c" : "1px solid #cbd5e1",
+                          backgroundColor: assignedIndustry === IndustryType.FoodRestaurant ? "#fff7ed" : "#ffffff",
+                          cursor: "pointer",
+                          textAlign: "left",
+                        }}
+                      >
+                        <div style={{ fontWeight: 700, color: "#ea580c", display: "flex", alignItems: "center", gap: "6px" }}>
+                          <FaUtensils /> FOODLY
+                        </div>
+                        <div style={{ fontSize: "0.75rem", color: "#64748b", marginTop: "2px" }}>Restaurant & Food (Portions, Add-ons)</div>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label style={{ display: "block", fontSize: "0.85rem", fontWeight: 700, marginBottom: "0.35rem" }}>
+                      Assigned Subdomain URL
+                    </label>
+                    <input
+                      type="text"
+                      value={assignedSubdomain}
+                      onChange={(e) => setAssignedSubdomain(e.target.value)}
+                      placeholder="e.g. sharma.dukaanonline.com"
+                      style={{
+                        width: "100%",
+                        padding: "0.65rem",
+                        borderRadius: "8px",
+                        border: "1px solid #cbd5e1",
+                        fontSize: "0.885rem",
+                        fontFamily: "monospace",
+                      }}
+                    />
+                  </div>
+
                   <div>
                     <label style={{ display: "block", fontSize: "0.85rem", fontWeight: 700, marginBottom: "0.35rem" }}>
                       Assign Store Administrator

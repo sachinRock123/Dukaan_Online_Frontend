@@ -1,4 +1,4 @@
-import Lottie from "lottie-react";
+﻿import Lottie from "lottie-react";
 import React from "react";
 import { Link } from "react-router-dom";
 import noContnt from "./Assests/404Error.json";

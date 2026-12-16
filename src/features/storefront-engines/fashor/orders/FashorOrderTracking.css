@@ -1,0 +1,263 @@
+/* FASHOR Order Milestone Tracking & GST Tax Invoice Styles */
+.fsh-tracking-page {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 5rem 1.5rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #0f172a;
+}
+
+.fsh-tracking-breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: #64748b;
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.fsh-tracking-breadcrumbs a {
+  color: #64748b;
+  text-decoration: none;
+}
+
+.fsh-tracking-breadcrumbs a:hover {
+  color: #881337;
+}
+
+.fsh-tracking-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 2px solid #0f172a;
+  padding-bottom: 1.5rem;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.fsh-tracking-badge {
+  display: inline-block;
+  background: #fdf2f8;
+  color: #881337;
+  border: 1px solid #fbcfe8;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.5rem;
+}
+
+.fsh-tracking-title {
+  font-size: 2.2rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.5rem 0;
+  text-transform: uppercase;
+  color: #0f172a;
+}
+
+.fsh-tracking-subtitle {
+  color: #475569;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.fsh-tracking-btn {
+  padding: 0.75rem 1.4rem;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+  border: none;
+}
+
+.fsh-tracking-btn.primary {
+  background: #881337;
+  color: #ffffff;
+  box-shadow: 0 4px 15px rgba(136, 19, 55, 0.3);
+}
+
+.fsh-tracking-btn.primary:hover {
+  background: #9f1239;
+}
+
+.fsh-tracking-btn.secondary {
+  background: #ffffff;
+  border: 1.5px solid #0f172a;
+  color: #0f172a;
+}
+
+.fsh-tracking-btn.secondary:hover {
+  background: #f8fafc;
+}
+
+.fsh-tracking-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1.2fr;
+  gap: 2.5rem;
+}
+
+.fsh-tracking-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 4px 25px rgba(15, 23, 42, 0.04);
+}
+
+/* Stepper Component */
+.fsh-stepper-container {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.fsh-stepper-item {
+  display: flex;
+  gap: 1.25rem;
+  position: relative;
+  padding-bottom: 2rem;
+}
+
+.fsh-stepper-item:last-child {
+  padding-bottom: 0;
+}
+
+.fsh-stepper-item::before {
+  content: "";
+  position: absolute;
+  top: 36px;
+  left: 17px;
+  bottom: 0;
+  width: 2px;
+  background: #e2e8f0;
+}
+
+.fsh-stepper-item.completed::before {
+  background: #881337;
+}
+
+.fsh-stepper-item:last-child::before {
+  display: none;
+}
+
+.fsh-stepper-icon-box {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  z-index: 2;
+  flex-shrink: 0;
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  color: #94a3b8;
+}
+
+.fsh-stepper-item.completed .fsh-stepper-icon-box {
+  border-color: #881337;
+  background: #881337;
+  color: #ffffff;
+}
+
+.fsh-stepper-item.active .fsh-stepper-icon-box {
+  border-color: #be123c;
+  background: #fdf2f8;
+  color: #be123c;
+  box-shadow: 0 0 0 4px rgba(190, 18, 60, 0.15);
+}
+
+.fsh-stepper-content {
+  flex: 1;
+}
+
+/* GST Tax Invoice Modal */
+.fsh-invoice-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 1.5rem;
+}
+
+.fsh-invoice-modal-card {
+  background: #ffffff;
+  border-radius: 20px;
+  max-width: 820px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 25px 60px -15px rgba(15, 23, 42, 0.35);
+  animation: fshModalFade 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  padding: 2rem;
+}
+
+.fsh-invoice-actions-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 1.25rem;
+  border-bottom: 1.5px solid #f1f5f9;
+  margin-bottom: 1.5rem;
+}
+
+.fsh-invoice-action-btn {
+  background: #0f172a;
+  color: #ffffff;
+  border: none;
+  padding: 0.6rem 1.25rem;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 0.8rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.fsh-invoice-action-btn:hover {
+  background: #881337;
+}
+
+.fsh-invoice-sheet {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 2rem;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #fsh-printable-invoice, #fsh-printable-invoice * {
+    visibility: visible;
+  }
+  #fsh-printable-invoice {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+}
+
+@media (max-width: 900px) {
+  .fsh-tracking-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -4,10 +4,12 @@ import "./SuperAdminPages.css";
 import {
   getAllTenants,
   createTenant,
+  setTenantHoldStatus,
 } from "../../../Services/tenantService";
 import {
   Tenant,
   TenantStatus,
+  IndustryType,
   CreateTenantRequest,
 } from "../../../Types/Interface/ITenant";
 import { useToast } from "../../../Utils/Helper/ToastNotifications";
@@ -18,6 +20,13 @@ import {
   FaTimes,
   FaSpinner,
   FaCogs,
+  FaPause,
+  FaPlay,
+  FaExclamationTriangle,
+  FaAppleAlt,
+  FaTshirt,
+  FaUtensils,
+  FaStore,
 } from "react-icons/fa";
 
 export const StoresManagementPage: React.FC = () => {
@@ -37,6 +46,13 @@ export const StoresManagementPage: React.FC = () => {
     logoUrl: "",
   });
 
+  // Hold / Reactivate Modal
+  const [holdModalStore, setHoldModalStore] = useState<Tenant | null>(null);
+  const [holdAction, setHoldAction] = useState<"hold" | "reactivate">("hold");
+  const [holdReason, setHoldReason] = useState<string>("Overdue Platform Subscription Invoice");
+  const [holdNotes, setHoldNotes] = useState<string>("");
+  const [submittingHold, setSubmittingHold] = useState<boolean>(false);
+
   const { showToast } = useToast();
 
   const fetchTenants = async () => {
@@ -44,7 +60,7 @@ export const StoresManagementPage: React.FC = () => {
       setLoading(true);
       const data = await getAllTenants();
       setTenants(Array.isArray(data) ? data : []);
-    } catch (err: any) {
+    } catch {
       showToast("error", "Failed to retrieve store directory.");
     } finally {
       setLoading(false);
@@ -82,6 +98,49 @@ export const StoresManagementPage: React.FC = () => {
     }
   };
 
+  const openHoldModal = (store: Tenant, action: "hold" | "reactivate") => {
+    setHoldModalStore(store);
+    setHoldAction(action);
+    setHoldReason(
+      action === "hold" ? "Overdue Platform Subscription Invoice" : ""
+    );
+    setHoldNotes("");
+  };
+
+  const closeHoldModal = () => {
+    setHoldModalStore(null);
+  };
+
+  const handleConfirmHoldToggle = async () => {
+    if (!holdModalStore) return;
+    if (holdAction === "hold" && !holdReason.trim()) {
+      showToast("error", "A mandatory hold reason must be provided.");
+      return;
+    }
+
+    try {
+      setSubmittingHold(true);
+      await setTenantHoldStatus(holdModalStore.tenantId, {
+        putOnHold: holdAction === "hold",
+        reason: holdReason.trim(),
+        notes: holdNotes.trim() || undefined,
+      });
+
+      showToast(
+        "success",
+        holdAction === "hold"
+          ? `Store "${holdModalStore.storeName}" placed ON HOLD. Storefront 503 active.`
+          : `Store "${holdModalStore.storeName}" reactivated successfully!`
+      );
+      closeHoldModal();
+      fetchTenants();
+    } catch (err: any) {
+      showToast("error", err.response?.data?.message || "Failed to update store status.");
+    } finally {
+      setSubmittingHold(false);
+    }
+  };
+
   const filteredTenants = tenants.filter((t) => {
     if (!searchQuery) return true;
     const q = searchQuery.toLowerCase();
@@ -92,6 +151,30 @@ export const StoresManagementPage: React.FC = () => {
     );
   });
 
+  const renderIndustryBadge = (ind?: IndustryType) => {
+    switch (ind) {
+      case IndustryType.KiranaGrocery:
+        return (
+          <span className="sa-badge vertical-kirana">
+            <FaAppleAlt /> FreshMart (Kirana)
+          </span>
+        );
+      case IndustryType.FoodRestaurant:
+        return (
+          <span className="sa-badge vertical-food">
+            <FaUtensils /> FOODLY (Restaurant)
+          </span>
+        );
+      case IndustryType.ClothingFashion:
+      default:
+        return (
+          <span className="sa-badge vertical-fashion">
+            <FaTshirt /> FASHOR (Apparel)
+          </span>
+        );
+    }
+  };
+
   return (
     <div className="sa-page-container">
       {/* Header */}
@@ -99,8 +182,8 @@ export const StoresManagementPage: React.FC = () => {
         <div className="sa-page-title-group">
           <h1>Platform Store Directory</h1>
           <p>
-            Manage all hosted storefronts, inspect tenant domains, configure branding,
-            and manually provision new stores.
+            Manage all hosted storefronts, inspect tenant domains, enforce Website Hold,
+            and provision new merchant stores.
           </p>
         </div>
         <div className="sa-header-actions">
@@ -153,11 +236,11 @@ export const StoresManagementPage: React.FC = () => {
               <tr>
                 <th className="col-store-id">ID</th>
                 <th className="col-store-name">Storefront Name</th>
+                <th>Pattern / Industry</th>
                 <th className="col-store-slug">Slug URL</th>
                 <th className="col-store-domain">Custom Domain</th>
                 <th className="col-store-status">Status</th>
-                <th className="col-store-created">Created</th>
-                <th className="col-store-actions">Actions</th>
+                <th className="col-store-actions" style={{ minWidth: "220px" }}>Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -169,7 +252,56 @@ export const StoresManagementPage: React.FC = () => {
                     </span>
                   </td>
                   <td data-label="Storefront Name" className="col-store-name">
-                    <strong>{t.storeName}</strong>
+                    <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                      {t.settings?.logoUrl ? (
+                        <img
+                          src={t.settings.logoUrl}
+                          alt={t.storeName}
+                          style={{
+                            width: "32px",
+                            height: "32px",
+                            borderRadius: "6px",
+                            objectFit: "contain",
+                            background: "#ffffff",
+                            padding: "2px",
+                            border: "1px solid #e2e8f0",
+                            flexShrink: 0,
+                          }}
+                          onError={(e) => {
+                            (e.currentTarget as HTMLImageElement).style.display = "none";
+                          }}
+                        />
+                      ) : (
+                        <div
+                          style={{
+                            width: "32px",
+                            height: "32px",
+                            borderRadius: "6px",
+                            background: "#e2e8f0",
+                            color: "#475569",
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            fontWeight: 800,
+                            fontSize: "0.8rem",
+                            flexShrink: 0,
+                          }}
+                        >
+                          {t.storeName.substring(0, 2).toUpperCase()}
+                        </div>
+                      )}
+                      <div>
+                        <strong>{t.storeName}</strong>
+                        {t.status === TenantStatus.OnHold && (
+                          <div style={{ fontSize: "0.75rem", color: "#b45309", marginTop: "2px" }}>
+                            Reason: {t.suspensionReason || "Administrative Hold"}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </td>
+                  <td data-label="Pattern / Industry">
+                    {renderIndustryBadge(t.industryType)}
                   </td>
                   <td data-label="Slug URL" className="col-store-slug">
                     <code style={{ color: "#0d9488" }}>/{t.slug}</code>
@@ -178,21 +310,46 @@ export const StoresManagementPage: React.FC = () => {
                     {t.customDomain ? (
                       <code>{t.customDomain}</code>
                     ) : (
-                      <span style={{ color: "#94a3b8" }}>Default Subpath</span>
+                      <span style={{ color: "#94a3b8" }}>{t.primaryDomain || `${t.slug}.dukaanonline.com`}</span>
                     )}
                   </td>
                   <td data-label="Status" className="col-store-status">
-                    <span className={`sa-badge ${t.status === TenantStatus.Active ? "active" : "rejected"}`}>
-                      {t.status === TenantStatus.Active ? "Active" : "Disabled"}
-                    </span>
-                  </td>
-                  <td data-label="Created" className="col-store-created">
-                    {t.createdAt
-                      ? new Date(t.createdAt).toLocaleDateString()
-                      : "—"}
+                    {t.status === TenantStatus.Active && (
+                      <span className="sa-badge active">Active</span>
+                    )}
+                    {t.status === TenantStatus.OnHold && (
+                      <span className="sa-badge on-hold" title={t.suspensionReason || "Storefront on hold"}>
+                        <FaPause size={9} /> ON HOLD
+                      </span>
+                    )}
+                    {t.status === TenantStatus.Suspended && (
+                      <span className="sa-badge rejected">Suspended</span>
+                    )}
+                    {t.status === TenantStatus.SetupPending && (
+                      <span className="sa-badge under-review">Setup Pending</span>
+                    )}
                   </td>
                   <td data-label="Actions" className="col-store-actions">
-                    <div style={{ display: "flex", gap: "0.5rem" }}>
+                    <div style={{ display: "flex", gap: "0.4rem", alignItems: "center", justifyContent: "flex-end" }}>
+                      {/* Website Hold Toggle */}
+                      {t.status === TenantStatus.OnHold ? (
+                        <button
+                          className="btn-sa-reactivate"
+                          onClick={() => openHoldModal(t, "reactivate")}
+                          title="Reactivate storefront access"
+                        >
+                          <FaPlay size={9} /> Unhold
+                        </button>
+                      ) : (
+                        <button
+                          className="btn-sa-hold"
+                          onClick={() => openHoldModal(t, "hold")}
+                          title="Put store website on hold"
+                        >
+                          <FaPause size={9} /> Hold
+                        </button>
+                      )}
+
                       <Link
                         to={`/super-admin/stores/${t.tenantId}`}
                         className="btn-sa-secondary btn-sa-sm"
@@ -201,15 +358,16 @@ export const StoresManagementPage: React.FC = () => {
                         <FaCogs size={10} />
                         <span>Manage</span>
                       </Link>
+
                       <a
                         href={`/store/${t.slug}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn-sa-secondary btn-sa-sm"
-                        title="View Live Storefront"
+                        title="View Storefront"
                       >
                         <FaExternalLinkAlt size={10} />
-                        <span>Live</span>
+                        <span>Visit</span>
                       </a>
                     </div>
                   </td>
@@ -226,6 +384,141 @@ export const StoresManagementPage: React.FC = () => {
           </table>
         </div>
       </div>
+
+      {/* Website Hold / Reactivate Modal */}
+      {holdModalStore && (
+        <div className="sa-modal-overlay">
+          <div className="sa-modal" style={{ maxWidth: "520px" }}>
+            <div className="sa-modal-header">
+              <h3 className="sa-modal-title" style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                {holdAction === "hold" ? (
+                  <>
+                    <FaPause style={{ color: "#d97706" }} /> Put Store on Hold
+                  </>
+                ) : (
+                  <>
+                    <FaPlay style={{ color: "#059669" }} /> Reactivate Store Website
+                  </>
+                )}
+              </h3>
+              <button
+                onClick={closeHoldModal}
+                style={{ background: "none", border: "none", cursor: "pointer", fontSize: "1.1rem" }}
+              >
+                <FaTimes />
+              </button>
+            </div>
+
+            <div className="sa-modal-body">
+              {holdAction === "hold" ? (
+                <>
+                  <div
+                    style={{
+                      background: "#fffbeb",
+                      border: "1px solid #fde68a",
+                      borderRadius: "8px",
+                      padding: "12px 16px",
+                      color: "#92400e",
+                      fontSize: "0.875rem",
+                      lineHeight: "1.5",
+                      marginBottom: "16px",
+                    }}
+                  >
+                    <strong><FaExclamationTriangle /> Website Hold Impact:</strong>
+                    <ul style={{ margin: "6px 0 0 18px", padding: 0 }}>
+                      <li>Public storefront immediately displays HTTP 503 "Temporarily Unavailable" page.</li>
+                      <li>Customers cannot browse products or place new orders.</li>
+                      <li><strong>Seller portal access is preserved</strong> so the merchant can log in to view invoices, billing notices, and settle overdue fees.</li>
+                      <li>Full audit trail is timestamped with your Super Admin credentials.</li>
+                    </ul>
+                  </div>
+
+                  <div style={{ marginBottom: "14px" }}>
+                    <label style={{ display: "block", fontSize: "0.85rem", fontWeight: 700, marginBottom: "0.35rem" }}>
+                      Mandatory Reason *
+                    </label>
+                    <select
+                      value={holdReason}
+                      onChange={(e) => setHoldReason(e.target.value)}
+                      style={{
+                        width: "100%",
+                        padding: "0.55rem 0.75rem",
+                        borderRadius: "8px",
+                        border: "1px solid #cbd5e1",
+                      }}
+                    >
+                      <option value="Overdue Platform Subscription Invoice">Overdue Platform Subscription Invoice</option>
+                      <option value="Terms & Acceptable Use Policy Violation">Terms & Acceptable Use Policy Violation</option>
+                      <option value="Under Administrative Compliance Review">Under Administrative Compliance Review</option>
+                      <option value="Merchant Requested Temporary Hold">Merchant Requested Temporary Hold</option>
+                      <option value="Other Compliance Matter">Other Compliance Matter</option>
+                    </select>
+                  </div>
+
+                  <div style={{ marginBottom: "14px" }}>
+                    <label style={{ display: "block", fontSize: "0.85rem", fontWeight: 700, marginBottom: "0.35rem" }}>
+                      Internal Administrative Notes (Optional)
+                    </label>
+                    <textarea
+                      rows={3}
+                      value={holdNotes}
+                      onChange={(e) => setHoldNotes(e.target.value)}
+                      placeholder="e.g. Unpaid invoice #INV-2026-0045, notified on phone on 02-Nov."
+                      style={{
+                        width: "100%",
+                        padding: "0.55rem 0.75rem",
+                        borderRadius: "8px",
+                        border: "1px solid #cbd5e1",
+                      }}
+                    />
+                  </div>
+                </>
+              ) : (
+                <div style={{ padding: "8px 0" }}>
+                  <p style={{ fontSize: "0.95rem", color: "#334155", margin: "0 0 12px 0" }}>
+                    Are you sure you want to <strong>reactivate</strong> the website for{" "}
+                    <strong>{holdModalStore.storeName}</strong>?
+                  </p>
+                  <p style={{ fontSize: "0.875rem", color: "#64748b", margin: 0 }}>
+                    The public storefront will immediately become accessible to visitors, allowing new customer orders and active shopping cart checkout.
+                  </p>
+                </div>
+              )}
+            </div>
+
+            <div className="sa-modal-footer">
+              <button
+                type="button"
+                className="btn-sa-secondary"
+                onClick={closeHoldModal}
+                disabled={submittingHold}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                className={holdAction === "hold" ? "btn-sa-hold" : "btn-sa-reactivate"}
+                onClick={handleConfirmHoldToggle}
+                disabled={submittingHold}
+              >
+                {submittingHold ? (
+                  <>
+                    <FaSpinner className="fa-spin" /> Processing...
+                  </>
+                ) : holdAction === "hold" ? (
+                  <>
+                    <FaPause /> Confirm Put on Hold
+                  </>
+                ) : (
+                  <>
+                    <FaPlay /> Confirm Reactivate Website
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Direct Provision Store Modal */}
       {showCreateModal && (
@@ -249,44 +542,41 @@ export const StoresManagementPage: React.FC = () => {
                   <input
                     type="text"
                     required
-                    placeholder="e.g. Urban Threads"
+                    placeholder="e.g. FreshMart Organics"
                     value={newStore.storeName}
-                    onChange={(e) => {
-                      const name = e.target.value;
-                      const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-                      setNewStore({ ...newStore, storeName: name, slug: newStore.slug || slug });
-                    }}
+                    onChange={(e) =>
+                      setNewStore({
+                        ...newStore,
+                        storeName: e.target.value,
+                        slug: e.target.value.toLowerCase().replace(/[^a-z0-9]/g, "-"),
+                      })
+                    }
                     style={{
                       width: "100%",
-                      padding: "0.65rem",
+                      padding: "0.55rem 0.75rem",
                       borderRadius: "8px",
                       border: "1px solid #cbd5e1",
-                      fontSize: "0.9rem",
                     }}
                   />
                 </div>
 
                 <div>
                   <label style={{ display: "block", fontSize: "0.85rem", fontWeight: 700, marginBottom: "0.35rem" }}>
-                    Store Slug *
+                    Slug URL *
                   </label>
                   <input
                     type="text"
                     required
-                    placeholder="e.g. urban-threads"
+                    placeholder="e.g. freshmart-organics"
                     value={newStore.slug}
-                    onChange={(e) => setNewStore({ ...newStore, slug: e.target.value.toLowerCase() })}
+                    onChange={(e) => setNewStore({ ...newStore, slug: e.target.value })}
                     style={{
                       width: "100%",
-                      padding: "0.65rem",
+                      padding: "0.55rem 0.75rem",
                       borderRadius: "8px",
                       border: "1px solid #cbd5e1",
-                      fontSize: "0.9rem",
                     }}
                   />
-                  <span style={{ fontSize: "0.75rem", color: "#64748b" }}>
-                    Storefront will be hosted at /store/{newStore.slug || "slug"}
-                  </span>
                 </div>
 
                 <div>
@@ -295,42 +585,34 @@ export const StoresManagementPage: React.FC = () => {
                   </label>
                   <input
                     type="text"
-                    placeholder="e.g. shop.urbanthreads.com"
+                    placeholder="e.g. shop.freshmart.in"
                     value={newStore.customDomain || ""}
                     onChange={(e) => setNewStore({ ...newStore, customDomain: e.target.value })}
                     style={{
                       width: "100%",
-                      padding: "0.65rem",
+                      padding: "0.55rem 0.75rem",
                       borderRadius: "8px",
                       border: "1px solid #cbd5e1",
-                      fontSize: "0.9rem",
                     }}
                   />
                 </div>
 
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem" }}>
-                  <div>
-                    <label style={{ display: "block", fontSize: "0.85rem", fontWeight: 700, marginBottom: "0.35rem" }}>
-                      Primary Brand Color
-                    </label>
-                    <input
-                      type="color"
-                      value={newStore.primaryColor}
-                      onChange={(e) => setNewStore({ ...newStore, primaryColor: e.target.value })}
-                      style={{ width: "100%", height: "40px", borderRadius: "8px", border: "1px solid #cbd5e1", cursor: "pointer" }}
-                    />
-                  </div>
-                  <div>
-                    <label style={{ display: "block", fontSize: "0.85rem", fontWeight: 700, marginBottom: "0.35rem" }}>
-                      Accent Color
-                    </label>
-                    <input
-                      type="color"
-                      value={newStore.accentColor}
-                      onChange={(e) => setNewStore({ ...newStore, accentColor: e.target.value })}
-                      style={{ width: "100%", height: "40px", borderRadius: "8px", border: "1px solid #cbd5e1", cursor: "pointer" }}
-                    />
-                  </div>
+                <div>
+                  <label style={{ display: "block", fontSize: "0.85rem", fontWeight: 700, marginBottom: "0.35rem" }}>
+                    Brand Logo URL (Optional)
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="e.g. https://... or /assets/brands/.../logo.png"
+                    value={newStore.logoUrl || ""}
+                    onChange={(e) => setNewStore({ ...newStore, logoUrl: e.target.value })}
+                    style={{
+                      width: "100%",
+                      padding: "0.55rem 0.75rem",
+                      borderRadius: "8px",
+                      border: "1px solid #cbd5e1",
+                    }}
+                  />
                 </div>
               </div>
 
@@ -342,13 +624,16 @@ export const StoresManagementPage: React.FC = () => {
                 >
                   Cancel
                 </button>
-                <button
-                  type="submit"
-                  className="btn-sa-primary"
-                  disabled={creating}
-                >
-                  {creating ? <FaSpinner className="fa-spin" /> : <FaPlus />}
-                  <span>Provision Store</span>
+                <button type="submit" className="btn-sa-primary" disabled={creating}>
+                  {creating ? (
+                    <>
+                      <FaSpinner className="fa-spin" /> Provisioning...
+                    </>
+                  ) : (
+                    <>
+                      <FaStore /> Create Storefront
+                    </>
+                  )}
                 </button>
               </div>
             </form>

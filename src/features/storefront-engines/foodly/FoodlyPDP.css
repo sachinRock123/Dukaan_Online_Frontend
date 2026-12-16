@@ -1,0 +1,358 @@
+/* FOODLY Restaurant Product Detail Page Styles */
+.fd-pdp-container {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 5rem 1.5rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #f4f4f5;
+  background: #121214;
+  min-height: 85vh;
+}
+
+.fd-pdp-breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.775rem;
+  color: #71717a;
+  margin-bottom: 1.75rem;
+}
+
+.fd-pdp-breadcrumbs a {
+  color: #f97316;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.fd-pdp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 3.5rem;
+  background: #18181b;
+  border: 1px solid #27272a;
+  border-radius: 28px;
+  padding: 3rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* Plate Cutout Visual */
+.fd-pdp-plate-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.fd-pdp-plate-box {
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #27272a 0%, #18181b 70%);
+  border: 6px solid #27272a;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 0 30px rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.fd-pdp-plate-emoji {
+  font-size: 160px;
+  filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.5));
+  transition: transform 0.4s ease;
+  user-select: none;
+}
+
+.fd-pdp-plate-emoji:hover {
+  transform: rotate(10deg) scale(1.08);
+}
+
+.fd-pdp-plate-img {
+  max-width: 85%;
+  max-height: 85%;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.fd-pdp-chef-badge {
+  position: absolute;
+  bottom: 2rem;
+  background: rgba(34, 197, 94, 0.15);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  color: #4ade80;
+  font-size: 0.725rem;
+  font-weight: 800;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Dish Info & Meal Customizer */
+.fd-pdp-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.fd-pdp-veg-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.4rem;
+}
+
+.fd-pdp-veg-box {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #22c55e;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fd-pdp-veg-dot {
+  width: 6px;
+  height: 6px;
+  background: #22c55e;
+  border-radius: 50%;
+}
+
+.fd-pdp-title {
+  font-size: 2.35rem;
+  font-weight: 900;
+  color: #ffffff;
+  margin: 0 0 0.5rem 0;
+  line-height: 1.15;
+}
+
+.fd-pdp-narrative {
+  font-size: 0.875rem;
+  color: #a1a1aa;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+/* Pricing Card */
+.fd-pdp-price-box {
+  background: #27272a;
+  border: 1px solid #3f3f46;
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.75rem;
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.fd-pdp-price {
+  font-size: 2.25rem;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.fd-pdp-prep-time {
+  font-size: 0.8rem;
+  color: #f97316;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* Serving Size in Grams */
+.fd-pdp-portion-section {
+  margin-bottom: 1.75rem;
+}
+
+.fd-pdp-section-title {
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #71717a;
+  margin-bottom: 0.65rem;
+}
+
+.fd-pdp-portion-pills {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.fd-pdp-portion-btn {
+  padding: 0.65rem 1.25rem;
+  border-radius: 12px;
+  background: #27272a;
+  border: 1.5px solid #3f3f46;
+  color: #d4d4d8;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.fd-pdp-portion-btn:hover {
+  border-color: #f97316;
+}
+
+.fd-pdp-portion-btn.active {
+  background: #ffffff;
+  color: #09090b;
+  border-color: #ffffff;
+  box-shadow: 0 4px 14px rgba(255, 255, 255, 0.2);
+}
+
+/* BUILD YOUR MEAL Checkboxes */
+.fd-pdp-addons-section {
+  margin-bottom: 2rem;
+}
+
+.fd-pdp-addons-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.85rem;
+}
+
+.fd-pdp-addon-card {
+  background: #27272a;
+  border: 1.5px solid #3f3f46;
+  border-radius: 14px;
+  padding: 0.85rem 0.65rem;
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.fd-pdp-addon-card:hover {
+  border-color: #71717a;
+}
+
+.fd-pdp-addon-card.selected {
+  border-color: #f97316;
+  background: rgba(249, 115, 22, 0.12);
+  box-shadow: 0 0 0 1px #f97316;
+}
+
+.fd-addon-icon {
+  font-size: 1.85rem;
+  margin-bottom: 0.35rem;
+}
+
+.fd-addon-name {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 0.25rem;
+}
+
+.fd-addon-price {
+  font-size: 0.7rem;
+  color: #f97316;
+  font-weight: 800;
+}
+
+/* CTA Row */
+.fd-pdp-cta-row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.fd-pdp-qty-control {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid #3f3f46;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #27272a;
+}
+
+.fd-pdp-qty-btn {
+  background: transparent;
+  border: none;
+  width: 44px;
+  height: 50px;
+  color: #ffffff;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+
+.fd-pdp-qty-btn:hover {
+  background: #3f3f46;
+}
+
+.fd-pdp-qty-num {
+  width: 40px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 1rem;
+  color: #ffffff;
+}
+
+.fd-pdp-add-order-btn {
+  flex: 1;
+  background: #f97316;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(249, 115, 22, 0.35);
+  transition: background 0.2s;
+}
+
+.fd-pdp-add-order-btn:hover {
+  background: #ea580c;
+}
+
+/* Allergen & Kitchen Disclosures */
+.fd-pdp-allergen-box {
+  background: #18181b;
+  border: 1px solid #27272a;
+  border-radius: 14px;
+  padding: 1.25rem;
+  font-size: 0.775rem;
+  color: #71717a;
+  line-height: 1.5;
+}
+
+.fd-pdp-allergen-box strong {
+  color: #e4e4e7;
+}
+
+@media (max-width: 900px) {
+  .fd-pdp-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding: 1.5rem;
+  }
+  .fd-pdp-plate-box {
+    width: 260px;
+    height: 260px;
+  }
+  .fd-pdp-plate-emoji {
+    font-size: 110px;
+  }
+  .fd-pdp-addons-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

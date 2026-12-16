@@ -10,12 +10,20 @@ import {
   FaSpinner,
   FaPaperPlane,
   FaArrowLeft,
+  FaVideo,
+  FaCalendarAlt,
+  FaExternalLinkAlt,
+  FaFileAlt,
 } from "react-icons/fa";
 import { toast } from "react-toastify";
 import {
   getApplicationStatus,
   resubmitApplication,
 } from "../../../Services/tenantService";
+import {
+  getDemoBookingByReference,
+  DemoBookingDto,
+} from "../../../Services/demoBookingService";
 import {
   StoreApplicationStatusDto,
   StoreRequestStatus,
@@ -31,6 +39,7 @@ const ApplicationStatusPage: React.FC = () => {
   const [emailInput, setEmailInput] = useState<string>(searchParams.get("email") || "");
   const [loading, setLoading] = useState<boolean>(false);
   const [application, setApplication] = useState<StoreApplicationStatusDto | null>(null);
+  const [demoBooking, setDemoBooking] = useState<DemoBookingDto | null>(null);
 
   // Resubmission State (for InformationRequired)
   const [resubmitData, setResubmitData] = useState<{
@@ -64,8 +73,17 @@ const ApplicationStatusPage: React.FC = () => {
         ...prev,
         businessName: data.businessName || "",
       }));
+
+      // Look up associated demo booking
+      try {
+        const booking = await getDemoBookingByReference(referenceNum.trim());
+        setDemoBooking(booking);
+      } catch {
+        setDemoBooking(null);
+      }
     } catch (err: any) {
       setApplication(null);
+      setDemoBooking(null);
       const msg =
         err.response?.data?.message ||
         "No application found matching the reference number and email.";
@@ -128,7 +146,7 @@ const ApplicationStatusPage: React.FC = () => {
       case StoreRequestStatus.Pending:
         return (
           <span className="status-pill pending">
-            <FaClock /> Pending Approval
+            <FaClock /> Pending Review
           </span>
         );
       case StoreRequestStatus.UnderReview:
@@ -137,16 +155,35 @@ const ApplicationStatusPage: React.FC = () => {
             <FaSpinner className="fa-spin" /> Under Review
           </span>
         );
+      case StoreRequestStatus.DemoScheduled:
+        return (
+          <span className="status-pill demo-scheduled">
+            <FaCalendarAlt /> Demo Scheduled
+          </span>
+        );
+      case StoreRequestStatus.DemoCompleted:
+        return (
+          <span className="status-pill demo-completed">
+            <FaCheckCircle /> Demo Completed
+          </span>
+        );
+      case StoreRequestStatus.ProposalSent:
+        return (
+          <span className="status-pill proposal-sent">
+            <FaFileAlt /> Proposal Sent
+          </span>
+        );
       case StoreRequestStatus.InformationRequired:
         return (
           <span className="status-pill info-required">
-            <FaExclamationTriangle /> Information Required
+            <FaExclamationTriangle /> Info Required
           </span>
         );
       case StoreRequestStatus.Approved:
+      case StoreRequestStatus.Active:
         return (
           <span className="status-pill approved">
-            <FaCheckCircle /> Approved
+            <FaCheckCircle /> Approved & Live
           </span>
         );
       case StoreRequestStatus.Rejected:
@@ -167,7 +204,7 @@ const ApplicationStatusPage: React.FC = () => {
         <div className="status-lookup-card">
           <div className="status-lookup-header">
             <h1>Track Storefront Application</h1>
-            <p>Enter your application tracking reference and contact email to view current status.</p>
+            <p>Enter your application tracking reference and contact email to view current onboarding status.</p>
           </div>
 
           <form className="status-lookup-form" onSubmit={onLookupSubmit}>
@@ -176,7 +213,7 @@ const ApplicationStatusPage: React.FC = () => {
               <input
                 type="text"
                 id="refNumber"
-                placeholder="e.g. APP-20261021-9B4F"
+                placeholder="e.g. APP-20261104-9B4F"
                 value={refInput}
                 onChange={(e) => setRefInput(e.target.value.toUpperCase())}
                 required
@@ -234,10 +271,88 @@ const ApplicationStatusPage: React.FC = () => {
                 <span className="info-item-value">/store/{application.desiredSlug}</span>
               </div>
               <div className="info-item">
-                <span className="info-item-label">Category</span>
+                <span className="info-item-label">Industry Category</span>
                 <span className="info-item-value">{application.businessCategory}</span>
               </div>
             </div>
+
+            {/* Scheduled Consultation Demo Card */}
+            {demoBooking && (
+              <div className="demo-consultation-card">
+                <div className="demo-consultation-header">
+                  <h3>
+                    <FaVideo style={{ color: "#2563eb" }} /> 1-on-1 Consultation Demo
+                  </h3>
+                  <span className="demo-badge-confirmed">{demoBooking.status || "Scheduled"}</span>
+                </div>
+
+                <div className="demo-details-grid">
+                  <div className="demo-detail-item">
+                    <span className="label">Scheduled Date & Time</span>
+                    <span className="value">
+                      {new Date(demoBooking.scheduledAt).toLocaleString("en-IN", {
+                        weekday: "short",
+                        year: "numeric",
+                        month: "short",
+                        day: "numeric",
+                        hour: "2-digit",
+                        minute: "2-digit",
+                      })}
+                    </span>
+                  </div>
+                  <div className="demo-detail-item">
+                    <span className="label">Time Zone</span>
+                    <span className="value">{demoBooking.timeZone || "Asia/Kolkata (IST)"}</span>
+                  </div>
+                  <div className="demo-detail-item">
+                    <span className="label">Host & Platform</span>
+                    <span className="value">Super Admin &bull; Google Meet</span>
+                  </div>
+                </div>
+
+                <div style={{ display: "flex", alignItems: "center", gap: "16px", flexWrap: "wrap" }}>
+                  {demoBooking.meetingLink ? (
+                    <a
+                      href={demoBooking.meetingLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-join-meet"
+                    >
+                      <FaVideo /> Join Google Meet Video Call <FaExternalLinkAlt style={{ fontSize: "0.8rem" }} />
+                    </a>
+                  ) : (
+                    <span style={{ fontSize: "0.9rem", color: "#64748b" }}>
+                      Meet link will be activated 15 minutes before the scheduled time. Check your email for calendar invite.
+                    </span>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {/* If no demo booking yet, prompt applicant to schedule one */}
+            {!demoBooking &&
+              application.status !== StoreRequestStatus.Approved &&
+              application.status !== StoreRequestStatus.Active &&
+              application.status !== StoreRequestStatus.Rejected && (
+                <div className="schedule-demo-prompt">
+                  <div className="schedule-demo-prompt-content">
+                    <h4>
+                      <FaCalendarAlt /> Schedule 1-on-1 Store Consultation
+                    </h4>
+                    <p>
+                      Discuss your store requirements, choose between FreshMart / FASHOR / FOODLY storefront patterns, and fast-track your approval.
+                    </p>
+                  </div>
+                  <Link
+                    to={`/apply?ref=${application.referenceNumber}&email=${encodeURIComponent(
+                      emailInput
+                    )}`}
+                    className="btn-open-scheduler"
+                  >
+                    Schedule Demo Now
+                  </Link>
+                </div>
+              )}
 
             {/* Status-Specific Feedback & Guidance */}
             {application.status === StoreRequestStatus.Pending && (
@@ -259,7 +374,7 @@ const ApplicationStatusPage: React.FC = () => {
                   <FaSpinner className="fa-spin" /> In Active Review
                 </h4>
                 <p>
-                  Your resubmitted details are currently being evaluated by our team. You will
+                  Your business details and store configuration are currently being evaluated by our team. You will
                   receive an email once your tenant environment is provisioned and approved.
                 </p>
               </div>
@@ -363,7 +478,8 @@ const ApplicationStatusPage: React.FC = () => {
               </div>
             )}
 
-            {application.status === StoreRequestStatus.Approved && (
+            {(application.status === StoreRequestStatus.Approved ||
+              application.status === StoreRequestStatus.Active) && (
               <div className="status-callout success">
                 <h4>
                   <FaCheckCircle /> Storefront Approved!
@@ -409,7 +525,7 @@ const ApplicationStatusPage: React.FC = () => {
 
             <div style={{ marginTop: "32px", textAlign: "center" }}>
               <Link to="/" style={{ color: "#4f46e5", textDecoration: "none", fontWeight: 600 }}>
-                <FaArrowLeft /> Back to StyleThread Business Home
+                <FaArrowLeft /> Back to DukaanOnline Platform Home
               </Link>
             </div>
           </div>

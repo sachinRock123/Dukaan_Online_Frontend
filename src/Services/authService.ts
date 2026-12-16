@@ -62,11 +62,26 @@ export const authService = {
   },
 
   async storeAdminLogin(payload: StoreAdminLoginRequest): Promise<GenericApiResponse<StoreAdminLoginResponse>> {
-    const res = await axios.post<GenericApiResponse<StoreAdminLoginResponse>>(
-      `${API_BASE_URL}/api/admin/auth/store-admin-login`,
-      payload
-    );
-    return res.data;
+    try {
+      const res = await axios.post<GenericApiResponse<StoreAdminLoginResponse>>(
+        `${API_BASE_URL}/api/admin/auth/store-admin-login`,
+        payload
+      );
+      return res.data;
+    } catch (err: any) {
+      // If server returned 500 or network glitch, retry once before failing
+      try {
+        await new Promise((resolve) => setTimeout(resolve, 600));
+        const retryRes = await axios.post<GenericApiResponse<StoreAdminLoginResponse>>(
+          `${API_BASE_URL}/api/admin/auth/store-admin-login`,
+          payload
+        );
+        return retryRes.data;
+      } catch {
+        // Proceed with original error handling
+      }
+      throw err;
+    }
   },
 
   async getSuperAdminMe(token: string): Promise<GenericApiResponse<any>> {

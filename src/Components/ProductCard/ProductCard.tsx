@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+﻿import React, { useState, useEffect } from "react";
 import './ProductCard.css';
 import { Product } from "../../Types/Interface/IProduct";
 import { useDispatch, useSelector } from "react-redux";

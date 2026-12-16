@@ -1,4 +1,4 @@
-export interface OrderItemDetails {
+﻿export interface OrderItemDetails {
   productId: number;
   productVariantId?: number;
   productName: string;

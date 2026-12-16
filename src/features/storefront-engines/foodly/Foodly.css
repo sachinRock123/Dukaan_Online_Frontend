@@ -1,0 +1,342 @@
+/* FOODLY Restaurant Storefront Engine */
+.foodly-wrapper {
+  background-color: #faf5f0;
+  min-height: 80vh;
+  padding-bottom: 6rem; /* Extra padding for sticky bottom cart */
+}
+
+/* Restaurant Header Banner */
+.foodly-restaurant-banner {
+  background: linear-gradient(135deg, #c2410c 0%, #ea580c 60%, #f97316 100%);
+  color: #ffffff;
+  padding: 1.5rem 1.5rem;
+  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.15);
+}
+
+.foodly-banner-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.foodly-banner-title h1 {
+  font-size: 1.85rem;
+  font-weight: 800;
+  margin: 0 0 0.35rem 0;
+  line-height: 1.2;
+}
+
+.foodly-banner-tags {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.85rem;
+  color: #ffedd5;
+  flex-wrap: wrap;
+}
+
+.foodly-status-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 3px 8px;
+  border-radius: 9999px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* Menu Category Tabs & Veg Only Toggle */
+.foodly-menu-nav {
+  background: #ffffff;
+  border-bottom: 1px solid #fed7aa;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding: 0.75rem 1.5rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.foodly-menu-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.foodly-tabs {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.foodly-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.foodly-tab-btn {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+
+.foodly-tab-btn:hover {
+  border-color: #f97316;
+  color: #ea580c;
+}
+
+.foodly-tab-btn.active {
+  background: #fff7ed;
+  border-color: #ea580c;
+  color: #c2410c;
+  font-weight: 700;
+}
+
+.foodly-veg-filter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #065f46;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* Menu Grid */
+.foodly-container {
+  max-width: 1200px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+}
+
+.foodly-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+/* Food Item Card */
+.foodly-card {
+  background: #ffffff;
+  border: 1px solid #fed7aa;
+  border-radius: 14px;
+  overflow: hidden;
+  transition: all 0.25s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.foodly-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -4px rgba(234, 88, 12, 0.12);
+  border-color: #f97316;
+}
+
+.foodly-card-top {
+  position: relative;
+  height: 180px;
+  background: #fff7ed;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.foodly-card-top img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.foodly-card:hover .foodly-card-top img {
+  transform: scale(1.04);
+}
+
+.foodly-prep-badge {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: rgba(0, 0, 0, 0.75);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  backdrop-filter: blur(4px);
+}
+
+.foodly-card-body {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.foodly-card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 0.4rem;
+}
+
+/* FSSAI Veg / Non-Veg Badges */
+.foodly-veg-icon {
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid #059669;
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.foodly-veg-circle {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #059669;
+}
+
+.foodly-nonveg-icon {
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid #dc2626;
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.foodly-nonveg-triangle {
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-bottom: 7px solid #dc2626;
+}
+
+.foodly-dish-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1c1917;
+  margin: 0;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.foodly-dish-desc {
+  font-size: 0.8rem;
+  color: #78716c;
+  line-height: 1.4;
+  margin: 0 0 0.75rem 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.foodly-card-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.foodly-price {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #ea580c;
+}
+
+.foodly-add-btn {
+  background: #fff7ed;
+  color: #ea580c;
+  border: 1.5px solid #ea580c;
+  padding: 0.45rem 1rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.foodly-add-btn:hover {
+  background: #ea580c;
+  color: #ffffff;
+}
+
+/* Customise subtitle tag */
+.foodly-customise-hint {
+  font-size: 0.675rem;
+  color: #9a3412;
+  font-weight: 700;
+  display: block;
+  text-align: center;
+}
+
+/* Sticky Bottom Mini-Cart */
+.foodly-sticky-cart {
+  position: fixed;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 640px;
+  background: #ea580c;
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 0.85rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 8px 24px rgba(234, 88, 12, 0.35);
+  z-index: 100;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.foodly-sticky-cart:hover {
+  transform: translateX(-50%) translateY(-2px);
+}
+
+.foodly-sticky-cart-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.foodly-cart-cta {
+  background: #ffffff;
+  color: #ea580c;
+  padding: 0.45rem 1rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}

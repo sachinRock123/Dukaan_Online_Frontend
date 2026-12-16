@@ -47,10 +47,23 @@ export async function fetchPlatformAnalytics(token?: string | null): Promise<Pla
   return readResponseContent<PlatformAnalyticsDto>(response.data);
 }
 
-export async function fetchSellerAnalytics(token?: string | null): Promise<SellerAnalyticsDto> {
+export async function fetchSellerAnalytics(
+  token?: string | null,
+  timeRange?: string,
+  startDate?: string,
+  endDate?: string
+): Promise<SellerAnalyticsDto> {
+  const params: Record<string, string> = {};
+  if (timeRange) params.timeRange = timeRange;
+  if (startDate) params.startDate = startDate;
+  if (endDate) params.endDate = endDate;
+
   const response = await analyticsApi.get<ApiResponse<SellerAnalyticsDto>>(
     "/api/Analytics/seller",
-    { headers: getHeaders(token) }
+    {
+      headers: getHeaders(token),
+      params: Object.keys(params).length > 0 ? params : undefined,
+    }
   );
   return readResponseContent<SellerAnalyticsDto>(response.data);
 }

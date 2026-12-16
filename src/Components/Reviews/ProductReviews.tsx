@@ -301,7 +301,7 @@ const ProductReviews: React.FC<Props> = ({ productId }) => {
                 <div className="reviewer-meta">
                   <span className="reviewer-name">{rev.customerName}</span>
                   {rev.isVerifiedBuyer && (
-                    <span className="verified-badge" title="Purchased on Style Thread">
+                    <span className="verified-badge" title="Verified Store Buyer">
                       <FaCheckCircle size={10} /> Verified Buyer
                     </span>
                   )}

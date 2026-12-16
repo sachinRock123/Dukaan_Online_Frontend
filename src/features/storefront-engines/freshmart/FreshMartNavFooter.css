@@ -1,0 +1,459 @@
+/* FreshMart Grocery Navbar & Footer Styles */
+.fm-navbar-root {
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Top Utility Bar */
+.fm-top-utility {
+  background: #f0fdf4;
+  border-bottom: 1px solid #dcfce7;
+  padding: 0.4rem 1.25rem;
+  font-size: 0.775rem;
+  color: #166534;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.fm-top-utility-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.fm-delivery-chip {
+  background: #15803d;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.7rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.fm-location-text {
+  color: #374151;
+  font-weight: 500;
+}
+
+.fm-location-text strong {
+  color: #111827;
+}
+
+.fm-top-utility-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.fm-lang-select {
+  background: transparent;
+  border: none;
+  font-size: 0.75rem;
+  color: #374151;
+  cursor: pointer;
+  outline: none;
+}
+
+/* Main Bar */
+.fm-main-nav {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.fm-brand-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.fm-logo-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #16a34a;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  box-shadow: 0 2px 6px rgba(22, 163, 74, 0.25);
+}
+
+.fm-brand-title {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #14532d;
+  letter-spacing: -0.02em;
+}
+
+.fm-brand-title span {
+  color: #f59e0b;
+}
+
+/* Search Bar */
+.fm-search-wrapper {
+  flex: 1;
+  max-width: 600px;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.fm-search-input {
+  width: 100%;
+  padding: 0.65rem 5.5rem 0.65rem 2.5rem;
+  border-radius: 9999px;
+  border: 1.5px solid #e2e8f0;
+  background: #f8fafc;
+  font-size: 0.85rem;
+  color: #0f172a;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.fm-search-input:focus {
+  background: #ffffff;
+  border-color: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
+}
+
+.fm-search-icon {
+  position: absolute;
+  left: 0.85rem;
+  color: #94a3b8;
+  font-size: 0.85rem;
+}
+
+.fm-search-btn {
+  position: absolute;
+  right: 0.3rem;
+  background: #16a34a;
+  color: #ffffff;
+  border: none;
+  padding: 0.4rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.775rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.fm-search-btn:hover {
+  background: #15803d;
+}
+
+/* Nav Actions */
+.fm-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.fm-action-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: 9999px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.fm-action-btn:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+.fm-badge-counter {
+  background: #f1f5f9;
+  color: #0f172a;
+  font-size: 0.675rem;
+  font-weight: 800;
+  padding: 0.1rem 0.4rem;
+  border-radius: 9999px;
+}
+
+.fm-cart-btn {
+  background: #16a34a;
+  color: #ffffff;
+  border: 1px solid #16a34a;
+  box-shadow: 0 2px 6px rgba(22, 163, 74, 0.25);
+}
+
+.fm-cart-btn:hover {
+  background: #15803d;
+  color: #ffffff;
+}
+
+.fm-cart-btn .fm-badge-counter {
+  background: #14532d;
+  color: #ffffff;
+}
+
+.fm-cart-total {
+  font-weight: 700;
+  color: #bbf7d0;
+}
+
+/* Mega Category Bar */
+.fm-mega-bar {
+  background: #14532d;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.5rem 1.25rem;
+}
+
+.fm-mega-bar-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.fm-mega-links {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.fm-mega-link {
+  color: #dcfce7;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.fm-mega-link:hover,
+.fm-mega-link.active {
+  color: #ffffff;
+}
+
+.fm-mega-link.highlight {
+  color: #fde047;
+  font-weight: 700;
+}
+
+.fm-mega-right {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  color: #86efac;
+}
+
+.fm-mega-right a {
+  color: #86efac;
+  text-decoration: none;
+}
+
+.fm-mega-right a:hover {
+  color: #ffffff;
+}
+
+/* Mobile Toggle */
+.fm-mobile-menu-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  font-size: 1.25rem;
+  color: #1e293b;
+  cursor: pointer;
+}
+
+/* ================= FreshMart Dedicated Footer ================= */
+.fm-footer-root {
+  background: #0f2d1e;
+  color: #e2e8f0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  margin-top: auto;
+}
+
+/* Trust Badges Strip */
+.fm-footer-trust-strip {
+  background: #14532d;
+  border-bottom: 1px solid #166534;
+  padding: 1.25rem 1.25rem;
+}
+
+.fm-footer-trust-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+.fm-trust-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #ffffff;
+}
+
+.fm-trust-icon {
+  font-size: 1.75rem;
+}
+
+.fm-trust-text h5 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin: 0 0 0.15rem 0;
+  color: #ffffff;
+}
+
+.fm-trust-text p {
+  font-size: 0.725rem;
+  color: #86efac;
+  margin: 0;
+}
+
+/* Main Footer Content */
+.fm-footer-main {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 2rem 1.25rem;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+  gap: 2.5rem;
+}
+
+.fm-footer-col h4 {
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 0 0 1rem 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.fm-footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.fm-footer-col li {
+  margin-bottom: 0.55rem;
+}
+
+.fm-footer-col a {
+  color: #94a3b8;
+  font-size: 0.8rem;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.fm-footer-col a:hover {
+  color: #4ade80;
+}
+
+.fm-footer-brand-p {
+  color: #94a3b8;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+.fm-fssai-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(22, 163, 74, 0.15);
+  border: 1px solid rgba(22, 163, 74, 0.3);
+  padding: 0.35rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.725rem;
+  color: #86efac;
+}
+
+.fm-app-badges {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.fm-app-badge-btn {
+  background: #1e293b;
+  border: 1px solid #334155;
+  color: #ffffff;
+  padding: 0.45rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.725rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+}
+
+.fm-payments-row {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.fm-pay-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.675rem;
+  color: #cbd5e1;
+}
+
+/* Bottom Bar */
+.fm-footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1.25rem 1.25rem;
+  text-align: center;
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+@media (max-width: 900px) {
+  .fm-footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  .fm-search-wrapper {
+    display: none;
+  }
+  .fm-mobile-menu-toggle {
+    display: block;
+  }
+}
+
+@media (max-width: 600px) {
+  .fm-footer-main {
+    grid-template-columns: 1fr;
+  }
+  .fm-top-utility-left .fm-location-text {
+    display: none;
+  }
+}

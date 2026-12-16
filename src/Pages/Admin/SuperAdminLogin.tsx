@@ -25,8 +25,8 @@ export const SuperAdminLogin: React.FC = () => {
   const { setToken } = useAuth();
   const { showToast } = useToast();
 
-  const [email, setEmail] = useState("superadmin@platform.com");
-  const [password, setPassword] = useState("Admin@123");
+  const [email, setEmail] = useState("superadmin@dukaanonline.com");
+  const [password, setPassword] = useState("SuperAdmin@123");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -187,8 +187,8 @@ export const SuperAdminLogin: React.FC = () => {
           </div>
           <div className="superadmin-link-item">
             <span>Customer Storefront?</span>
-            <Link to="/store/style-thread" className="superadmin-portal-link">
-              <span>Visit StyleThread Storefront</span>
+            <Link to="/store/dukaanonline" className="superadmin-portal-link">
+              <span>Visit DukaanOnline Storefront</span>
             </Link>
           </div>
         </div>

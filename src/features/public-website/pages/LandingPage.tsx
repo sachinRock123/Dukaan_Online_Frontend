@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import "./LandingPage.css";
 import {
@@ -10,31 +10,104 @@ import {
   FaBoxes,
   FaUsersCog,
   FaSearch,
-  FaExternalLinkAlt,
   FaFileInvoiceDollar,
+  FaCalendarAlt,
+  FaAppleAlt,
+  FaTshirt,
+  FaUtensils,
+  FaCheckCircle,
+  FaChevronDown,
+  FaChevronUp,
 } from "react-icons/fa";
 
 export const LandingPage: React.FC = () => {
-  const showcaseStores = [
+  const [activeCategoryTab, setActiveCategoryTab] = useState<"kirana" | "fashion" | "food">("kirana");
+  const [activeFaq, setActiveFaq] = useState<number | null>(0);
+
+  const categories = [
     {
-      name: "Urban Threads",
-      slug: "urban-threads",
-      category: "Streetwear & Contemporary",
-      description: "Urban fashion curated for modern tastemakers with vibrant street aesthetics.",
+      id: "kirana" as const,
+      name: "Kirana & Grocery",
+      icon: <FaAppleAlt />,
+      color: "#15803d",
+      badge: "FreshMart Pattern",
+      tagline: "Same-Day Delivery & Unit-Based Daily Essentials",
+      description:
+        "Designed specifically for local grocery, supermarket, and provision stores. Features unit pricing (per kg, gram, litre, packet), quick-add shopping without full-page reloads, daily harvest spotlights, and local delivery slot management.",
+      features: [
+        "Unit-based pricing (₹ / kg, litre, packet, piece)",
+        "Instant quick-add stepper [- 1 +] on product cards",
+        "Popular category bubbles (Fresh Veg, Dairy, Bakery, Beverages)",
+        "Today's Fresh Picks & Weekly Best-Sellers shelves",
+        "Local delivery time slot selection (Morning / Evening)",
+      ],
+      sampleStore: "FreshMart Daily Kirana",
+      sampleUrl: "/store/fresh-mart",
     },
     {
-      name: "Lucary",
-      slug: "lucary",
-      category: "Luxury Formalwear",
-      description: "High-end artisanal apparel, bespoke tailoring, and elegant evening wear.",
+      id: "fashion" as const,
+      name: "Clothing & Fashion",
+      icon: <FaTshirt />,
+      color: "#d97706",
+      badge: "FASHOR Pattern",
+      tagline: "Lookbook Storefronts with Size & Color Matrices",
+      description:
+        "Engineered for boutique clothing designers, apparel shops, and Indian ethnic wear brands. Delivers high-res lifestyle imagery, promotional marquee tickers, on-card size selection chips (XS to 5XL), interactive size charts, and faceted fabric/style filters.",
+      features: [
+        "Direct on-card size selection chips (S, M, L, XL, 2XL, 3XL)",
+        "Faceted sidebar filters (Style, Fabric, Fit, Neckline, Sleeve)",
+        "High-contrast discount tags and strikethrough original MRP",
+        "Dynamic customer wishlist & product lookbook gallery",
+        "Multi-angle model photography with hover image flip",
+      ],
+      sampleStore: "Fashor Boutique & Trends",
+      sampleUrl: "/store/fashor-boutique",
     },
     {
-      name: "StyleThread Official",
-      slug: "style-thread",
-      category: "Flagship Apparel",
-      description: "The platform's flagship store showcasing seasonal collections and trends.",
+      id: "food" as const,
+      name: "Food & Restaurant",
+      icon: <FaUtensils />,
+      color: "#ef4444",
+      badge: "FOODLY Pattern",
+      tagline: "Dish Customization & Sticky Live Order POS",
+      description:
+        "Tailored for independent restaurants, cloud kitchens, and cafes. Replaces third-party commission apps with direct ordering, visual Veg/Non-Veg indicators, portion sizes (380g, 480g), interactive ingredient add-ons, and a sticky live POS side-cart.",
+      features: [
+        "Dietary indicators (Green Veg dot, Red Non-Veg triangle, Vegan)",
+        "Portion size selection chips (Half/Full, 380g/560g)",
+        "'Build Your Meal' interactive add-on checkboxes with live pricing",
+        "Sticky live POS side-cart drawer with instant 'Confirm Order'",
+        "Kitchen preparation time & operating hours schedule enforcement",
+      ],
+      sampleStore: "Foodly Cloud Kitchen & Bistro",
+      sampleUrl: "/store/foodly-kitchen",
     },
   ];
+
+  const faqs = [
+    {
+      q: "Do I need any technical or coding knowledge to get my online store?",
+      a: "None at all. DukaanOnline is designed specifically for offline shopkeepers and local business owners. Our Super Admin team helps review your application, recommends the right storefront template, and provisions your ready-to-use store. All you do is add products and start selling.",
+    },
+    {
+      q: "How is DukaanOnline different from selling on Amazon or Swiggy?",
+      a: "On marketplaces like Amazon or Swiggy, you compete directly with thousands of other sellers, surrender 15% to 35% in commissions, and you do not own your customer data. On DukaanOnline, you get your own independent, branded website (e.g. yourstore.in) where all customers, branding, and profit margins belong 100% to you.",
+    },
+    {
+      q: "Can I use my own custom domain name (e.g. www.myshop.com)?",
+      a: "Yes! Every store starts with a free platform subdomain (e.g. yourstore.dukaanonline.com). On our Growth and Enterprise plans, you can connect your own custom domain (e.g. www.yourshop.in) with free managed SSL security.",
+    },
+    {
+      q: "How does payment collection work for my customers?",
+      a: "Your store connects seamlessly with Razorpay to accept payments via UPI (Google Pay, PhonePe, Paytm), RuPay/Visa/MasterCard debit and credit cards, and NetBanking. You can also offer Cash on Delivery (COD) if you prefer.",
+    },
+    {
+      q: "What happens during the demo consultation call with the Super Admin?",
+      a: "After you submit your store application, you can schedule a 1-on-1 consultation call. Our Super Admin team will walk you through the platform, understand your product catalog, and demonstrate the exact storefront template (Kirana, Fashion, or Food) best suited for your business.",
+    },
+  ];
+
+  const currentCategory = categories.find((c) => c.id === activeCategoryTab) || categories[0];
 
   return (
     <div className="landing-page-root">
@@ -42,27 +115,27 @@ export const LandingPage: React.FC = () => {
       <section className="hero-section">
         <div className="landing-container">
           <div className="hero-badge">
-            <FaRocket /> Next-Generation Multi-Tenant Commerce
+            <FaRocket /> Turnkey Multi-Tenant SaaS E-Commerce
           </div>
           <h1 className="hero-title">
-            Launch, Scale & Manage Your Store on{" "}
+            Take Your Offline Business Online With{" "}
             <span className="hero-highlight">Dukaan</span>
             <span className="hero-accent">Online</span>
           </h1>
           <p className="hero-subtitle">
-            The enterprise multi-tenant e-commerce platform for independent brands,
-            merchants, and boutique manufacturers. Get your own isolated storefront,
-            custom branding, and automated payments in under 48 hours.
+            Get your own professional, isolated online website tailored specifically
+            for your industry. Built for Kirana grocery stores, fashion boutiques,
+            restaurants, and local retailers across India.
           </p>
 
           <div className="hero-cta-group">
             <Link to="/apply" className="btn-hero-primary">
-              <span>Apply for a Store</span>
+              <span>Apply for Your Store</span>
               <FaArrowRight />
             </Link>
             <Link to="/apply/status" className="btn-hero-secondary">
               <FaSearch />
-              <span>Track Application</span>
+              <span>Track Existing Application</span>
             </Link>
           </div>
 
@@ -72,30 +145,219 @@ export const LandingPage: React.FC = () => {
               <div className="hero-stat-label">Platform Uptime</div>
             </div>
             <div className="hero-stat-card">
-              <div className="hero-stat-number">&lt; 48 Hrs</div>
-              <div className="hero-stat-label">Fast Onboarding</div>
+              <div className="hero-stat-number">&lt; 24 Hrs</div>
+              <div className="hero-stat-label">Fast Consultation</div>
             </div>
             <div className="hero-stat-card">
               <div className="hero-stat-number">100%</div>
               <div className="hero-stat-label">Tenant Isolation</div>
             </div>
             <div className="hero-stat-card">
-              <div className="hero-stat-number">Instant</div>
-              <div className="hero-stat-label">Order Settlement</div>
+              <div className="hero-stat-number">3 Dedicated</div>
+              <div className="hero-stat-label">Industry Engines</div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Platform Features */}
+      {/* 2. Industry-Specific Storefront Engines Showcase */}
+      <section className="features-section" style={{ backgroundColor: "#f8fafc", paddingTop: "4rem" }}>
+        <div className="landing-container">
+          <div className="section-header">
+            <span className="section-tag">Category-Specific Excellence</span>
+            <h2 className="section-title">We Don't Believe in One-Size-Fits-All</h2>
+            <p className="section-desc">
+              A grocery store needs unit pricing; a clothing boutique needs size chips; a restaurant needs dish add-ons. 
+              Our Super Admin assigns the exact storefront engine crafted for your trade.
+            </p>
+          </div>
+
+          {/* Category Tabs */}
+          <div style={{ display: "flex", justifyContent: "center", gap: "1rem", marginBottom: "2.5rem", flexWrap: "wrap" }}>
+            {categories.map((cat) => (
+              <button
+                key={cat.id}
+                onClick={() => setActiveCategoryTab(cat.id)}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "0.6rem",
+                  padding: "0.75rem 1.75rem",
+                  borderRadius: "9999px",
+                  fontWeight: 600,
+                  fontSize: "1rem",
+                  border: activeCategoryTab === cat.id ? `2px solid ${cat.color}` : "2px solid #e2e8f0",
+                  backgroundColor: activeCategoryTab === cat.id ? cat.color : "#ffffff",
+                  color: activeCategoryTab === cat.id ? "#ffffff" : "#475569",
+                  cursor: "pointer",
+                  transition: "all 0.2s ease-in-out",
+                  boxShadow: activeCategoryTab === cat.id ? "0 4px 14px rgba(0,0,0,0.12)" : "none",
+                }}
+              >
+                {cat.icon}
+                <span>{cat.name}</span>
+              </button>
+            ))}
+          </div>
+
+          {/* Active Category Highlight Card */}
+          <div
+            style={{
+              backgroundColor: "#ffffff",
+              borderRadius: "1.25rem",
+              padding: "2.5rem",
+              border: "1px solid #e2e8f0",
+              boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.05)",
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              gap: "2.5rem",
+              alignItems: "center",
+            }}
+          >
+            <div>
+              <span
+                style={{
+                  display: "inline-block",
+                  padding: "0.35rem 0.85rem",
+                  borderRadius: "9999px",
+                  fontSize: "0.8rem",
+                  fontWeight: 700,
+                  backgroundColor: `${currentCategory.color}15`,
+                  color: currentCategory.color,
+                  marginBottom: "1rem",
+                }}
+              >
+                {currentCategory.badge}
+              </span>
+              <h3 style={{ fontSize: "1.85rem", fontWeight: 800, color: "#0f172a", marginBottom: "0.75rem" }}>
+                {currentCategory.tagline}
+              </h3>
+              <p style={{ color: "#64748b", lineHeight: 1.7, fontSize: "1.05rem", marginBottom: "1.5rem" }}>
+                {currentCategory.description}
+              </p>
+
+              <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem", marginBottom: "2rem" }}>
+                {currentCategory.features.map((feat, idx) => (
+                  <div key={idx} style={{ display: "flex", alignItems: "center", gap: "0.75rem", color: "#334155" }}>
+                    <FaCheckCircle style={{ color: currentCategory.color, flexShrink: 0 }} />
+                    <span style={{ fontSize: "0.95rem", fontWeight: 500 }}>{feat}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div style={{ display: "flex", gap: "1rem", alignItems: "center", flexWrap: "wrap" }}>
+                <Link
+                  to="/apply"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "0.5rem",
+                    backgroundColor: currentCategory.color,
+                    color: "#ffffff",
+                    padding: "0.75rem 1.5rem",
+                    borderRadius: "0.5rem",
+                    fontWeight: 600,
+                    textDecoration: "none",
+                  }}
+                >
+                  <span>Apply for this Template</span>
+                  <FaArrowRight size={12} />
+                </Link>
+                <Link
+                  to={currentCategory.sampleUrl}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "0.5rem",
+                    backgroundColor: "#f8fafc",
+                    color: currentCategory.color,
+                    border: `1.5px solid ${currentCategory.color}`,
+                    padding: "0.75rem 1.25rem",
+                    borderRadius: "0.5rem",
+                    fontWeight: 600,
+                    textDecoration: "none",
+                  }}
+                >
+                  <FaStore size={13} />
+                  <span>Explore Live Store Demo</span>
+                </Link>
+                <Link
+                  to="/contact"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "0.5rem",
+                    color: "#475569",
+                    fontWeight: 600,
+                    padding: "0.75rem 1rem",
+                    textDecoration: "none",
+                  }}
+                >
+                  <FaCalendarAlt />
+                  <span>Book Consultation Call</span>
+                </Link>
+              </div>
+            </div>
+
+            {/* Visual Feature Highlights Container */}
+            <div
+              style={{
+                backgroundColor: `${currentCategory.color}08`,
+                border: `2px dashed ${currentCategory.color}40`,
+                borderRadius: "1rem",
+                padding: "2rem",
+                textAlign: "center",
+              }}
+            >
+              <div
+                style={{
+                  width: "72px",
+                  height: "72px",
+                  borderRadius: "50%",
+                  backgroundColor: currentCategory.color,
+                  color: "#ffffff",
+                  fontSize: "2rem",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  margin: "0 auto 1.5rem",
+                }}
+              >
+                {currentCategory.icon}
+              </div>
+              <h4 style={{ fontSize: "1.35rem", fontWeight: 700, color: "#1e293b", marginBottom: "0.5rem" }}>
+                {currentCategory.name} Architecture
+              </h4>
+              <p style={{ color: "#64748b", fontSize: "0.95rem", maxWidth: "360px", margin: "0 auto 1.5rem" }}>
+                Designed around the user journey of {currentCategory.name.toLowerCase()} shoppers, ensuring high conversion and zero friction.
+              </p>
+              <div
+                style={{
+                  display: "inline-block",
+                  padding: "0.5rem 1rem",
+                  backgroundColor: "#ffffff",
+                  borderRadius: "0.5rem",
+                  border: "1px solid #cbd5e1",
+                  fontSize: "0.85rem",
+                  fontWeight: 600,
+                  color: "#334155",
+                }}
+              >
+                Expanding soon to: Electronics, Pharmacies, Hardware & Services
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Platform Pillars */}
       <section className="features-section">
         <div className="landing-container">
           <div className="section-header">
-            <span className="section-tag">Enterprise Architecture</span>
-            <h2 className="section-title">Built for Modern Online Merchants</h2>
+            <span className="section-tag">Enterprise SaaS Core</span>
+            <h2 className="section-title">Built for Real Offline Merchants</h2>
             <p className="section-desc">
-              Everything you need to run a thriving e-commerce business without
-              managing servers, devops, or complex database schemas.
+              Everything you need to run a thriving, independent e-commerce business without technical headaches.
             </p>
           </div>
 
@@ -106,9 +368,7 @@ export const LandingPage: React.FC = () => {
               </div>
               <h3 className="feature-title">Strict Tenant Isolation</h3>
               <p className="feature-text">
-                Your catalog, customer data, and sales transactions are strictly
-                isolated at the database and API middleware levels. Zero data
-                leakage across stores.
+                Your products, inventory, customers, and orders are strictly isolated. No competitor can access your business data.
               </p>
             </div>
 
@@ -116,10 +376,9 @@ export const LandingPage: React.FC = () => {
               <div className="feature-icon-wrapper">
                 <FaStore />
               </div>
-              <h3 className="feature-title">Custom Brand Identity</h3>
+              <h3 className="feature-title">Your Own Brand & Domain</h3>
               <p className="feature-text">
-                Define your primary and accent colors, upload custom logos, set
-                promotional announcement banners, and configure your unique storefront slug.
+                Upload your logo, choose your colors, and use your own custom domain (www.yourstore.in) with free managed SSL security.
               </p>
             </div>
 
@@ -127,10 +386,9 @@ export const LandingPage: React.FC = () => {
               <div className="feature-icon-wrapper">
                 <FaCreditCard />
               </div>
-              <h3 className="feature-title">Turnkey Payment Gateway</h3>
+              <h3 className="feature-title">UPI & Card Payments</h3>
               <p className="feature-text">
-                Accept credit cards, debit cards, UPI, and digital wallets
-                seamlessly through integrated payment processing with automatic settlements.
+                Accept Google Pay, PhonePe, Paytm, RuPay, Visa, and NetBanking through seamless Indian payment integration with instant settlements.
               </p>
             </div>
 
@@ -138,10 +396,9 @@ export const LandingPage: React.FC = () => {
               <div className="feature-icon-wrapper">
                 <FaBoxes />
               </div>
-              <h3 className="feature-title">Real-Time Inventory Health</h3>
+              <h3 className="feature-title">Real Profit & Margin Tracking</h3>
               <p className="feature-text">
-                Track stock across multiple product variants, receive automated
-                low-inventory alerts, and prevent overselling during high-volume flash sales.
+                Track actual product purchase costs (COGS) to calculate your true Net Profit and Profit Margins rather than just gross turnover.
               </p>
             </div>
 
@@ -149,10 +406,9 @@ export const LandingPage: React.FC = () => {
               <div className="feature-icon-wrapper">
                 <FaUsersCog />
               </div>
-              <h3 className="feature-title">Dedicated Merchant Portal</h3>
+              <h3 className="feature-title">Dedicated Seller Portal</h3>
               <p className="feature-text">
-                Manage your store with a dedicated Store Admin console. Process orders,
-                update listings, manage staff roles, and download order manifests.
+                Process orders, print packing slips, update stock, and manage returns from your own private Seller management console.
               </p>
             </div>
 
@@ -160,25 +416,23 @@ export const LandingPage: React.FC = () => {
               <div className="feature-icon-wrapper">
                 <FaFileInvoiceDollar />
               </div>
-              <h3 className="feature-title">Analytics & Invoicing</h3>
+              <h3 className="feature-title">Transparent Platform Invoicing</h3>
               <p className="feature-text">
-                Visualize revenue velocity, top-performing product categories, customer
-                retention rates, and automated PDF tax invoices.
+                Receive clear subscription invoices with 18% GST compliance, pay online via UPI, and download official tax receipts anytime.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. 4-Step Onboarding Roadmap */}
+      {/* 4. 4-Step Onboarding Workflow */}
       <section className="roadmap-section">
         <div className="landing-container">
           <div className="section-header">
             <span className="section-tag">How It Works</span>
-            <h2 className="section-title">From Application to Live Store in 4 Steps</h2>
+            <h2 className="section-title">From Application to Live Store in 4 Simple Steps</h2>
             <p className="section-desc">
-              Our streamlined onboarding process ensures your brand is thoroughly
-              vetted and equipped with dedicated infrastructure.
+              Our streamlined onboarding process pairs you with our Super Admin team for a personalized, turnkey experience.
             </p>
           </div>
 
@@ -187,93 +441,105 @@ export const LandingPage: React.FC = () => {
               <div className="roadmap-step-number">1</div>
               <h3 className="roadmap-step-title">Submit Application</h3>
               <p className="roadmap-step-text">
-                Complete our 3-step merchant application with your business details,
-                desired store slug, and contact credentials.
+                Fill our 3-minute form with basic business details, store category, and your desired website name.
               </p>
             </div>
 
             <div className="roadmap-step-card">
               <div className="roadmap-step-number">2</div>
-              <h3 className="roadmap-step-title">Super Admin Review</h3>
+              <h3 className="roadmap-step-title">Schedule Consultation Demo</h3>
               <p className="roadmap-step-text">
-                Our platform compliance team reviews your business registration and
-                verifies proposed storefront information within 24 to 48 hours.
+                Book a 1-on-1 demo call with our Super Admin to discuss your product requirements and view templates.
               </p>
             </div>
 
             <div className="roadmap-step-card">
               <div className="roadmap-step-number">3</div>
-              <h3 className="roadmap-step-title">Turnkey Provisioning</h3>
+              <h3 className="roadmap-step-title">Store Configuration</h3>
               <p className="roadmap-step-text">
-                Upon approval, an Administrator is assigned to your store and your
-                dedicated tenant workspace is automatically created.
+                Our team approves your application, assigns your industry storefront template, and provisions your store.
               </p>
             </div>
 
             <div className="roadmap-step-card">
               <div className="roadmap-step-number">4</div>
-              <h3 className="roadmap-step-title">Go Live & Scale</h3>
+              <h3 className="roadmap-step-title">Start Selling & Scaling</h3>
               <p className="roadmap-step-text">
-                Log into your Store Admin console, upload your products, customize
-                branding colors, and start accepting online orders.
+                Receive your seller login credentials, add your products with our simple forms, and share your link with customers.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 4. Storefront Showcase */}
-      <section className="showcase-section">
-        <div className="landing-container">
+      {/* 5. Frequently Asked Questions */}
+      <section style={{ padding: "4.5rem 0", backgroundColor: "#ffffff", borderTop: "1px solid #e2e8f0" }}>
+        <div className="landing-container" style={{ maxWidth: "800px" }}>
           <div className="section-header">
-            <span className="section-tag">Merchant Showcase</span>
-            <h2 className="section-title">Stores Thriving on DukaanOnline</h2>
+            <span className="section-tag">Got Questions?</span>
+            <h2 className="section-title">Frequently Asked Questions</h2>
             <p className="section-desc">
-              Explore live customer storefronts operating on our multi-tenant infrastructure.
+              Everything offline shopkeepers need to know about starting an online store with DukaanOnline.
             </p>
           </div>
 
-          <div className="showcase-grid">
-            {showcaseStores.map((store) => (
-              <div key={store.slug} className="showcase-card">
-                <div className="showcase-header">
-                  <span className="showcase-badge">{store.category}</span>
-                  <span style={{ fontSize: "0.8rem", color: "#64748b" }}>
-                    /{store.slug}
-                  </span>
-                </div>
-                <h3 className="showcase-name">{store.name}</h3>
-                <p className="showcase-desc">{store.description}</p>
-                <a
-                  href={`/store/${store.slug}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-visit-store"
+          <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+            {faqs.map((faq, idx) => (
+              <div
+                key={idx}
+                style={{
+                  border: "1px solid #e2e8f0",
+                  borderRadius: "0.75rem",
+                  overflow: "hidden",
+                  backgroundColor: activeFaq === idx ? "#f8fafc" : "#ffffff",
+                }}
+              >
+                <button
+                  onClick={() => setActiveFaq(activeFaq === idx ? null : idx)}
+                  style={{
+                    width: "100%",
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    padding: "1.25rem 1.5rem",
+                    border: "none",
+                    backgroundColor: "transparent",
+                    textAlign: "left",
+                    fontWeight: 700,
+                    fontSize: "1.05rem",
+                    color: "#1e293b",
+                    cursor: "pointer",
+                  }}
                 >
-                  <span>Explore Live Store</span>
-                  <FaExternalLinkAlt size={12} />
-                </a>
+                  <span>{faq.q}</span>
+                  {activeFaq === idx ? <FaChevronUp size={14} color="#0d9488" /> : <FaChevronDown size={14} color="#94a3b8" />}
+                </button>
+                {activeFaq === idx && (
+                  <div style={{ padding: "0 1.5rem 1.25rem", color: "#64748b", lineHeight: 1.7, fontSize: "0.95rem" }}>
+                    {faq.a}
+                  </div>
+                )}
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 5. Call To Action Banner */}
+      {/* 6. Call To Action Banner */}
       <section className="cta-banner-section">
         <div className="landing-container">
-          <h2 className="cta-banner-title">Ready to Launch Your Online Store?</h2>
+          <h2 className="cta-banner-title">Ready to Take Your Shop Online?</h2>
           <p className="cta-banner-text">
-            Join hundreds of thriving retail brands powered by DukaanOnline.
-            Submit your store application in under 5 minutes.
+            Join independent merchants and retailers thriving on DukaanOnline.
+            Submit your store application today or schedule a consultation with our team.
           </p>
           <div className="hero-cta-group" style={{ marginBottom: 0 }}>
             <Link to="/apply" className="btn-hero-primary">
-              <span>Start Your Application</span>
+              <span>Apply for an Online Store</span>
               <FaArrowRight />
             </Link>
             <Link to="/pricing" className="btn-hero-secondary">
-              <span>View Pricing Plans</span>
+              <span>View Subscription Plans</span>
             </Link>
           </div>
         </div>

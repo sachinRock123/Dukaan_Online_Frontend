@@ -25,7 +25,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
 }) => {
   const navigate = useNavigate();
   const { storeSlug } = useParams<{ storeSlug?: string }>();
-  const currentStoreSlug = storeSlug || "style-thread";
+  const currentStoreSlug = storeSlug || "dukaanonline";
   const { setToken } = useAuth();
   const { showToast } = useToast();
 
@@ -144,8 +144,8 @@ export const LoginModal: React.FC<LoginModalProps> = ({
 
         {/* Modal Header */}
         <div className="login-modal-header">
-          <span className="login-modal-badge">Style Thread</span>
-          <h2 id="login-modal-title">Welcome to Style Thread</h2>
+          <span className="login-modal-badge">{storeSlug ? storeSlug.toUpperCase() : "DukaanOnline"}</span>
+          <h2 id="login-modal-title">Sign in to your account</h2>
           <p>Sign in to access your orders, saved addresses, and exclusive member deals.</p>
         </div>
 

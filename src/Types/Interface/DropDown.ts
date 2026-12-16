@@ -1,4 +1,4 @@
-export interface DropdownOptions {
+﻿export interface DropdownOptions {
     categories: { categoryId: number; name: string }[];
     brands: { brandId: number; name: string }[];
     fits: { fitId: number; fitName: string }[];

@@ -5,8 +5,8 @@
 export const APP_CONFIG = {
   APP_NAME: "DukaanOnline",
   PLATFORM_NAME: "DukaanOnline Multi-Tenant Platform",
-  DEFAULT_STORE_NAME: "Style Thread",
-  DEFAULT_STORE_SLUG: "style-thread",
+  DEFAULT_STORE_NAME: "DukaanOnline",
+  DEFAULT_STORE_SLUG: "dukaanonline",
   DEFAULT_CURRENCY: "INR",
   CURRENCY_SYMBOL: "₹",
   DEFAULT_PAGE_SIZE: 12,

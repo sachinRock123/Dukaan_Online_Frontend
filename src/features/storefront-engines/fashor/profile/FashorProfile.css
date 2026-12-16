@@ -1,0 +1,538 @@
+/* FASHOR Luxury Fashion Profile Styles */
+.fsh-prof-container {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 5rem 1.5rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Playfair Display", Georgia, serif;
+  color: #0f172a;
+}
+
+.fsh-prof-hero {
+  background: #1e1b19;
+  color: #fef2f2;
+  border-radius: 28px;
+  padding: 2.5rem 3rem;
+  margin-bottom: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  border: 1px solid #3d3531;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+.fsh-prof-hero::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 320px;
+  height: 100%;
+  background: radial-gradient(circle at top right, rgba(190, 18, 60, 0.15), transparent 70%);
+  pointer-events: none;
+}
+
+.fsh-prof-avatar {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 2px solid #fda4af;
+  background: #3b111e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.4rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.fsh-prof-title {
+  font-family: "Cinzel", "Playfair Display", Georgia, serif;
+  font-size: 1.95rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 4px 0;
+  letter-spacing: 0.04em;
+}
+
+.fsh-vip-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(251, 191, 36, 0.15);
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  color: #fde047;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 0.725rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.fsh-prof-grid {
+  display: grid;
+  grid-template-columns: 1.8fr 1.2fr;
+  gap: 2.5rem;
+}
+
+.fsh-prof-card {
+  background: #ffffff;
+  border: 1px solid #f1e7dd;
+  border-radius: 24px;
+  padding: 2.25rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  margin-bottom: 2rem;
+  transition: all 0.2s ease;
+}
+
+.fsh-prof-card:hover {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+  border-color: #e2d3c3;
+}
+
+.fsh-prof-card-title {
+  font-family: "Cinzel", "Playfair Display", Georgia, serif;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid #f8f1eb;
+  padding-bottom: 0.85rem;
+}
+
+.fsh-size-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.fsh-size-metric-item {
+  background: #fffcf9;
+  border: 1.5px solid #fed7aa;
+  border-radius: 14px;
+  padding: 1.15rem 0.75rem;
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+
+.fsh-size-metric-item:hover {
+  transform: translateY(-2px);
+  border-color: #be123c;
+}
+
+.fsh-order-timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  text-align: center;
+}
+
+.fsh-timeline-step {
+  padding: 0.85rem 0.5rem;
+  border-radius: 12px;
+  font-size: 0.775rem;
+  line-height: 1.35;
+}
+
+.fsh-timeline-step.completed {
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  color: #9f1239;
+  font-weight: 700;
+}
+
+.fsh-timeline-step.active {
+  background: #881337;
+  color: #ffffff;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgba(136, 19, 55, 0.35);
+}
+
+.fsh-timeline-step.pending {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #94a3b8;
+}
+
+/* Luxury Interactive Modals */
+.fsh-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1.5rem;
+  animation: fshFadeIn 0.2s ease;
+}
+
+@keyframes fshFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.fsh-modal-card {
+  background: #ffffff;
+  border-radius: 24px;
+  border: 1px solid #f1e7dd;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 580px;
+  padding: 2.25rem;
+  animation: fshSlideUp 0.25s ease;
+}
+
+@keyframes fshSlideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.fsh-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.fsh-modal-header h3 {
+  font-family: "Cinzel", "Playfair Display", Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+}
+
+.fsh-modal-close {
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 4px;
+  line-height: 1;
+}
+
+.fsh-modal-close:hover {
+  color: #be123c;
+}
+
+.fsh-modal-field {
+  margin-bottom: 1.25rem;
+}
+
+.fsh-modal-field label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.4rem;
+}
+
+.fsh-modal-field input,
+.fsh-modal-field select,
+.fsh-modal-field textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  color: #0f172a;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.fsh-modal-field input:focus,
+.fsh-modal-field select:focus,
+.fsh-modal-field textarea:focus {
+  border-color: #881337;
+  box-shadow: 0 0 0 3px rgba(136, 19, 55, 0.1);
+}
+
+.fsh-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 1.25rem;
+}
+
+.fsh-modal-cancel-btn {
+  background: #f1f5f9;
+  color: #475569;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 10px;
+  font-size: 0.825rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.fsh-modal-save-btn {
+  background: #881337;
+  color: #ffffff;
+  border: none;
+  padding: 0.75rem 1.75rem;
+  border-radius: 10px;
+  font-size: 0.825rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.fsh-modal-save-btn:hover {
+  background: #9f1239;
+  box-shadow: 0 4px 12px rgba(159, 18, 57, 0.3);
+}
+
+/* ========================================================================= */
+/* ADDRESS MANAGEMENT MODULE                                                 */
+/* ========================================================================= */
+.fsh-address-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.fsh-address-card {
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 1.35rem;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.fsh-address-card:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+}
+
+.fsh-address-card.is-default {
+  border-color: #fda4af;
+  background: #fffafb;
+  box-shadow: 0 4px 16px rgba(190, 18, 60, 0.06);
+}
+
+.fsh-address-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.6rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.fsh-address-tags-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fsh-address-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.fsh-address-tag.home {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+.fsh-address-tag.office,
+.fsh-address-tag.work {
+  background: #f0fdf4;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+
+.fsh-address-tag.other {
+  background: #f8fafc;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+
+.fsh-address-default-badge {
+  background: #be123c;
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.fsh-address-name {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+}
+
+.fsh-address-body {
+  margin: 0.4rem 0 0.75rem 0;
+  font-size: 0.85rem;
+  color: #475569;
+  line-height: 1.55;
+}
+
+.fsh-address-contact {
+  font-size: 0.8rem;
+  color: #64748b;
+  margin-bottom: 0.85rem;
+}
+
+.fsh-address-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.fsh-btn-action {
+  background: none;
+  border: none;
+  font-size: 0.775rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.fsh-btn-action.edit {
+  color: #0f172a;
+}
+
+.fsh-btn-action.edit:hover {
+  background: #f1f5f9;
+  color: #be123c;
+}
+
+.fsh-btn-action.delete {
+  color: #dc2626;
+}
+
+.fsh-btn-action.delete:hover {
+  background: #fef2f2;
+}
+
+.fsh-btn-action.default {
+  color: #475569;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  margin-left: auto;
+}
+
+.fsh-btn-action.default:hover {
+  border-color: #be123c;
+  color: #be123c;
+  background: #fff1f2;
+}
+
+/* Tag Selector in Modal */
+.fsh-tag-selector {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.fsh-tag-btn {
+  flex: 1;
+  padding: 0.65rem;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #475569;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+
+.fsh-tag-btn:hover {
+  border-color: #94a3b8;
+  background: #f8fafc;
+}
+
+.fsh-tag-btn.active {
+  border-color: #be123c;
+  background: #fff1f2;
+  color: #be123c;
+  box-shadow: 0 0 0 2px rgba(190, 18, 60, 0.15);
+}
+
+.fsh-default-checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 1rem;
+  cursor: pointer;
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.fsh-default-checkbox-row input {
+  accent-color: #be123c;
+  width: 16px;
+  height: 16px;
+}
+
+@media (max-width: 900px) {
+  .fsh-prof-grid {
+    grid-template-columns: 1fr;
+  }
+  .fsh-size-metric-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .fsh-order-timeline {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

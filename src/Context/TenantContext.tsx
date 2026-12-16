@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState, useCallback } from "react";
+﻿import React, { createContext, useContext, useEffect, useState, useCallback } from "react";
 import { useLocation } from "react-router-dom";
 import { Tenant, TenantSettings, UpdateTenantSettingsRequest } from "../Types/Interface/ITenant";
 import { getCurrentTenant, updateCurrentTenantSettings } from "../Services/tenantService";
@@ -55,18 +55,19 @@ export const TenantProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
     // Set dynamic page title
     if (storeName) {
-      document.title = `${storeName} | Contemporary Clothing`;
+      document.title = `${storeName} | DukaanOnline`;
     }
 
-    // Set dynamic favicon if provided
-    if (settings.faviconUrl) {
+    // Set dynamic favicon if provided (or logoUrl as fallback)
+    const iconHref = settings.faviconUrl || settings.logoUrl;
+    if (iconHref) {
       let favicon = document.querySelector<HTMLLinkElement>("link[rel~='icon']");
       if (!favicon) {
         favicon = document.createElement("link");
         favicon.rel = "icon";
         document.getElementsByTagName("head")[0].appendChild(favicon);
       }
-      favicon.href = settings.faviconUrl;
+      favicon.href = iconHref;
     }
   }, []);
 
@@ -101,15 +102,17 @@ export const TenantProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
   const updateSettingsHandler = async (req: UpdateTenantSettingsRequest): Promise<TenantSettings> => {
     const updated = await updateCurrentTenantSettings(req, activeSlug);
+    const resolvedStoreName = req.storeName || tenant?.storeName;
     setTenant((prev) =>
       prev
         ? {
             ...prev,
+            storeName: resolvedStoreName || prev.storeName,
             settings: updated,
           }
         : null
     );
-    applyThemeVariables(updated, tenant?.storeName);
+    applyThemeVariables(updated, resolvedStoreName);
     return updated;
   };
 

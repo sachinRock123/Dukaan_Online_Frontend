@@ -18,6 +18,8 @@ import {
   FaChevronRight,
   FaBars,
   FaBell,
+  FaCalendarAlt,
+  FaFileInvoiceDollar,
 } from "react-icons/fa";
 
 export const SuperAdminLayout: React.FC = () => {
@@ -65,6 +67,11 @@ export const SuperAdminLayout: React.FC = () => {
       badge: pendingCount > 0 ? pendingCount : null,
     },
     {
+      to: "/super-admin/demos",
+      label: "Consultation Demos",
+      icon: <FaCalendarAlt className="sa-nav-icon" />,
+    },
+    {
       to: "/super-admin/stores",
       label: "Store Directory",
       icon: <FaStore className="sa-nav-icon" />,
@@ -78,6 +85,11 @@ export const SuperAdminLayout: React.FC = () => {
       to: "/super-admin/assignments",
       label: "Store Assignments",
       icon: <FaUserShield className="sa-nav-icon" />,
+    },
+    {
+      to: "/super-admin/invoices",
+      label: "Invoices & Billing",
+      icon: <FaFileInvoiceDollar className="sa-nav-icon" />,
     },
     {
       to: "/super-admin/settings",

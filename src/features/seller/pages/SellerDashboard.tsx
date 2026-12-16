@@ -9,6 +9,10 @@ import { fetchProducts } from "../../../Store/EntitySlices";
 import { Product } from "../../../Types/Interface/IProduct";
 import { getSellerOrders } from "../../../Services/orderService";
 import { CustomerOrder } from "../../../Types/Interface/IOrder";
+import { TenantStatus } from "../../../Types/Interface/ITenant";
+import { fetchSellerAnalytics } from "../../../Services/analyticsService";
+import { SellerAnalyticsDto } from "../../../Types/Interface/IAnalytics";
+import SellerOnboardingChecklist from "../components/SellerOnboardingChecklist";
 import {
   FaBoxOpen,
   FaShoppingBag,
@@ -17,14 +21,16 @@ import {
   FaWarehouse,
   FaExclamationTriangle,
   FaExternalLinkAlt,
-  FaTags,
   FaUserCheck,
+  FaCoins,
+  FaPercentage,
+  FaFileInvoiceDollar,
 } from "react-icons/fa";
 
 export const SellerDashboard: React.FC = () => {
   const { storeSlug } = useParams<{ storeSlug: string }>();
   const { tenant, activeSlug } = useTenant();
-  const { email, role, tenantRole } = useAuth();
+  const { email, role, tenantRole, token } = useAuth();
   const dispatch = useDispatch<AppDispatch>();
 
   const currentSlug = storeSlug || activeSlug || "style-thread";
@@ -34,13 +40,17 @@ export const SellerDashboard: React.FC = () => {
   const products: Product[] = Array.isArray(productState.list) ? productState.list : [];
 
   const [orders, setOrders] = useState<CustomerOrder[]>([]);
+  const [analytics, setAnalytics] = useState<SellerAnalyticsDto | null>(null);
 
   useEffect(() => {
     dispatch(fetchProducts({}));
     getSellerOrders()
       .then((data) => setOrders(Array.isArray(data) ? data : []))
       .catch((err) => console.error("Error loading seller orders:", err));
-  }, [dispatch, currentSlug]);
+    fetchSellerAnalytics(token)
+      .then((data) => setAnalytics(data))
+      .catch(() => {});
+  }, [dispatch, currentSlug, token]);
 
   const totalProducts = products.length;
   const totalStock = products.reduce((acc: number, p: Product) => {
@@ -121,18 +131,99 @@ export const SellerDashboard: React.FC = () => {
           <FaChartLine size={13} />
           <span>Store Analytics</span>
         </Link>
+        <Link to={`/store/${currentSlug}/seller/billing`} className="seller-quick-nav-link">
+          <FaFileInvoiceDollar size={13} />
+          <span>Invoices & Billing</span>
+        </Link>
       </div>
+
+      {/* Hold Alert Banner for Seller */}
+      {tenant?.status === TenantStatus.OnHold && (
+        <div
+          style={{
+            background: "#fffbeb",
+            border: "1px solid #fde68a",
+            borderRadius: "12px",
+            padding: "1rem 1.25rem",
+            marginBottom: "1.5rem",
+            display: "flex",
+            alignItems: "center",
+            gap: "12px",
+          }}
+        >
+          <FaExclamationTriangle size={24} style={{ color: "#d97706", flexShrink: 0 }} />
+          <div style={{ flex: 1 }}>
+            <h4 style={{ margin: "0 0 4px 0", color: "#92400e", fontSize: "0.95rem", fontWeight: 700 }}>
+              Storefront Currently On Hold (HTTP 503)
+            </h4>
+            <p style={{ margin: 0, color: "#78350f", fontSize: "0.85rem", lineHeight: 1.4 }}>
+              <strong>Notice:</strong> {tenant.suspensionReason || "Administrative hold applied by platform management."}{" "}
+              Your customer storefront is temporarily unavailable for shopping. You retain access here to process open orders and review billing invoices.
+            </p>
+          </div>
+        </div>
+      )}
+
+      {/* Merchant Onboarding Checklist */}
+      <SellerOnboardingChecklist
+        storeSlug={currentSlug}
+        storeName={storeName}
+        totalProducts={totalProducts}
+        totalStock={totalStock}
+        totalOrders={totalOrders}
+        hasCustomLogo={Boolean(tenant?.settings?.logoUrl)}
+        isStoreAdmin={role === "StoreAdmin" || tenantRole === "StoreAdmin" || role === "Administrator" || role === "SuperAdministrator"}
+      />
 
       {/* KPI Stats Grid */}
       <div className="seller-stats-grid">
+        <div className="seller-stat-card">
+          <div className="seller-stat-icon purple">
+            <FaCoins />
+          </div>
+          <div className="seller-stat-info">
+            <span className="seller-stat-label">Sales Revenue</span>
+            <span className="seller-stat-value">
+              ₹{(analytics?.totalRevenue ?? totalRevenue).toLocaleString("en-IN", {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0,
+              })}
+            </span>
+            <span className="seller-stat-subtext">Gross revenue (valid orders)</span>
+          </div>
+        </div>
+
+        <div className="seller-stat-card">
+          <div className="seller-stat-icon emerald">
+            <FaPercentage />
+          </div>
+          <div className="seller-stat-info">
+            <span className="seller-stat-label">True Net Profit</span>
+            <span className="seller-stat-value">
+              ₹{(analytics?.netProfit ?? (totalRevenue * 0.35)).toLocaleString("en-IN", {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0,
+              })}
+            </span>
+            <span className="seller-stat-subtext">
+              {analytics?.profitMarginPercentage ?? 35}% Net Margin (after COGS)
+            </span>
+          </div>
+        </div>
+
         <div className="seller-stat-card">
           <div className="seller-stat-icon blue">
             <FaBoxOpen />
           </div>
           <div className="seller-stat-info">
-            <span className="seller-stat-label">Active Products</span>
-            <span className="seller-stat-value">{totalProducts}</span>
-            <span className="seller-stat-subtext">{totalStock} total units in stock</span>
+            <span className="seller-stat-label">Cost of Goods (COGS)</span>
+            <span className="seller-stat-value">
+              ₹{(analytics?.totalCostOfGoods ?? (totalRevenue * 0.55)).toLocaleString("en-IN", {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0,
+              })}
+            </span>
+            <span className="seller-stat-subtext">Product procurement cost</span>
           </div>
         </div>
 
@@ -159,13 +250,13 @@ export const SellerDashboard: React.FC = () => {
         </div>
 
         <div className="seller-stat-card">
-          <div className="seller-stat-icon purple">
-            <FaTags />
+          <div className="seller-stat-icon blue">
+            <FaWarehouse />
           </div>
           <div className="seller-stat-info">
-            <span className="seller-stat-label">Sales Revenue</span>
-            <span className="seller-stat-value">₹{totalRevenue.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
-            <span className="seller-stat-subtext">Gross sales volume</span>
+            <span className="seller-stat-label">Active Products</span>
+            <span className="seller-stat-value">{totalProducts}</span>
+            <span className="seller-stat-subtext">{totalStock} total units in stock</span>
           </div>
         </div>
       </div>

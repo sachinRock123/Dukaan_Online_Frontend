@@ -1,4 +1,4 @@
-/* Auth page styles are scoped so they do not affect the rest of the site. */
+﻿/* Auth page styles are scoped so they do not affect the rest of the site. */
 .auth-container {
   display: grid;
   grid-template-columns: minmax(280px, 1fr) minmax(420px, 1fr);

@@ -10,6 +10,7 @@ import ContactPage from "../../features/public-website/pages/ContactPage";
 import { PrivacyPage, TermsPage } from "../../features/public-website/pages/LegalPages";
 import StoreApplicationPage from "../../features/store-applications/pages/StoreApplicationPage";
 import ApplicationStatusPage from "../../features/store-applications/pages/ApplicationStatusPage";
+import FashionMarketplacePage from "../../features/fashion-marketplace/pages/FashionMarketplacePage";
 
 export const renderPublicRoutes = () => (
   <Route element={<PublicLayout />}>
@@ -23,8 +24,12 @@ export const renderPublicRoutes = () => (
     <Route path="/contact" element={<ContactPage />} />
     <Route path="/privacy" element={<PrivacyPage />} />
     <Route path="/terms" element={<TermsPage />} />
+    <Route path="/fashion" element={<FashionMarketplacePage />} />
+    <Route path="/fashion/:categorySlug" element={<FashionMarketplacePage />} />
     <Route path="/apply" element={<StoreApplicationPage />} />
     <Route path="/apply/status" element={<ApplicationStatusPage />} />
+    <Route path="/track-application" element={<ApplicationStatusPage />} />
+    <Route path="/schedule-demo" element={<StoreApplicationPage />} />
     <Route path="/home" element={<Navigate to="/" replace />} />
   </Route>
 );

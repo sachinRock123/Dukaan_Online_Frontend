@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import "./FilterBar.css";
 import { Category } from "../../Types/Interface/DropDown";
 import { DEFAULT_CATEGORIES } from "../../Utils/constants";

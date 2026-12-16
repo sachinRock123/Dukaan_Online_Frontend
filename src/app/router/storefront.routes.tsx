@@ -4,15 +4,15 @@ import ProtectedRoute from "../../ProtectedRoute";
 import PublicRoute from "../../PublicRoute";
 import StorefrontLayout from "../../layouts/StorefrontLayout/StorefrontLayout";
 import Home from "../../Pages/Home/Home";
-import { Auth } from "../../Pages/Login/Auth";
-import ForgotPassword from "../../Pages/Login/ForgotPassword";
-import ResetPassword from "../../Pages/Login/ResetPassword";
 import About from "../../Pages/About/About";
-import ThankYou from "../../Pages/ThankYou/ThankYou";
-import ProductDetail from "../../Pages/ProductDetail/ProductDetail";
-import Cart from "../../Pages/Cart/Cart";
-import Profile from "../../Pages/Profile/Profile";
-import Wishlist from "../../Pages/Wishlist/Wishlist";
+import ProductDetailSelector from "../../features/storefront-engines/shared/ProductDetailSelector";
+import StorefrontAuthSelector from "../../features/storefront-engines/shared/StorefrontAuthSelector";
+import StorefrontPasswordSelector from "../../features/storefront-engines/shared/StorefrontPasswordSelector";
+import ProfileSelector from "../../features/storefront-engines/shared/ProfileSelector";
+import CartSelector from "../../features/storefront-engines/shared/CartSelector";
+import ThankYouSelector from "../../features/storefront-engines/shared/ThankYouSelector";
+import WishlistSelector from "../../features/storefront-engines/shared/WishlistSelector";
+import OrderTrackingSelector from "../../features/storefront-engines/shared/OrderTrackingSelector";
 import Confirm from "../../Pages/Login/Confirm";
 import AddProduct from "../../Pages/AddProduct/AddProduct";
 import SellerDashboard from "../../features/seller/pages/SellerDashboard";
@@ -20,6 +20,7 @@ import SellerProductsPage from "../../features/seller/pages/SellerProductsPage";
 import SellerOrdersPage from "../../features/seller/pages/SellerOrdersPage";
 import SellerInventoryPage from "../../features/seller/pages/SellerInventoryPage";
 import SellerAnalyticsPage from "../../features/seller/pages/SellerAnalyticsPage";
+import SellerBillingPage from "../../features/seller/pages/SellerBillingPage";
 import { useTenant } from "../../Context/TenantContext";
 
 const LegacyProductRedirect: React.FC = () => {
@@ -70,42 +71,37 @@ export const renderStorefrontRoutes = () => (
       <Route path="/store/:storeSlug" element={<Home />} />
       <Route
         path="/store/:storeSlug/signin"
-        element={<PublicRoute element={<Auth mode="signin" />} />}
+        element={<PublicRoute element={<StorefrontAuthSelector mode="signin" />} />}
       />
       <Route
         path="/store/:storeSlug/signup"
-        element={<PublicRoute element={<Auth mode="signup" />} />}
+        element={<PublicRoute element={<StorefrontAuthSelector mode="signup" />} />}
       />
       <Route
         path="/store/:storeSlug/forgot-password"
-        element={<PublicRoute element={<ForgotPassword />} />}
+        element={<PublicRoute element={<StorefrontPasswordSelector mode="forgot" />} />}
       />
       <Route
         path="/store/:storeSlug/reset-password"
-        element={<PublicRoute element={<ResetPassword />} />}
+        element={<PublicRoute element={<StorefrontPasswordSelector mode="reset" />} />}
       />
       <Route path="/store/:storeSlug/about" element={<About />} />
-      <Route path="/store/:storeSlug/thank-you" element={<ThankYou />} />
+      <Route path="/store/:storeSlug/thank-you" element={<ThankYouSelector />} />
 
       {/* Product views */}
-      <Route path="/store/:storeSlug/product/:id" element={<ProductDetail />} />
-      <Route path="/store/:storeSlug/productDetail/:id" element={<ProductDetail />} />
+      <Route path="/store/:storeSlug/product/:id" element={<ProductDetailSelector />} />
+      <Route path="/store/:storeSlug/productDetail/:id" element={<ProductDetailSelector />} />
 
       {/* Customer Account & Cart */}
       <Route
         path="/store/:storeSlug/cart"
-        element={
-          <ProtectedRoute
-            element={Cart}
-            allowedRoles={["SuperAdministrator", "Administrator", "Seller", "Visitor", "StoreAdmin", "StoreSeller", "StoreCustomer"]}
-          />
-        }
+        element={<CartSelector />}
       />
       <Route
         path="/store/:storeSlug/profile"
         element={
           <ProtectedRoute
-            element={Profile}
+            element={ProfileSelector}
             allowedRoles={["SuperAdministrator", "Administrator", "Seller", "Visitor", "StoreAdmin", "StoreSeller", "StoreCustomer"]}
           />
         }
@@ -114,7 +110,16 @@ export const renderStorefrontRoutes = () => (
         path="/store/:storeSlug/wishlist"
         element={
           <ProtectedRoute
-            element={Wishlist}
+            element={WishlistSelector}
+            allowedRoles={["SuperAdministrator", "Administrator", "Seller", "Visitor", "StoreAdmin", "StoreSeller", "StoreCustomer"]}
+          />
+        }
+      />
+      <Route
+        path="/store/:storeSlug/orders/:id"
+        element={
+          <ProtectedRoute
+            element={OrderTrackingSelector}
             allowedRoles={["SuperAdministrator", "Administrator", "Seller", "Visitor", "StoreAdmin", "StoreSeller", "StoreCustomer"]}
           />
         }
@@ -181,6 +186,15 @@ export const renderStorefrontRoutes = () => (
           <ProtectedRoute
             element={SellerAnalyticsPage}
             allowedRoles={["Seller", "StoreSeller", "SuperAdministrator"]}
+          />
+        }
+      />
+      <Route
+        path="/store/:storeSlug/seller/billing"
+        element={
+          <ProtectedRoute
+            element={SellerBillingPage}
+            allowedRoles={["Seller", "StoreSeller", "StoreAdmin", "Administrator", "SuperAdministrator"]}
           />
         }
       />

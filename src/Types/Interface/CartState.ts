@@ -1,4 +1,4 @@
-import { CartItem } from "./ICart";
+﻿import { CartItem } from "./ICart";
 
 export interface CartState {
   items: CartItem[];

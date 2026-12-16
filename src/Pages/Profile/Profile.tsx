@@ -237,7 +237,7 @@ const Profile: React.FC = () => {
       isMounted = false;
     };
   }, [selectedOrder, token]);
-  const fullName = `${profile?.firstName ?? ""} ${profile?.lastName ?? ""}`.trim() || profile?.userName || "Style Thread Customer";
+  const fullName = `${profile?.firstName ?? ""} ${profile?.lastName ?? ""}`.trim() || profile?.userName || "Valued Customer";
 
   // Handle Logout
   const handleLogout = () => {
@@ -478,7 +478,7 @@ const Profile: React.FC = () => {
 
   const createAddressDefaults = (): AddressFormData => ({
     ...emptyAddressForm,
-    fullName: fullName === "Style Thread Customer" ? "" : fullName,
+    fullName: fullName === "Valued Customer" ? "" : fullName,
     phone: profile?.phoneNumber ?? "",
     isDefault: addresses.length === 0
   });
@@ -1545,7 +1545,7 @@ const Profile: React.FC = () => {
                       <FaTimes />
                       <div style={{ flex: 1 }}>
                         <strong>Return Request Rejected by Seller</strong>
-                        <p>If you believe this decision was incorrect or unfair, you can escalate this to Style Thread administrators for independent platform arbitration.</p>
+                        <p>If you believe this decision was incorrect or unfair, you can escalate this to DukaanOnline platform administrators for independent arbitration.</p>
                         <button
                           type="button"
                           className="profile-btn profile-btn--primary"

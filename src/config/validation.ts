@@ -1,4 +1,4 @@
-/**
+﻿/**
  * DukaanOnline Form Validation Rules & Regular Expressions
  */
 

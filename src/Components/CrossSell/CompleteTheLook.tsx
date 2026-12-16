@@ -95,7 +95,7 @@ const CompleteTheLook: React.FC<CompleteTheLookProps> = ({ currentProduct }) => 
               </div>
               <div className="look-item-details">
                 <span className="look-item-brand">
-                  {item.brandId ? `Designer Edition` : "Style Thread"}
+                  {item.brandId ? `Designer Edition` : "Exclusive"}
                 </span>
                 <h4 className="look-item-name">{item.name}</h4>
                 <div className="look-item-price-row">

@@ -17,15 +17,24 @@ export const apiClient: AxiosInstance = axios.create({
 
 apiClient.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
-    // 1. Resolve and attach active tenant slug
+    const url = config.url || "";
+    const isPlatformEndpoint =
+      url.includes("/admin/auth/super-admin") ||
+      url.includes("/admin/auth/store-admin-login") ||
+      url.includes("/Tenant/requests") ||
+      url.includes("/Tenant/apply") ||
+      url.includes("/demo-bookings") ||
+      url.includes("/PlatformSeed");
+
+    // 1. Resolve and attach active tenant slug only for store-scoped requests
     const currentSlug = resolveActiveTenantSlug();
-    if (currentSlug && !config.headers["X-Tenant-Slug"]) {
+    if (currentSlug && !isPlatformEndpoint && !config.headers["X-Tenant-Slug"]) {
       config.headers["X-Tenant-Slug"] = currentSlug;
     }
 
     // 2. Attach JWT auth token if available
     const token = getStoredToken();
-    if (token && !config.headers.Authorization) {
+    if (token && (!config.headers.Authorization || config.headers.Authorization === "Bearer undefined")) {
       config.headers.Authorization = `Bearer ${token}`;
     }
 
@@ -38,10 +47,14 @@ apiClient.interceptors.response.use(
   (response) => response,
   (error: AxiosError) => {
     if (error.response?.status === 401) {
-      // Don't loop redirect if already on login/auth endpoints
+      // Only clear auth on explicit session identity verification endpoints (/me)
       const url = error.config?.url || "";
-      const isAuthRequest = url.includes("/auth/") || url.includes("/Login");
-      if (!isAuthRequest && typeof window !== "undefined") {
+      const isSessionVerificationEndpoint =
+        url.includes("/admin/auth/super-admin/me") ||
+        url.includes("/auth/me") ||
+        url.includes("/api/Auth/Me");
+
+      if (isSessionVerificationEndpoint && typeof window !== "undefined") {
         clearStoredAuth();
       }
     }

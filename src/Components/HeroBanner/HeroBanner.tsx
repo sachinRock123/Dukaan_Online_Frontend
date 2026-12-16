@@ -10,11 +10,11 @@ interface HeroBannerProps {
 const HeroBanner: React.FC<HeroBannerProps> = ({ onExploreClick }) => {
   const { tenant, settings } = useTenant();
 
-  const storeName = tenant?.storeName || "Style Thread";
-  const heroTitle = settings?.heroTitle?.trim() || "Redefine Your Everyday Style";
+  const storeName = tenant?.storeName || "DukaanOnline";
+  const heroTitle = settings?.heroTitle?.trim() || "Quality Products Delivered Directly to Your Door";
   const heroSubtitle =
     settings?.heroSubtitle?.trim() ||
-    "Curated contemporary apparel designed for comfort, confidence, and effortless elegance. Hand-picked fabrics tailored for every occasion.";
+    "Browse top collections curated with care for reliability, convenience, and value.";
   const bannerImage = settings?.bannerImageUrl?.trim();
   const freeShippingThreshold = settings?.freeShippingThreshold ?? 500;
   const currency = settings?.currency || "INR";

@@ -7,10 +7,12 @@ import SuperAdminDashboard from "../../features/super-admin/pages/SuperAdminDash
 import ApplicationsQueuePage from "../../features/super-admin/pages/ApplicationsQueuePage";
 import StoresManagementPage from "../../features/super-admin/pages/StoresManagementPage";
 import StoreDetailsPage from "../../features/super-admin/pages/StoreDetailsPage";
+import ConsultationDemosPage from "../../features/super-admin/pages/ConsultationDemosPage";
 import AdminsDirectoryPage from "../../features/super-admin/pages/AdminsDirectoryPage";
 import StoreAssignmentsPage from "../../features/super-admin/pages/StoreAssignmentsPage";
 import PlatformSettingsPage from "../../features/super-admin/pages/PlatformSettingsPage";
 import AuditLogsPage from "../../features/super-admin/pages/AuditLogsPage";
+import InvoicesManagementPage from "../../features/super-admin/pages/InvoicesManagementPage";
 
 export const renderSuperAdminRoutes = () => (
   <>
@@ -32,10 +34,12 @@ export const renderSuperAdminRoutes = () => (
       <Route path="/super-admin" element={<Navigate to="/super-admin/dashboard" replace />} />
       <Route path="/super-admin/dashboard" element={<SuperAdminDashboard />} />
       <Route path="/super-admin/applications" element={<ApplicationsQueuePage />} />
+      <Route path="/super-admin/demos" element={<ConsultationDemosPage />} />
       <Route path="/super-admin/stores" element={<StoresManagementPage />} />
       <Route path="/super-admin/stores/:id" element={<StoreDetailsPage />} />
       <Route path="/super-admin/admins" element={<AdminsDirectoryPage />} />
       <Route path="/super-admin/assignments" element={<StoreAssignmentsPage />} />
+      <Route path="/super-admin/invoices" element={<InvoicesManagementPage />} />
       <Route path="/super-admin/settings" element={<PlatformSettingsPage />} />
       <Route path="/super-admin/audit-logs" element={<AuditLogsPage />} />
     </Route>

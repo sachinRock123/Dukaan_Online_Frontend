@@ -1,4 +1,4 @@
-
+﻿
 // import "./Loader.css";
 
 import Lottie from "lottie-react";

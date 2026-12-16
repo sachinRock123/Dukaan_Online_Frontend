@@ -319,3 +319,142 @@
     padding: 24px;
   }
 }
+
+/* Demo Scheduled Badges */
+.status-pill.demo-scheduled {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+.status-pill.demo-completed {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+.status-pill.proposal-sent {
+  background: #ccfbf1;
+  color: #0f766e;
+}
+.status-pill.active {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+/* Demo Consultation Card */
+.demo-consultation-card {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 32px;
+}
+.demo-consultation-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.demo-consultation-header h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.demo-badge-confirmed {
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+.demo-details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.demo-detail-item {
+  background: #ffffff;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+.demo-detail-item span.label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.demo-detail-item span.value {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+.btn-join-meet {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+.btn-join-meet:hover {
+  background: #1d4ed8;
+  color: #ffffff;
+}
+
+/* Schedule Demo Prompt */
+.schedule-demo-prompt {
+  background: #f0fdf4;
+  border: 1px dashed #86efac;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.schedule-demo-prompt-content h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #166534;
+  margin: 0 0 6px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.schedule-demo-prompt-content p {
+  font-size: 0.9rem;
+  color: #15803d;
+  margin: 0;
+}
+.btn-open-scheduler {
+  background: #16a34a;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s;
+}
+.btn-open-scheduler:hover {
+  background: #15803d;
+}
+

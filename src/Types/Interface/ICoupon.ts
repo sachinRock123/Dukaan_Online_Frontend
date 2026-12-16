@@ -1,4 +1,4 @@
-export interface Coupon {
+﻿export interface Coupon {
   couponId: number;
   code: string;
   description: string;

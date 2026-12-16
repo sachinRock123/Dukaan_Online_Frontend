@@ -1,4 +1,4 @@
-/**
+﻿/**
  * DukaanOnline Standard Notification Messages & Error Text
  */
 

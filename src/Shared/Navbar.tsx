@@ -154,7 +154,7 @@ const Navbar: React.FC = () => {
             <Link to={homePath} className="nav-link">
               <img
                 src={settings?.logoUrl || stylethread}
-                alt={`${tenant?.storeName || "Style Thread"} Logo`}
+                alt={`${tenant?.storeName || "DukaanOnline"} Logo`}
                 onError={(e) => {
                   (e.target as HTMLImageElement).src = stylethread;
                 }}
@@ -162,7 +162,7 @@ const Navbar: React.FC = () => {
             </Link>
           </div>
           <Link to={homePath} className="nav-link">
-            <div className="logo-text">{tenant?.storeName || "Style Thread"}</div>
+            <div className="logo-text">{tenant?.storeName || "DukaanOnline"}</div>
           </Link>
           <div className="desktop-nav">
             <Link to={homePath}>Home</Link>

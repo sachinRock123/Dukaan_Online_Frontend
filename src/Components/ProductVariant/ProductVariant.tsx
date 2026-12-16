@@ -30,6 +30,7 @@ const ProductVariant: React.FC<ProductVariantProps> = ({
     ...variantData,
     price: variantData?.price ?? "",
     salePrice: variantData?.salePrice ?? "",
+    costPrice: variantData?.costPrice ?? "",
     inventory: variantData?.inventory ?? "",
     discount: variantData?.discount ?? 0,
     colorId: variantData?.colorId ?? "",
@@ -118,11 +119,13 @@ const ProductVariant: React.FC<ProductVariantProps> = ({
       {/* ── Pricing & Inventory Row ── */}
       <div className="ap-form-row">
         <div className="inputContainer">
-          <label className="inputLabel">Price (₹)</label>
+          <label className="inputLabel">Price (₹) *</label>
           <input
             className="customInput"
             placeholder="e.g. 1499"
             type="number"
+            min="0"
+            step="any"
             name="price"
             value={formatValue(localVariant.price)}
             onChange={handleChange}
@@ -136,6 +139,8 @@ const ProductVariant: React.FC<ProductVariantProps> = ({
             className="customInput"
             placeholder="e.g. 1299"
             type="number"
+            min="0"
+            step="any"
             name="salePrice"
             value={formatValue(localVariant.salePrice)}
             onChange={handleChange}
@@ -143,11 +148,31 @@ const ProductVariant: React.FC<ProductVariantProps> = ({
         </div>
 
         <div className="inputContainer">
-          <label className="inputLabel">Inventory / Stock</label>
+          <label className="inputLabel" style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <span>Cost Price (₹) *</span>
+            <span style={{ fontSize: "0.7rem", color: "#16a34a", fontWeight: 600 }}>COGS Tracked</span>
+          </label>
+          <input
+            className="customInput"
+            placeholder="e.g. 650 (Mandatory > 0)"
+            type="number"
+            min="0.01"
+            step="any"
+            name="costPrice"
+            value={formatValue(localVariant.costPrice)}
+            onChange={handleChange}
+            required
+            title="Cost price is mandatory and must be greater than zero for accurate profit margin reporting."
+          />
+        </div>
+
+        <div className="inputContainer">
+          <label className="inputLabel">Initial Inventory *</label>
           <input
             className="customInput"
             placeholder="e.g. 50"
             type="number"
+            min="0"
             name="inventory"
             value={formatValue(localVariant.inventory)}
             onChange={handleChange}

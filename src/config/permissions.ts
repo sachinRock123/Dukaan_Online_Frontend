@@ -1,4 +1,4 @@
-/**
+﻿/**
  * DukaanOnline Role & Capability Matrix
  */
 

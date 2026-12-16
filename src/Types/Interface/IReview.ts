@@ -1,4 +1,4 @@
-export interface ReviewItem {
+﻿export interface ReviewItem {
   reviewId: number;
   productId: number;
   customerId: number;

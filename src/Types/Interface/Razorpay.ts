@@ -1,4 +1,4 @@
-export interface RazorpayOrderRequest {
+﻿export interface RazorpayOrderRequest {
   /** Amount in the currency's smallest unit (paise for INR). */
   amount: number;
   receipt?: string;

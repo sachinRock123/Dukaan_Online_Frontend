@@ -4,12 +4,58 @@ export interface TrendPointDto {
   amount: number;
 }
 
+export interface FinancialTrendPointDto {
+  periodLabel: string;
+  revenue: number;
+  cogs: number;
+  grossProfit: number;
+  netProfit: number;
+  orderCount: number;
+}
+
+export interface FinancialTrendGranularitiesDto {
+  daily: FinancialTrendPointDto[];
+  weekly: FinancialTrendPointDto[];
+  monthly: FinancialTrendPointDto[];
+  yearly: FinancialTrendPointDto[];
+}
+
+export interface DeadStockItemDto {
+  productId: number;
+  variantId: number;
+  productName: string;
+  variantSku: string;
+  unitCostPrice: number;
+  stockQuantity: number;
+  lockedCapital: number;
+  daysSinceListed: number;
+  imageUrl?: string | null;
+}
+
+export interface DeadStockSummaryDto {
+  totalDeadStockSkus: number;
+  totalDeadStockUnits: number;
+  totalLockedCapital: number;
+  deadStockItems: DeadStockItemDto[];
+}
+
+export interface ReturnRateAnalyticsDto {
+  totalReturnRequests: number;
+  totalReturnedOrders: number;
+  returnRatePercentage: number;
+  totalRefundedAmount: number;
+  reasonBreakdown: Record<string, number>;
+}
+
 export interface TopProductDto {
   productId: number;
   productName: string;
   imageUrl: string;
   unitsSold: number;
   revenue: number;
+  costOfGoods?: number;
+  grossProfit?: number;
+  grossMarginPercentage?: number;
   remainingStock: number;
 }
 
@@ -48,11 +94,27 @@ export interface PlatformAnalyticsDto {
 
 export interface SellerAnalyticsDto {
   totalRevenue: number;
+  grossRevenue?: number;
+  totalCostOfGoods?: number;
+  cogs?: number;
+  grossProfit?: number;
+  grossProfitMarginPercentage?: number;
+  paymentGatewayFees?: number;
+  returnsLoss?: number;
+  totalShippingCollected?: number;
+  netProfit?: number;
+  netProfitMarginPercentage?: number;
+  profitMarginPercentage?: number;
+  totalDiscounts?: number;
+  totalTaxes?: number;
   totalOrders: number;
   averageOrderValue: number;
   inventoryHealth: InventoryHealthDto;
   topSellingProducts: TopProductDto[];
   salesTrend: TrendPointDto[];
+  granularTrends?: FinancialTrendGranularitiesDto;
+  deadStock?: DeadStockSummaryDto;
+  returnRateAnalytics?: ReturnRateAnalyticsDto;
   orderStatusDistribution: Record<string, number>;
 }
 

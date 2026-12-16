@@ -1,0 +1,580 @@
+/* FASHOR Fashion & Apparel Navbar & Footer Styles */
+.fsh-navbar-root {
+  background: #ffffff;
+  border-bottom: 1px solid #f1e7dd;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Playfair Display", Georgia, serif;
+}
+
+/* Luxury Announcement Marquee Ticker - Soft Champagne Blush from Reference */
+.fsh-ticker {
+  background: #fbf7f4;
+  color: #4a3b32;
+  padding: 0.45rem 1rem;
+  font-size: 0.725rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  overflow: hidden;
+  position: relative;
+  border-bottom: 1px solid #ebdcd0;
+}
+
+.fsh-ticker-track {
+  display: flex;
+  white-space: nowrap;
+  gap: 3rem;
+  animation: fsh-marquee 30s linear infinite;
+}
+
+@keyframes fsh-marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.fsh-ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.fsh-ticker-dot {
+  color: #9f1239;
+  font-size: 0.75rem;
+}
+
+/* Main Luxury Navigation Bar */
+.fsh-main-nav {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0.9rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+/* Brand Logo */
+.fsh-brand-link {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.fsh-brand-title {
+  font-family: "Cinzel", "Playfair Display", Georgia, serif;
+  font-size: 1.95rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #881337;
+  line-height: 1;
+}
+
+.fsh-brand-subtitle {
+  font-size: 0.6rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #475569;
+  font-weight: 700;
+  margin-top: 3px;
+}
+
+/* Curated Collection Nav Links */
+.fsh-links {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  flex-wrap: nowrap;
+}
+
+.fsh-nav-link {
+  color: #27272a;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+  position: relative;
+  padding: 4px 0;
+}
+
+.fsh-nav-link:hover {
+  color: #881337;
+}
+
+.fsh-nav-link.active {
+  color: #881337;
+  font-weight: 700;
+}
+
+.fsh-nav-dropdown-wrapper {
+  position: relative;
+}
+
+/* Editorial 3-Column Mega Menu */
+.fsh-mega-menu {
+  position: absolute;
+  top: 100%;
+  left: -120px;
+  background: #ffffff;
+  border: 1px solid #f1e7dd;
+  border-radius: 18px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+  padding: 1.75rem 2rem;
+  width: 760px;
+  display: none;
+  grid-template-columns: 1.1fr 1fr 1.25fr;
+  gap: 1.75rem;
+  z-index: 100;
+  animation: fsh-mega-fade 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fsh-mega-fade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fsh-nav-dropdown-wrapper:hover .fsh-mega-menu {
+  display: grid;
+}
+
+.fsh-mega-col-title {
+  font-size: 0.725rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #94a3b8;
+  margin-bottom: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fsh-mega-links-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.fsh-mega-link-item {
+  color: #334155;
+  font-size: 0.825rem;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 5px 8px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.15s ease;
+}
+
+.fsh-mega-link-item:hover,
+.fsh-mega-link-item.active {
+  background: #fdf2f4;
+  color: #be123c;
+  padding-left: 12px;
+}
+
+.fsh-mega-link-tag {
+  font-size: 0.65rem;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.fsh-mega-feature-card {
+  background: #fdfaf7;
+  border: 1px solid #f1e7dd;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.fsh-mega-feature-img-box {
+  width: 100%;
+  height: 140px;
+  overflow: hidden;
+  position: relative;
+}
+
+.fsh-mega-feature-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.fsh-mega-feature-card:hover .fsh-mega-feature-img {
+  transform: scale(1.05);
+}
+
+.fsh-mega-feature-body {
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+}
+
+.fsh-mega-feature-badge {
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #be123c;
+  margin-bottom: 2px;
+}
+
+.fsh-mega-feature-headline {
+  font-family: "Cinzel", "Playfair Display", Georgia, serif;
+  font-size: 0.925rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 4px 0;
+  line-height: 1.3;
+}
+
+.fsh-mega-feature-desc {
+  font-size: 0.725rem;
+  color: #64748b;
+  margin: 0 0 8px 0;
+  line-height: 1.35;
+}
+
+.fsh-mega-feature-btn {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #0f172a;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.15s ease;
+}
+
+.fsh-mega-feature-btn:hover {
+  color: #be123c;
+  gap: 8px;
+}
+
+/* Utility Icons Strip */
+.fsh-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.fsh-icon-btn {
+  background: none;
+  border: none;
+  color: #27272a;
+  font-size: 1.05rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 6px;
+  transition: all 0.2s ease;
+}
+
+.fsh-icon-btn:hover {
+  color: #881337;
+  transform: translateY(-1px);
+}
+
+.fsh-badge-counter {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  background: #881337;
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 800;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ffffff;
+}
+
+/* Search Dropdown / Bar */
+.fsh-search-overlay {
+  background: #fbf7f4;
+  border-top: 1px solid #ebdcd0;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: center;
+}
+
+.fsh-search-form {
+  max-width: 600px;
+  width: 100%;
+  display: flex;
+  position: relative;
+}
+
+.fsh-search-input {
+  width: 100%;
+  padding: 0.75rem 1.25rem;
+  padding-right: 3rem;
+  border: 1.5px solid #d6c7bc;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  background: #ffffff;
+  outline: none;
+  font-family: inherit;
+}
+
+.fsh-search-input:focus {
+  border-color: #881337;
+  box-shadow: 0 0 0 3px rgba(136, 19, 55, 0.1);
+}
+
+.fsh-search-submit {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #881337;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+/* Mobile Toggles */
+.fsh-mobile-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  color: #0f172a;
+  cursor: pointer;
+}
+
+@media (max-width: 1100px) {
+  .fsh-links {
+    display: none;
+  }
+  .fsh-mobile-toggle {
+    display: block;
+  }
+}
+
+/* ========================================================================= */
+/* FASHOR HAUTE COUTURE FOOTER STYLES                                        */
+/* ========================================================================= */
+.fsh-footer-root {
+  background: #0f172a;
+  color: #94a3b8;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Playfair Display", Georgia, serif;
+  margin-top: auto;
+  border-top: 1px solid #1e293b;
+  width: 100%;
+}
+
+/* 1. VIP Circle Newsletter Banner */
+.fsh-footer-newsletter {
+  background: #181514;
+  border-bottom: 1px solid #2d2623;
+  padding: 3rem 1.5rem;
+}
+
+.fsh-newsletter-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.fsh-newsletter-title {
+  font-family: "Cinzel", "Playfair Display", Georgia, serif;
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 0.5rem 0;
+  letter-spacing: 0.05em;
+}
+
+.fsh-newsletter-sub {
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  margin: 0 0 1.5rem 0;
+  line-height: 1.5;
+}
+
+.fsh-newsletter-form {
+  display: flex;
+  max-width: 520px;
+  margin: 0 auto;
+  gap: 0.5rem;
+  background: #27272a;
+  padding: 5px;
+  border-radius: 12px;
+  border: 1px solid #3f3f46;
+}
+
+.fsh-newsletter-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 0.75rem 1rem;
+  color: #ffffff;
+  font-size: 0.85rem;
+  outline: none;
+}
+
+.fsh-newsletter-input::placeholder {
+  color: #a1a1aa;
+}
+
+.fsh-newsletter-btn {
+  background: #881337;
+  color: #ffffff;
+  border: none;
+  padding: 0.75rem 1.75rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.fsh-newsletter-btn:hover {
+  background: #9f1239;
+  box-shadow: 0 4px 12px rgba(159, 18, 57, 0.4);
+}
+
+/* 2. Main Footer Grid Columns */
+.fsh-footer-main {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 3.5rem 2rem 2.5rem 2rem;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1.2fr 1fr;
+  gap: 3rem;
+}
+
+.fsh-footer-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.fsh-footer-col h4 {
+  font-family: "Cinzel", "Playfair Display", Georgia, serif;
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin: 0 0 1.25rem 0;
+  padding-bottom: 0.5rem;
+  border-bottom: 1.5px solid rgba(136, 19, 55, 0.5);
+  display: inline-block;
+}
+
+.fsh-footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.fsh-footer-col li {
+  font-size: 0.825rem;
+  color: #94a3b8;
+  line-height: 1.4;
+}
+
+.fsh-footer-col a {
+  color: #94a3b8;
+  text-decoration: none;
+  font-size: 0.825rem;
+  transition: all 0.2s ease;
+  display: inline-block;
+}
+
+.fsh-footer-col a:hover {
+  color: #fda4af;
+  transform: translateX(4px);
+}
+
+.fsh-footer-heritage-p {
+  font-size: 0.825rem;
+  line-height: 1.65;
+  color: #94a3b8;
+  margin: 0 0 1.25rem 0;
+}
+
+.fsh-guarantee-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(136, 19, 55, 0.2);
+  border: 1px solid rgba(136, 19, 55, 0.4);
+  color: #fda4af;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  width: fit-content;
+}
+
+/* 3. Bottom Copyright Bar */
+.fsh-footer-bottom {
+  border-top: 1px solid #1e293b;
+  padding: 1.5rem 2rem;
+  text-align: center;
+  font-size: 0.75rem;
+  color: #64748b;
+  background: #090d16;
+}
+
+.fsh-footer-bottom p {
+  margin: 0;
+}
+
+/* Responsive Footer */
+@media (max-width: 1024px) {
+  .fsh-footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .fsh-footer-main {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 2.5rem 1.5rem;
+  }
+  .fsh-newsletter-form {
+    flex-direction: column;
+    background: transparent;
+    border: none;
+    padding: 0;
+  }
+  .fsh-newsletter-input {
+    background: #27272a;
+    border: 1px solid #3f3f46;
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+  }
+  .fsh-newsletter-btn {
+    width: 100%;
+  }
+}

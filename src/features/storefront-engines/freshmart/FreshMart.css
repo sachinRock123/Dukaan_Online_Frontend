@@ -1,0 +1,559 @@
+/* FreshMart Indian Grocery Engine Styles */
+.freshmart-wrapper {
+  background-color: #f8fafc;
+  min-height: 80vh;
+  padding-bottom: 3rem;
+}
+
+/* Express Delivery Top Bar */
+.freshmart-delivery-banner {
+  background: linear-gradient(90deg, #065f46 0%, #059669 100%);
+  color: #ffffff;
+  padding: 0.65rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.freshmart-delivery-left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.freshmart-badge-pill {
+  background: #fde047;
+  color: #713f12;
+  font-size: 0.725rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* FreshMart Hero Banner */
+.freshmart-hero {
+  background: linear-gradient(135deg, #064e3b 0%, #065f46 60%, #047857 100%);
+  color: #ffffff;
+  padding: 2.75rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.freshmart-hero-content {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.freshmart-hero-text h1 {
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 0.5rem 0 0.75rem 0;
+  letter-spacing: -0.02em;
+}
+
+.freshmart-hero-text p {
+  font-size: 1.05rem;
+  color: #a7f3d0;
+  max-width: 580px;
+  margin: 0 0 1.25rem 0;
+  line-height: 1.5;
+}
+
+.freshmart-hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(4px);
+  color: #fef08a;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 0.775rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.freshmart-hero-badge-container {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* 3x Value Proposition Strip */
+.freshmart-value-strip {
+  max-width: 1280px;
+  margin: -1.25rem auto 1.5rem;
+  padding: 0 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  position: relative;
+  z-index: 10;
+}
+
+.freshmart-value-card {
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: transform 0.2s ease;
+}
+
+.freshmart-value-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.freshmart-value-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: #ecfdf5;
+  color: #059669;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  flex-shrink: 0;
+}
+
+.freshmart-value-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 2px 0;
+}
+
+.freshmart-value-desc {
+  font-size: 0.775rem;
+  color: #64748b;
+  margin: 0;
+}
+
+/* Category Bubble Grid */
+.freshmart-bubble-section {
+  max-width: 1280px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+}
+
+.freshmart-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.freshmart-section-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #0f172a;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.freshmart-bubble-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 0.85rem;
+}
+
+.freshmart-bubble-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 0.85rem 0.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.freshmart-bubble-card:hover {
+  transform: translateY(-3px);
+  border-color: #10b981;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.12);
+}
+
+.freshmart-bubble-card.active {
+  background: #ecfdf5;
+  border-color: #059669;
+  box-shadow: 0 0 0 2px #059669;
+}
+
+.freshmart-bubble-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  transition: transform 0.2s;
+}
+
+.freshmart-bubble-card:hover .freshmart-bubble-icon {
+  transform: scale(1.1);
+  background: #d1fae5;
+}
+
+.freshmart-bubble-card.active .freshmart-bubble-icon {
+  background: #059669;
+  color: #ffffff;
+}
+
+.freshmart-bubble-name {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #1e293b;
+  line-height: 1.2;
+}
+
+/* Category Quick Selector Chips */
+.freshmart-categories-bar {
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.freshmart-categories-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.freshmart-cat-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 1rem;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 9999px;
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: #334155;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.freshmart-cat-chip:hover {
+  background: #e2e8f0;
+  border-color: #94a3b8;
+}
+
+.freshmart-cat-chip.active {
+  background: #ecfdf5;
+  border-color: #059669;
+  color: #065f46;
+  box-shadow: 0 0 0 1px #059669;
+}
+
+/* Products Container */
+.freshmart-container {
+  max-width: 1280px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+}
+
+.freshmart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+/* Fresh Picks Showcase shelf */
+.freshmart-picks-shelf {
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.freshmart-picks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+/* Grocery Product Card */
+.freshmart-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.freshmart-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px -4px rgba(0, 0, 0, 0.08);
+}
+
+.freshmart-card-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  z-index: 2;
+}
+
+.freshmart-img-wrap {
+  width: 100%;
+  height: 160px;
+  background: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.freshmart-img-wrap img {
+  max-width: 85%;
+  max-height: 85%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.freshmart-card:hover .freshmart-img-wrap img {
+  transform: scale(1.05);
+}
+
+.freshmart-card-body {
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.freshmart-veg-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.25rem;
+}
+
+.freshmart-veg-icon {
+  width: 14px;
+  height: 14px;
+  border: 1px solid #059669;
+  border-radius: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.freshmart-veg-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #059669;
+}
+
+.freshmart-stock-tag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #059669;
+}
+
+.freshmart-card-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 0.25rem 0;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.freshmart-card-desc {
+  font-size: 0.775rem;
+  color: #64748b;
+  margin: 0 0 0.5rem 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Unit selector dropdown */
+.freshmart-unit-selector {
+  width: 100%;
+  font-size: 0.75rem;
+  padding: 0.25rem 0.4rem;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  margin-bottom: 0.65rem;
+  outline: none;
+  font-weight: 600;
+}
+
+/* Pricing and Add to cart footer */
+.freshmart-card-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.freshmart-price-box {
+  display: flex;
+  flex-direction: column;
+}
+
+.freshmart-current-price {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.freshmart-mrp-price {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  text-decoration: line-through;
+}
+
+.freshmart-add-btn {
+  background: #ecfdf5;
+  color: #059669;
+  border: 1px solid #059669;
+  padding: 0.4rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.2s ease;
+}
+
+.freshmart-add-btn:hover {
+  background: #059669;
+  color: #ffffff;
+}
+
+.freshmart-stepper {
+  display: flex;
+  align-items: center;
+  background: #059669;
+  color: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.freshmart-stepper button {
+  background: none;
+  border: none;
+  color: #ffffff;
+  padding: 0.4rem 0.6rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.freshmart-stepper button:hover {
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.freshmart-stepper span {
+  padding: 0 0.5rem;
+}
+
+/* Floating Quick-Commerce Sticky Basket Bar */
+.fm-floating-cart-bar {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 680px;
+  background: #0f172a;
+  border-radius: 16px;
+  padding: 0.85rem 1.25rem;
+  box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.4);
+  z-index: 999;
+  animation: fshModalFade 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.fm-floating-cart-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.fm-floating-cart-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #15803d;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.fm-floating-cart-cta {
+  background: #16a34a;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 0.65rem 1.4rem;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 14px rgba(22, 163, 74, 0.4);
+  transition: all 0.2s ease;
+}
+
+.fm-floating-cart-cta:hover {
+  background: #15803d;
+  transform: translateY(-1px);
+}
+

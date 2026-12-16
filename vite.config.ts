@@ -11,10 +11,17 @@ export default defineConfig({
     }),
   ],
   server: {
-    port: 5176, // Change if needed
-    strictPort: true, // Ensures Vite doesn't pick a different port if 5176 is in use
-    open: true, // Auto-opens browser on server start
-    cors: true, // Enables CORS for API calls
+    port: 5176, // Matches port in active browser session
+    strictPort: false,
+    open: false,
+    cors: true,
+    proxy: {
+      '/api': {
+        target: 'https://localhost:44314',
+        changeOrigin: true,
+        secure: false, // Allows ASP.NET Core self-signed dev certificate
+      },
+    },
     hmr: {
       overlay: false // Disable error overlay if needed
     }
