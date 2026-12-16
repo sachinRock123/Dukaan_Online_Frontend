@@ -1,4 +1,4 @@
-import axios from "axios";
+import { apiClient as tenantApi } from "./apiClient";
 import {
   Tenant,
   TenantSettings,
@@ -17,27 +17,8 @@ import {
   TenantAuditLogDto,
 } from "../Types/Interface/ITenant";
 import { resolveActiveTenantSlug } from "../Utils/tenantHelper";
-import { getStoredToken } from "../Utils/Helper/authHelpers";
 
-const apiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? "https://localhost:44314";
 
-const tenantApi = axios.create({
-  baseURL: apiBaseUrl,
-  headers: { "Content-Type": "application/json" },
-});
-
-// Attach X-Tenant-Slug and auth token to tenantApi requests
-tenantApi.interceptors.request.use((config) => {
-  const currentSlug = resolveActiveTenantSlug();
-  if (currentSlug) {
-    config.headers["X-Tenant-Slug"] = currentSlug;
-  }
-  const token = getStoredToken();
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
-  }
-  return config;
-});
 
 /**
  * Fetch current tenant storefront styling and branding.

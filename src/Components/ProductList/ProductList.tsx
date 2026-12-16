@@ -28,6 +28,7 @@ import { fetchProducts } from "../../Store/EntitySlices";
 import { useNavigate, useLocation } from "react-router-dom";
 import { RootState, AppDispatch } from "../../Store/ConfigureStore";
 import { Product } from "../../Types/Interface/IProduct";
+import { resolveActiveTenantSlug } from "../../Utils/tenantHelper";
 
 /* ── helpers ─────────────────────────────────────────────────── */
 const PAGE_SIZE_OPTIONS = [5, 10, 20, 50];
@@ -108,8 +109,22 @@ const ProductList: React.FC = () => {
   const handleEdit = (product: Product) => {
     if (location.pathname.startsWith("/admin")) {
       navigate(`/admin/products/edit/${product.productId}`, { state: { product } });
+    } else if (location.pathname.includes("/seller/")) {
+      const slug = resolveActiveTenantSlug() || "style-thread";
+      navigate(`/store/${slug}/seller/products/edit/${product.productId}`, { state: { product } });
     } else {
       navigate(`/editProduct/${product.productId}`, { state: { product } });
+    }
+  };
+
+  const handleAddProduct = () => {
+    if (location.pathname.startsWith("/admin")) {
+      navigate("/admin/products/new");
+    } else if (location.pathname.includes("/seller/")) {
+      const slug = resolveActiveTenantSlug() || "style-thread";
+      navigate(`/store/${slug}/seller/products/new`);
+    } else {
+      navigate("/addProduct");
     }
   };
 
@@ -299,7 +314,7 @@ const ProductList: React.FC = () => {
             <span className="pl-count">{effectiveTotalCount} total products</span>
           )}
         </div>
-        <button className="pl-add-btn" onClick={() => navigate("/addProduct")}>
+        <button className="pl-add-btn" onClick={handleAddProduct}>
           <FaPlus className="pl-add-btn-icon" />
           Add Product
         </button>

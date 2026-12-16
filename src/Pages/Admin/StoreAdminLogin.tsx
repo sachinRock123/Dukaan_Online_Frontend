@@ -49,7 +49,7 @@ export const StoreAdminLogin: React.FC = () => {
         setStoredAuth(res.content.token);
         setToken(res.content.token);
 
-        const targetStore = res.content.activeStoreSlug || "default";
+        const targetStore = res.content.activeStoreSlug || "style-thread";
         await switchTenant(targetStore);
 
         showToast(
@@ -188,7 +188,7 @@ export const StoreAdminLogin: React.FC = () => {
           </div>
           <div className="storeadmin-link-item">
             <span>Customer looking to shop?</span>
-            <Link to="/store/default" className="storeadmin-portal-link">
+            <Link to="/store/style-thread" className="storeadmin-portal-link">
               <span>Visit Customer Storefront</span>
             </Link>
           </div>

@@ -2,12 +2,9 @@ import React from "react";
 import { Link } from "react-router-dom";
 import "./StoreAdminPages.css";
 import ProductList from "../../../Components/ProductList/ProductList";
-import { useTenant } from "../../../Context/TenantContext";
 import { FaPlus } from "react-icons/fa";
 
 export const StoreAdminProductsPage: React.FC = () => {
-  const { activeSlug } = useTenant();
-  const effectiveSlug = activeSlug || "default";
 
   return (
     <div className="store-admin-page-container">

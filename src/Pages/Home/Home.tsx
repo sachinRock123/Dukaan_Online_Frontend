@@ -97,7 +97,7 @@ const Home: React.FC = () => {
   const [isLoginModalOpen, setIsLoginModalOpen] = useState<boolean>(false);
   const [refreshing, setRefreshing] = useState<boolean>(false);
 
-  const storeHome = `/store/${activeSlug || "default"}`;
+  const storeHome = `/store/${activeSlug || "style-thread"}`;
 
   const searchTerm = useMemo(
     () => new URLSearchParams(location.search).get("search")?.trim() ?? "",
@@ -161,7 +161,7 @@ const Home: React.FC = () => {
   }, [navigate, storeHome]);
 
   const handleCardClick = (product: Product) => {
-    navigate(`/store/${activeSlug || "default"}/product/${product.productId}`);
+    navigate(`/store/${activeSlug || "style-thread"}/product/${product.productId}`);
   };
 
   const handleCategorySelect = (category: Category) => {

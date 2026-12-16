@@ -53,7 +53,7 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
 
       // Store-scoped customer routes
       const storeMatch = path.match(/^\/store\/([^/?#]+)/i);
-      const storeSlug = storeMatch ? storeMatch[1] : "default";
+      const storeSlug = storeMatch ? storeMatch[1] : "style-thread";
       return <Navigate to={`/store/${storeSlug}/signin`} replace />;
     }
 

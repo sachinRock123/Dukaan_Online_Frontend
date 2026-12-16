@@ -9,7 +9,7 @@ interface ThankYouLocationState {
 const ThankYou: React.FC = () => {
   const navigate = useNavigate();
   const { storeSlug } = useParams<{ storeSlug?: string }>();
-  const currentStoreSlug = storeSlug || "default";
+  const currentStoreSlug = storeSlug || "style-thread";
   const location = useLocation();
   const state = location.state as ThankYouLocationState | null;
   const paymentId = state?.paymentId;

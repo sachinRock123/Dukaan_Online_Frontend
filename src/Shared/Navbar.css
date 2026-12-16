@@ -130,3 +130,100 @@ body.has-navbar:not(:has(.storefront-layout)) {
   .navbar-right { gap: 0.625rem; }
   .ST-Logo img, .cart-icon img, .profile-icon img { width: 29px; height: 29px; }
 }
+
+
+/* ==========================================================================
+   Seller Navigation Controls & Badges (Shared Customer UI)
+   ========================================================================== */
+.seller-nav-link {
+  color: #38bdf8 !important;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 5px;
+  background-color: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  transition: all 0.2s ease;
+}
+
+.seller-nav-link:hover {
+  color: #ffffff !important;
+  background-color: rgba(56, 189, 248, 0.28);
+  border-color: rgba(56, 189, 248, 0.5);
+  transform: translateY(-1px);
+}
+
+.seller-badge-btn {
+  text-decoration: none;
+  color: #ffffff !important;
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 6px;
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 4px rgba(2, 132, 199, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  white-space: nowrap;
+}
+
+.seller-badge-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(2, 132, 199, 0.45);
+}
+
+.seller-badge-dot {
+  color: #34d399;
+  font-size: 0.7rem;
+  animation: pulse-seller-dot 2s infinite ease-in-out;
+}
+
+@keyframes pulse-seller-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+.admin-badge-btn {
+  text-decoration: none;
+  color: #ffffff !important;
+  background-color: var(--brand-teal, #0d9488);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 6px;
+  letter-spacing: 0.02em;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+  white-space: nowrap;
+}
+
+.admin-badge-btn:hover {
+  background-color: #0f766e;
+  transform: translateY(-1px);
+}
+
+.mobile-seller-group {
+  margin: 0.5rem 0;
+  padding: 0.5rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.mobile-seller-header {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #38bdf8;
+  letter-spacing: 0.05em;
+  padding: 0.25rem 0.75rem;
+  text-transform: uppercase;
+}
+
+.mobile-seller-item {
+  color: #e0f2fe !important;
+  font-weight: 500;
+  display: block;
+}

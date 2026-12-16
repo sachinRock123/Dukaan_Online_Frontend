@@ -30,7 +30,7 @@ export const LandingPage: React.FC = () => {
     },
     {
       name: "StyleThread Official",
-      slug: "default",
+      slug: "style-thread",
       category: "Flagship Apparel",
       description: "The platform's flagship store showcasing seasonal collections and trends.",
     },

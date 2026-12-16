@@ -1,0 +1,14 @@
+/**
+ * DukaanOnline Feature Flags
+ */
+
+export const FEATURE_FLAGS = {
+  ENABLE_MULTI_TENANT_STOREFRONTS: true,
+  ENABLE_REALTIME_SLUG_VALIDATION: true,
+  ENABLE_MOCK_PAYMENTS: true,
+  ENABLE_REVIEWS_FEATURE: true,
+  ENABLE_RETURNS_MANAGEMENT: true,
+  ENABLE_COUPONS: true,
+  ENABLE_LOW_STOCK_ALERTS: true,
+  ENABLE_AUDIT_LOGGING: true,
+} as const;

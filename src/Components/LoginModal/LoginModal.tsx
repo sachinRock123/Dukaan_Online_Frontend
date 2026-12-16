@@ -25,7 +25,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
 }) => {
   const navigate = useNavigate();
   const { storeSlug } = useParams<{ storeSlug?: string }>();
-  const currentStoreSlug = storeSlug || "default";
+  const currentStoreSlug = storeSlug || "style-thread";
   const { setToken } = useAuth();
   const { showToast } = useToast();
 

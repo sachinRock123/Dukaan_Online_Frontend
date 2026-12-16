@@ -664,7 +664,7 @@ export const StoreSettings: React.FC = () => {
   const fetchAuditLogs = async () => {
     try {
       setLoadingAuditLogs(true);
-      if (isSuperAdmin && activeSlug === "default") {
+      if (isSuperAdmin && activeSlug === "style-thread") {
         const list = await getAllAuditLogs();
         setAuditLogs(list);
       } else if (tenant?.tenantId) {
@@ -772,9 +772,9 @@ export const StoreSettings: React.FC = () => {
               disabled={loadingTenants}
               onChange={(e) => handleTenantSwitch(e.target.value)}
             >
-              <option value="default">Default Store (Style Thread)</option>
+              <option value="style-thread">Style Thread (style-thread)</option>
               {allTenants
-                .filter((t) => t.slug !== "default")
+                .filter((t) => t.slug !== "style-thread")
                 .map((t) => (
                   <option key={t.tenantId} value={t.slug}>
                     {t.storeName} ({t.slug})
@@ -806,7 +806,7 @@ export const StoreSettings: React.FC = () => {
           )}
 
           <Link
-            to={`/store/${activeSlug || "default"}`}
+            to={`/store/${activeSlug || "style-thread"}`}
             target="_blank"
             className="store-settings-btn store-settings-btn--preview"
           >

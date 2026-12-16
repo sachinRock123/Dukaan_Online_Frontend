@@ -60,7 +60,7 @@ export const StoreAdminProfilePage: React.FC = () => {
                 {tenant?.storeName || activeSlug || "Default Store"}
               </div>
               <div style={{ fontSize: "0.8rem", color: "#0d9488", fontFamily: "monospace" }}>
-                /{activeSlug || "default"}
+                /{activeSlug || "style-thread"}
               </div>
             </div>
 

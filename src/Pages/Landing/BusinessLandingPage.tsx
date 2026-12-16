@@ -258,7 +258,7 @@ const BusinessLandingPage: React.FC = () => {
                   Contemporary apparel, timeless essentials, and everyday fashion staples with
                   curated seasonal collections.
                 </p>
-                <Link to="/store/default" className="btn-visit-store">
+                <Link to="/store/style-thread" className="btn-visit-store">
                   <FaStore /> Visit Storefront
                 </Link>
               </div>

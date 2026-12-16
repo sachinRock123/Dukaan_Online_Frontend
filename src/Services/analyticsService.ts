@@ -1,4 +1,4 @@
-import axios from "axios";
+import { apiClient as analyticsApi } from "./apiClient";
 import {
   PlatformAnalyticsDto,
   SellerAnalyticsDto,
@@ -17,12 +17,6 @@ interface ApiResponse<T> {
   content?: T;
 }
 
-const apiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? "https://localhost:44314";
-
-const analyticsApi = axios.create({
-  baseURL: apiBaseUrl,
-  headers: { "Content-Type": "application/json" },
-});
 
 const getHeaders = (token?: string | null) => {
   const authToken = token || getStoredToken();
